@@ -1,0 +1,58 @@
+<%# Pre-OAuth explanation. Google shows an "unverified app" warning until the
+    OAuth consent screen is verified; the modal prepares the user without
+    changing the authorization flow. Rendered only when Gmail is not connected. %>
+<div class="modal fade gmail-oauth-warning-modal" id="gmailOauthWarningModal" tabindex="-1"
+     role="dialog" aria-modal="true" aria-labelledby="gmailOauthWarningTitle"
+     aria-describedby="gmailOauthWarningDescription" aria-hidden="true"
+     data-testid="gmail-oauth-warning-modal">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header gmail-oauth-warning-header">
+        <div class="gmail-oauth-warning-heading">
+          <span class="gmail-oauth-warning-icon" aria-hidden="true"><i class="ti ti-brand-gmail"></i></span>
+          <div>
+            <span class="gmail-oauth-warning-eyebrow"><%= t("gmail.oauth_warning.eyebrow") %></span>
+            <h2 class="modal-title h4" id="gmailOauthWarningTitle"><%= t("gmail.oauth_warning.title") %></h2>
+          </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                aria-label="<%= t("common.close") %>"></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="gmail-oauth-warning-lead" id="gmailOauthWarningDescription">
+          <%= t("gmail.oauth_warning.description") %>
+        </p>
+
+        <div class="gmail-oauth-warning-notice">
+          <span class="gmail-oauth-warning-notice-icon" aria-hidden="true"><i class="ti ti-alert-triangle"></i></span>
+          <div>
+            <strong><%= t("gmail.oauth_warning.notice_title") %></strong>
+            <p><%= t("gmail.oauth_warning.notice") %></p>
+            <p><%= t("gmail.oauth_warning.notice_reason") %></p>
+          </div>
+        </div>
+
+        <p class="gmail-oauth-warning-steps-title"><%= t("gmail.oauth_warning.instructions_title") %></p>
+        <ol class="gmail-oauth-warning-steps">
+          <% 1.upto(5) do |step| %>
+            <li><%= t("gmail.oauth_warning.step_#{step}") %></li>
+          <% end %>
+        </ol>
+
+        <p class="gmail-oauth-warning-security">
+          <i class="ti ti-shield-check" aria-hidden="true"></i>
+          <span><%= t("gmail.oauth_warning.security") %></span>
+        </p>
+      </div>
+
+      <div class="modal-footer gmail-oauth-warning-actions">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+          <%= t("gmail.oauth_warning.cancel") %>
+        </button>
+        <%= link_to t("gmail.oauth_warning.continue"), start_gmail_auth_path, class: "btn btn-primary",
+                    data: { testid: "gmail-oauth-warning-continue" } %>
+      </div>
+    </div>
+  </div>
+</div>

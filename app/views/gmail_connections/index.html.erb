@@ -84,9 +84,11 @@
                 <div class="gmail-empty-copy">
                   <p class="gmail-card-desc mb-3"><%= t("gmail.connect_help") %></p>
                   <% if @configured %>
-                    <%= link_to start_gmail_auth_path, class: "btn btn-primary" do %>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#gmailOauthWarningModal"
+                            data-testid="gmail-oauth-warning-trigger">
                       <i class="ti ti-brand-google me-1"></i><%= t("gmail.connect") %>
-                    <% end %>
+                    </button>
                   <% else %>
                     <button type="button" class="btn btn-primary" disabled>
                       <i class="ti ti-brand-google me-1"></i><%= t("gmail.connect") %>
@@ -348,6 +350,10 @@
     </div>
   </div>
 </div>
+
+<% if @configured && !@connection %>
+  <%= render "gmail_connections/oauth_warning_modal" %>
+<% end %>
 
 <% if @filter_wizard.present? %>
   <%= render "money_sources/bank_setup_wizard",

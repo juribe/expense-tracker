@@ -309,6 +309,184 @@
   background: rgba(42, 109, 245, 0.2);
 }
 
+/* --------------------------------------------------- Gmail OAuth warning modal */
+
+.gmail-oauth-warning-modal .modal-dialog {
+  max-width: 34rem;
+}
+
+.gmail-oauth-warning-header {
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.35rem 1.5rem 0.5rem;
+  border-bottom: 0;
+}
+
+.gmail-oauth-warning-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.gmail-oauth-warning-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: 0.8rem;
+  background: rgba(66, 133, 244, 0.12);
+  color: #4285f4;
+  font-size: 1.35rem;
+}
+
+.gmail-oauth-warning-eyebrow {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--et-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gmail-oauth-warning-header .modal-title {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.gmail-oauth-warning-modal .modal-body {
+  padding: 0.75rem 1.5rem 1.25rem;
+}
+
+.gmail-oauth-warning-lead {
+  margin: 0 0 1rem;
+  color: var(--et-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.gmail-oauth-warning-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0 0 1.1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(178, 106, 0, 0.28);
+  border-radius: var(--et-card-radius);
+  background: rgba(178, 106, 0, 0.08);
+}
+
+.gmail-oauth-warning-notice-icon {
+  flex: none;
+  color: var(--et-attention);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.gmail-oauth-warning-notice strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.84rem;
+}
+
+.gmail-oauth-warning-notice p {
+  margin: 0;
+  color: var(--et-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.gmail-oauth-warning-notice p + p {
+  margin-top: 0.4rem;
+}
+
+.gmail-oauth-warning-steps-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.gmail-oauth-warning-steps {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: gmail-oauth-step;
+}
+
+.gmail-oauth-warning-steps li {
+  position: relative;
+  padding-left: 2rem;
+  color: var(--et-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  counter-increment: gmail-oauth-step;
+}
+
+.gmail-oauth-warning-steps li::before {
+  content: counter(gmail-oauth-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: rgba(42, 109, 245, 0.12);
+  color: var(--et-balance);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.gmail-oauth-warning-security {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--bs-border-color);
+  color: var(--et-muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.gmail-oauth-warning-security i {
+  flex: none;
+  color: var(--et-positive);
+  font-size: 1rem;
+}
+
+.gmail-oauth-warning-actions {
+  gap: 0.6rem;
+  padding: 0.9rem 1.5rem 1.35rem;
+  border-top: 0;
+}
+
+.gmail-oauth-warning-actions .btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+[data-bs-theme="dark"] .gmail-oauth-warning-icon {
+  background: rgba(66, 133, 244, 0.2);
+}
+
+[data-bs-theme="dark"] .gmail-oauth-warning-notice {
+  border-color: rgba(178, 106, 0, 0.4);
+  background: rgba(178, 106, 0, 0.16);
+}
+
+[data-bs-theme="dark"] .gmail-oauth-warning-steps li::before {
+  background: rgba(42, 109, 245, 0.24);
+}
+
 /* ------------------------------------------------------------------ responsive */
 
 @media (max-width: 575.98px) {
@@ -350,6 +528,23 @@
   }
 
   .gmail-form-actions .btn {
+    width: 100%;
+  }
+
+  .gmail-oauth-warning-header {
+    padding: 1.15rem 1.15rem 0.4rem;
+  }
+
+  .gmail-oauth-warning-modal .modal-body {
+    padding: 0.65rem 1.15rem 1rem;
+  }
+
+  .gmail-oauth-warning-actions {
+    flex-direction: column-reverse;
+    padding: 0.85rem 1.15rem 1.15rem;
+  }
+
+  .gmail-oauth-warning-actions .btn {
     width: 100%;
   }
 }

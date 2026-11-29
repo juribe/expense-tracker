@@ -30,6 +30,36 @@ class GmailConnectionsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".gmail-how-closing", text: /^¡Así puedes mantener tus gastos al día/
   end
 
+  test "index explains the Google warning before starting the Gmail OAuth flow" do
+    with_env({ "GOOGLE_CLIENT_ID" => "client-id", "GOOGLE_CLIENT_SECRET" => "client-secret" }) do
+      get gmail_connection_path
+    end
+
+    assert_response :success
+    assert_select "[data-testid='gmail-oauth-warning-trigger'][data-bs-target='#gmailOauthWarningModal']",
+                  text: /#{I18n.t("gmail.connect")}/
+    assert_select "#gmailOauthWarningModal[role='dialog'][aria-labelledby='gmailOauthWarningTitle']"
+    assert_select "#gmailOauthWarningTitle", text: I18n.t("gmail.oauth_warning.title")
+    assert_select "#gmailOauthWarningModal .gmail-oauth-warning-steps li", count: 5
+    assert_select "#gmailOauthWarningModal", text: /Configuración avanzada/
+    assert_select "#gmailOauthWarningModal", text: /Yogasto está trabajando para completar esta verificación/
+    assert_select "#gmailOauthWarningModal a[href='#{start_gmail_auth_path}']",
+                  text: /#{I18n.t("gmail.oauth_warning.continue")}/
+    assert_select "#gmailOauthWarningModal a[href='#{start_gmail_auth_path}'] i", count: 0
+    assert_select "#gmailOauthWarningModal button[data-bs-dismiss='modal']",
+                  text: I18n.t("gmail.oauth_warning.cancel")
+  end
+
+  test "index omits the Gmail OAuth warning once an account is connected" do
+    GmailConnection.create!(user: @user, email: "me@gmail.com")
+
+    get gmail_connection_path
+
+    assert_response :success
+    assert_select "#gmailOauthWarningModal", count: 0
+    assert_select "[data-testid='gmail-oauth-warning-trigger']", count: 0
+  end
+
   test "index renders the identification criteria form for a configured connection" do
     GmailConnection.create!(user: @user, email: "me@gmail.com",
                             search_config: { senders: [ "a@bank.com" ], domains: [ "bank.com" ],
