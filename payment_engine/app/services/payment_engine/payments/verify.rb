@@ -63,6 +63,8 @@ module PaymentEngine
           end
         end
 
+        Events.publish_after_commit(:payment_approved, purchase_id: purchase.id) if state == "succeeded"
+
         Result.success(data: { state: state, purchase: purchase, payment: payment, raw: data })
       rescue StandardError => error
         Result.failure(code: :verification_error, errors: [error.message])

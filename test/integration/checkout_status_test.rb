@@ -204,6 +204,38 @@ class CheckoutStatusTest < ActionDispatch::IntegrationTest
     assert PaymentEngine::Membership.where(owner: @owner, purchase: purchase).exists?
   end
 
+  test "approved verification records one Meta Pixel Purchase event" do
+    purchase = create_purchase(status: "pending")
+    VerifyApprovedProvider.data = provider_transaction(purchase)
+
+    with_env("META_PIXEL_ID" => "123456789012345") do
+      assert_difference("MetaPixelEvent.where(name: 'Purchase').count", 1) do
+        assert verify_purchase(purchase, reference: "ref-pixel").success?
+      end
+    end
+
+    event = MetaPixelEvent.find_by!(event_id: "purchase-#{purchase.id}")
+    assert_equal @owner, event.user
+    assert_equal "COP", event.custom_data.fetch("currency")
+  end
+
+  test "failed verification does not record a Meta Pixel Purchase event" do
+    purchase = create_purchase(status: "pending")
+
+    with_env("META_PIXEL_ID" => "123456789012345") do
+      assert_no_difference("MetaPixelEvent.where(name: 'Purchase').count") do
+        result = PaymentEngine::Payments::Verify.call(
+          provider: "verify_cancelled_test",
+          reference: purchase.id.to_s,
+          purchase: purchase,
+          payment: purchase.payment
+        )
+        assert result.success?
+        assert_equal "failed", result.data[:state]
+      end
+    end
+  end
+
   test "verification rejects a response that cannot be bound to the purchase" do
     purchase = create_purchase(status: "pending")
     VerifyApprovedProvider.data = { "x_cod_response" => "1", "x_response" => "Aceptada" }
@@ -254,7 +286,55 @@ class CheckoutStatusTest < ActionDispatch::IntegrationTest
     assert_response :redirect
   end
 
+  test "delivers a confirmed Purchase event only once" do
+    purchase = create_purchase(status: "paid")
+    event = MetaPixelEvent.create!(
+      name: "Purchase",
+      event_id: "purchase-#{purchase.id}",
+      user: @owner,
+      custom_data: { "value" => 14900.0, "currency" => "COP" }
+    )
+    grant_tracking
+
+    with_env("META_PIXEL_ID" => "123456789012345") do
+      get checkout_status_plans_path
+      payload = JSON.parse(response.body)
+
+      assert_equal "succeeded", payload["status"]
+      assert_equal "Purchase", payload.dig("meta_pixel_event", "name")
+      assert_equal event.event_id, payload.dig("meta_pixel_event", "event_id")
+      assert_equal "COP", payload.dig("meta_pixel_event", "params", "currency")
+      refute_nil event.reload.delivered_at
+
+      get checkout_status_plans_path
+      assert_nil JSON.parse(response.body)["meta_pixel_event"]
+    end
+  end
+
+  test "does not deliver a Purchase event for a failed payment" do
+    purchase = create_purchase(status: "failed")
+    MetaPixelEvent.create!(
+      name: "Purchase",
+      event_id: "purchase-#{purchase.id}",
+      user: @owner,
+      custom_data: { "value" => 14900.0, "currency" => "COP" }
+    )
+    grant_tracking
+
+    with_env("META_PIXEL_ID" => "123456789012345") do
+      get checkout_status_plans_path
+      payload = JSON.parse(response.body)
+
+      assert_equal "failed", payload["status"]
+      assert_nil payload["meta_pixel_event"]
+    end
+  end
+
   private
+
+  def grant_tracking
+    cookies[:yogasto_tracking_consent] = "granted"
+  end
 
   def teardown
     VerifyApprovedProvider.data = nil

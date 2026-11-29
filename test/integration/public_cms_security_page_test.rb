@@ -38,7 +38,7 @@ class PublicCmsSecurityPageTest < ActionDispatch::IntegrationTest
     assert_select "#proteccion .security-practice", count: 6
     assert_match "HTTPS", response.body
     assert_match "cifrado en reposo", response.body
-    assert_match "no incorpora cookies de analítica", response.body
+    assert_match "solo se activan si las aceptas", response.body
     refute_match "100 %", response.body
     refute_match "riesgo cero garantizado", response.body
   end

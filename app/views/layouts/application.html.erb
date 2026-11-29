@@ -7,6 +7,7 @@
     <meta name="theme-color" content="<%= Pwa::THEME_COLOR %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= render "shared/meta_pixel" %>
 
     <%= yield :head %>
 
@@ -42,6 +43,7 @@
     <%= stylesheet_link_tag "flatpickr/flatpickr.min.css", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :utilities, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :pwa, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag :tracking_consent, "data-turbo-track": "reload" %>
   </head>
 
   <body class="<%= content_for(:body_class) %>">
@@ -147,5 +149,7 @@
     <%= javascript_include_tag "onboarding", defer: true %>
     <%= javascript_include_tag "email_sources", defer: true %>
     <%= javascript_include_tag "epayco_checkout", defer: true %>
+    <%= render "shared/tracking_consent" %>
+    <%= javascript_include_tag "tracking_consent", defer: true %>
   </body>
 </html>

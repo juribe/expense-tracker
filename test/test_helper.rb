@@ -24,6 +24,7 @@ require_relative "support/premium_access_test_helper"
   OPENROUTER_API_KEY OPENROUTER_BASE_URL OPENROUTER_SITE_URL OPENROUTER_APP_NAME
   FLEX_API_KEY FLEX_BASE_URL
   EXPENSES_FORCE_VISION
+  META_PIXEL_ID
 ].each { |key| ENV.delete(key) }
 
 # Never inherit outbound WhatsApp (Meta Graph API) delivery credentials from

@@ -23,7 +23,7 @@ class PublicCmsPrivacyPolicyTest < ActionDispatch::IntegrationTest
     assert_select "[data-privacy-section]", count: 12
     assert_select "#responsable", 1
     assert_select "#datos .privacy-card", count: 6
-    assert_select "#terceros .privacy-provider", count: 7
+    assert_select "#terceros .privacy-provider", count: 8
     assert_select ".privacy-cta a[href='/contactanos']", 1
     assert_select "footer.site-footer a[href='/privacidad']", minimum: 1
   end

@@ -1,0 +1,30 @@
+<% if meta_pixel_configured? && !meta_pixel_consent_decided? %>
+  <div class="tracking-consent"
+       data-tracking-consent
+       hidden
+       role="dialog"
+       aria-labelledby="tracking-consent-title"
+       aria-describedby="tracking-consent-description">
+    <div class="tracking-consent-copy">
+      <h2 id="tracking-consent-title" class="tracking-consent-title">Cookies y medición</h2>
+      <p id="tracking-consent-description" class="tracking-consent-description">
+        Usamos cookies necesarias para que Yogasto funcione. Con tu permiso, Meta Pixel
+        mide visitas y registros de nuestras campañas. No enviamos tus montos, comercios,
+        categorías, saldos ni datos de tus cuentas.
+        <a href="/privacidad" class="tracking-consent-link">Política de privacidad</a>
+      </p>
+    </div>
+    <div class="tracking-consent-actions">
+      <button type="button"
+              class="tracking-consent-button tracking-consent-button--secondary"
+              data-tracking-consent-choice="denied">
+        Rechazar
+      </button>
+      <button type="button"
+              class="tracking-consent-button"
+              data-tracking-consent-choice="granted">
+        Aceptar
+      </button>
+    </div>
+  </div>
+<% end %>

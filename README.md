@@ -84,10 +84,21 @@ these **production environment** secrets in GitHub:
 | `RAILS_MASTER_KEY` | Contents of the local `config/master.key` |
 | `DATABASE_PASSWORD` | Long, unique password for the PostgreSQL application role |
 | `ROLLBAR_ACCESS_TOKEN` | Rollbar `post_server_item` token used for production error monitoring |
+| `META_PIXEL_ID` | Meta Pixel ID used for consent-gated advertising measurement |
 
 The three `ACTIVE_RECORD_ENCRYPTION_*` keys are also required for the
 application to boot in production and are stored the same way (repository
 secrets, listed under `env.secret` in `config/deploy.yml`).
+
+## Marketing measurement (Meta Pixel)
+
+Meta Pixel is optional and disabled unless `META_PIXEL_ID` is configured. The
+pixel only loads after the visitor accepts the cookie banner, and it reports
+page views plus sign-up, first-expense and membership-purchase conversions. No
+expense amounts, merchants, categories, balances or account data are sent.
+
+See [docs/meta_pixel.md](docs/meta_pixel.md) for Events Manager setup, event
+timing, campaign optimization and verification steps.
 
 Kamal only reads secrets from `.kamal/secrets`, so the workflow writes that file
 from the environment variables before deploying. Application secrets (AI

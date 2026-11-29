@@ -34,11 +34,13 @@
 
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= render "shared/meta_pixel" %>
     <%= render "shared/pwa_head" %>
 
     <%= stylesheet_link_tag :home, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :institutional, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :pwa, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag :tracking_consent, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :security, "data-turbo-track": "reload" if maglev_page.path == "seguridad" %>
     <%= stylesheet_link_tag :help_center, "data-turbo-track": "reload" if help_center_page?(maglev_page) %>
     <%= stylesheet_link_tag :privacy, "data-turbo-track": "reload" if legal_document_page?(maglev_page) %>
@@ -96,5 +98,7 @@
     <%= javascript_include_tag "privacy", defer: true if legal_document_page?(maglev_page) %>
     <%= javascript_include_tag "flash", defer: true %>
     <%= javascript_include_tag "pwa", defer: true %>
+    <%= render "shared/tracking_consent" %>
+    <%= javascript_include_tag "tracking_consent", defer: true %>
   </body>
 </html>

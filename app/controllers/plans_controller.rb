@@ -10,6 +10,7 @@ class PlansController < ApplicationController
     policy.script_src :self, "https://*.epayco.co"
     policy.connect_src :self, "https://*.epayco.co"
     policy.frame_src :self, "https://*.epayco.co"
+    meta_pixel_csp(policy)
   end
 
   def index
@@ -81,7 +82,12 @@ class PlansController < ApplicationController
       end
     end
 
-    render json: { status: status, ref_payco: ref, purchase_id: purchase&.id }
+    render json: {
+      status: status,
+      ref_payco: ref,
+      purchase_id: purchase&.id,
+      meta_pixel_event: meta_pixel_purchase_event(purchase&.id)
+    }
   end
 
   def create_checkout
@@ -200,6 +206,19 @@ class PlansController < ApplicationController
   end
 
   private
+
+  def meta_pixel_purchase_event(purchase_id)
+    return unless purchase_id && meta_pixel_tracking_allowed?
+
+    purchase = PaymentEngine::Purchase.find_by(id: purchase_id)
+    return unless purchase&.status == "paid"
+
+    event = MetaPixelEvent.pending.find_by(event_id: "purchase-#{purchase.id}", user_id: current_user.id)
+    return unless event
+
+    MetaPixel::Delivery.new(user: current_user, session: session).claim_event(event)
+    event.js_payload
+  end
 
   def active_trial?
     membership = current_membership

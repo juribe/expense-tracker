@@ -1,6 +1,6 @@
 # Auditoría de la política de privacidad
 
-Fecha de revisión: 7 de noviembre de 2026.
+Fecha de revisión: 29 de noviembre de 2026.
 
 Este informe es interno. Recoge la evidencia usada para corregir la política
 pública y los pendientes que requieren una decisión del responsable de Yogasto.
@@ -140,10 +140,15 @@ Pendientes de decisión:
 
 Evidencia revisada:
 
-- No se encontraron cookies de analítica, publicidad ni píxeles de seguimiento
-  en el código de la aplicación.
-- Se usan cookies necesarias para la sesión y para el aviso de membresía
-  (`app/controllers/application_controller.rb`).
+- La aplicación usa cookies necesarias para la sesión y para el aviso de
+  membresía (`app/controllers/application_controller.rb`).
+- Meta Pixel está implementado como medición publicitaria opcional. Solo se
+  renderiza después de que la persona acepta el aviso
+  (`yogasto_tracking_consent=granted`) y no se carga si rechaza o no decide.
+- La cookie de consentimiento se define en `app/services/meta_pixel.rb` y
+  `app/assets/javascripts/tracking_consent.js`.
+- Los eventos enviados se limitan a nombres de evento y parámetros no
+  financieros; el modelo `MetaPixelEvent` valida una lista cerrada de campos.
 - Se usa `localStorage` o `sessionStorage` para preferencias de interfaz,
   onboarding, tema visual, historial local del playground y estado de
   sincronización de Gmail.
@@ -154,8 +159,8 @@ Pendientes de verificación:
   externos.
 - Confirmar si las solicitudes a Google Fonts deben divulgarse o reemplazarse por
   fuentes locales.
-- Definir el mecanismo de consentimiento si en el futuro se incorporan cookies no
-  necesarias.
+- Mantener la política publicada en Maglev sincronizada con
+  `db/seeds/privacy_policy.rb` cuando cambie el mecanismo de consentimiento.
 
 ## 6. Menores de edad
 

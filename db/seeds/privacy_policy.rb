@@ -22,7 +22,7 @@ module PrivacyPolicySeed
     eyebrow: "TRANSPARENCIA Y CONFIANZA",
     title: "Tu información es tuya.<br>Así la cuidamos.",
     description: "Queremos que tengas claridad sobre qué información utilizamos, para qué la usamos y qué opciones tienes para mantener el control de tus datos.",
-    last_updated: "7 de noviembre de 2026",
+    last_updated: "29 de noviembre de 2026",
     reading_time: "9 minutos",
     reading_label: "Lectura: ",
     updated_label: "Última actualización: ",
@@ -152,6 +152,12 @@ module PrivacyPolicySeed
             data: "Mensajes, imágenes o audios enviados voluntariamente a la aplicación."
           ),
           provider(
+            name: "Meta Platforms",
+            service_type: "Medición publicitaria",
+            purpose: "Medir visitas y conversiones de nuestras campañas en Facebook e Instagram cuando aceptas el aviso de cookies.",
+            data: "Eventos de interacción con el sitio (página visitada, registro, primer gasto o compra de membresía), identificadores del navegador y dirección IP. No incluye montos de gastos, comercios, categorías, saldos ni datos de cuentas o tarjetas."
+          ),
+          provider(
             name: "Cloudflare",
             service_type: "Procesamiento de correo entrante",
             purpose: "Recibir correos reenviados a la dirección de ingreso de Yogasto.",
@@ -219,10 +225,12 @@ module PrivacyPolicySeed
       anchor: "cookies",
       title: "Cookies y tecnologías similares",
       nav_label: "Cookies",
-      intro: "Yogasto utiliza cookies necesarias para mantener la sesión, proteger el acceso y recordar el aviso de membresía. También puede usar almacenamiento local o de sesión del navegador para preferencias de interfaz.",
+      intro: "Yogasto utiliza cookies necesarias para mantener la sesión, proteger el acceso y recordar el aviso de membresía. También puede usar almacenamiento local o de sesión del navegador para preferencias de interfaz. Las cookies de medición publicitaria solo se activan si las aceptas.",
       children: [
         text("<p>Las cookies estrictamente necesarias permiten que el servicio funcione. El almacenamiento local y de sesión se usa para preferencias como el tema visual, el estado del menú, avisos de onboarding y el estado de sincronización de Gmail.</p>"),
-        text("<p>La aplicación no incorpora cookies de analítica, publicidad ni píxeles de seguimiento. Si en el futuro incorporamos cookies no necesarias, actualizaremos esta política y, cuando corresponda, solicitaremos tu consentimiento.</p>")
+        text("<p>Con tu consentimiento, cargamos Meta Pixel para medir el resultado de nuestras campañas en Facebook e Instagram. El pixel puede registrar visitas a páginas públicas, el registro de la cuenta, el primer gasto y la compra de una membresía. No enviamos montos de gastos, nombres de comercios, descripciones, categorías financieras, saldos, números de tarjetas, números de cuentas ni el contenido de correos o mensajes.</p>"),
+        text("<p>Puedes aceptar o rechazar estas cookies desde el aviso que aparece en el sitio. Si rechazas, el pixel no se carga y no se envían eventos publicitarios. Puedes cambiar tu decisión en cualquier momento con el enlace <strong>Configurar cookies</strong> del pie de página.</p>"),
+        text("<p>La preferencia se guarda en una cookie llamada <code>yogasto_tracking_consent</code> durante 180 días. Si en el futuro incorporamos otras cookies no necesarias, actualizaremos esta política y solicitaremos el consentimiento correspondiente.</p>")
       ]
     ),
     section(

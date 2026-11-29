@@ -87,6 +87,20 @@ class PlansPageTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Herramientas avanzadas de planificación financiera"
   end
 
+  test "checkout buttons carry the InitiateCheckout metadata without a PageView" do
+    cookies[:yogasto_tracking_consent] = "granted"
+
+    with_env("META_PIXEL_ID" => "123456789012345") do
+      get plans_path
+    end
+
+    assert_response :success
+    assert_select 'form[data-meta-initiate-checkout="true"]', count: 2
+    assert_select 'form[data-meta-value="14900.0"][data-meta-currency="COP"]', count: 1
+    assert_select 'form[data-meta-value="149900.0"][data-meta-currency="COP"]', count: 1
+    assert_select 'meta[name="meta-pixel-page-view"][content="false"]'
+  end
+
   test "hides the free plan after the user has used it" do
     PaymentEngine::Membership.create!(
       owner: @user,

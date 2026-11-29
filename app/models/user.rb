@@ -23,6 +23,7 @@ class User < ApplicationRecord
     expense_candidates expense_clarifications custom_financial_institutions
     email_sources email_forwarding_verifications mcp_access_tokens recovery_codes
     user_consents whatsapp_connections pending_whatsapp_connections
+    meta_pixel_events
   ].freeze
 
   validates :name, presence: true, if: :name_required?
@@ -120,6 +121,7 @@ class User < ApplicationRecord
   has_many :recovery_codes, dependent: :destroy
   has_one :totp_credential, dependent: :destroy
   has_many :user_consents, dependent: :destroy, inverse_of: :user
+  has_many :meta_pixel_events, dependent: :delete_all
 
   # WhatsApp linking: connections and pending tokens die with the account;
   # identities only nullify their claim so the historical row survives.

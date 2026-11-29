@@ -7,6 +7,7 @@
     <meta name="theme-color" content="<%= Pwa::THEME_COLOR %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= render "shared/meta_pixel" %>
     <%= render "shared/pwa_head" %>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +17,7 @@
     <%= yield :head %>
     <%= stylesheet_link_tag :home, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :pwa, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag :tracking_consent, "data-turbo-track": "reload" %>
   </head>
   <body>
     <%= render "shared/header" %>
@@ -54,5 +56,7 @@
     <%= javascript_include_tag "home", defer: true %>
     <%= javascript_include_tag "flash", defer: true %>
     <%= javascript_include_tag "pwa", defer: true %>
+    <%= render "shared/tracking_consent" %>
+    <%= javascript_include_tag "tracking_consent", defer: true %>
   </body>
 </html>

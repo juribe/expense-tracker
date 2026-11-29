@@ -1,7 +1,12 @@
 <h1>Checkout</h1>
 <% if @option %>
   <p><%= @option.name %> — $<%= number_with_delimiter(@option.price.to_i, delimiter: ".") %> <%= @option.currency %></p>
-  <%= form_with url: create_checkout_plans_path, method: :post do |f| %>
+  <%= form_with url: create_checkout_plans_path, method: :post,
+                data: {
+                  meta_initiate_checkout: "true",
+                  meta_value: @option.price.to_s("F"),
+                  meta_currency: @option.currency
+                } do |f| %>
     <%= hidden_field_tag :payment_option_id, @option.id %>
     <%= f.select :method, [["Tarjeta", "card"], ["PSE", "pse"]] %>
     <%= f.submit "Continuar" %>

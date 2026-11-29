@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -711,6 +711,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_130000) do
     t.index ["tool_name"], name: "index_mcp_tool_invocations_on_tool_name"
     t.index ["user_id", "created_at"], name: "index_mcp_tool_invocations_on_user_id_and_created_at"
     t.index ["user_id"], name: "index_mcp_tool_invocations_on_user_id"
+  end
+
+  create_table "meta_pixel_events", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "name", null: false
+    t.string "event_id", null: false
+    t.uuid "user_id"
+    t.jsonb "custom_data", default: {}, null: false
+    t.datetime "delivered_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["delivered_at"], name: "index_meta_pixel_events_on_delivered_at"
+    t.index ["event_id"], name: "index_meta_pixel_events_on_event_id", unique: true
+    t.index ["user_id", "delivered_at"], name: "index_meta_pixel_events_on_user_id_and_delivered_at"
+    t.index ["user_id"], name: "index_meta_pixel_events_on_user_id"
   end
 
   create_table "money_source_recognition_identifiers", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -1498,6 +1512,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_130000) do
   add_foreign_key "mcp_idempotency_records", "users", on_delete: :cascade
   add_foreign_key "mcp_tool_invocations", "mcp_access_tokens", on_delete: :nullify
   add_foreign_key "mcp_tool_invocations", "users", on_delete: :cascade
+  add_foreign_key "meta_pixel_events", "users", on_delete: :cascade
   add_foreign_key "money_source_recognition_identifiers", "money_source_recognitions"
   add_foreign_key "money_source_recognitions", "money_sources"
   add_foreign_key "money_sources", "money_sources", column: "parent_id"

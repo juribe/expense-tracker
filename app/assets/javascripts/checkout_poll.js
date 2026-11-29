@@ -94,6 +94,14 @@
         .then(function (data) {
           applyStatus(data.status);
 
+          if (data.meta_pixel_event && window.YogastoMetaPixel) {
+            window.YogastoMetaPixel.track(
+              data.meta_pixel_event.name,
+              data.meta_pixel_event.params || {},
+              data.meta_pixel_event.event_id
+            );
+          }
+
           if (data.status === "succeeded" || data.status === "failed" || data.status === "refunded") {
             stop();
             return;

@@ -1,0 +1,7 @@
+<% if meta_pixel_active? %>
+  <meta name="meta-pixel-id" content="<%= MetaPixel.pixel_id %>">
+  <meta name="meta-pixel-page-type" content="<%= meta_pixel_page_type %>">
+  <meta name="meta-pixel-page-view" content="<%= meta_pixel_page_view? ? "true" : "false" %>">
+  <meta name="meta-pixel-events" content="<%= meta_pixel_pending_events_json %>">
+  <%= javascript_include_tag "meta_pixel", defer: true %>
+<% end %>

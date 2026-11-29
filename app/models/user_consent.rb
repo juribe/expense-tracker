@@ -21,7 +21,7 @@ class UserConsent < ApplicationRecord
   # reused as a general data-processing consent.
   DOCUMENT_VERSIONS = {
     TERMS => "2026-11-06",
-    PRIVACY => "2026-11-07"
+    PRIVACY => "2026-11-29"
   }.freeze
 
   belongs_to :user, inverse_of: :user_consents

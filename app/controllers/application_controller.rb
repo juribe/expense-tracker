@@ -6,6 +6,7 @@ class ApplicationController < ActionController::Base
 
   include Chartkick::Helper
   include PremiumAccess
+  include MetaPixelTracking
 
   layout :layout_for_request
 
@@ -150,6 +151,12 @@ class ApplicationController < ActionController::Base
   end
 
   before_action :prepare_membership_expiry_banner, if: :user_signed_in?
+
+  # Meta Pixel runs only on consent-gated acquisition pages. The allowed hosts
+  # are added to this response's policy rather than to every application page.
+  content_security_policy do |policy|
+    meta_pixel_csp(policy)
+  end
 
   # Admin-only areas redirect regular users to the dashboard instead of
   # revealing their contents.

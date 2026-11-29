@@ -86,6 +86,7 @@ module PaymentEngine
         )
         purchase.update!(status: "paid", payment_id: payment.id)
         grant_membership(purchase)
+        Events.publish_after_commit(:payment_approved, purchase_id: purchase.id)
         audit!(action: "payment.approved", auditable: purchase, changes: { status: "paid" })
         Result.new(success: true, record: payment)
       end

@@ -21,6 +21,18 @@ class Users::RegistrationsController < Devise::RegistrationsController
     super
   end
 
+  def create
+    super do |resource|
+      next unless resource.persisted?
+
+      event = MetaPixel::Recorder.registration(resource)
+      next unless event
+
+      session[:meta_pixel_event_ids] = (Array(session[:meta_pixel_event_ids]) | [ event.id ])
+      session[:meta_pixel_event_owner_id] = resource.id
+    end
+  end
+
   protected
 
   def update_resource(resource, params)

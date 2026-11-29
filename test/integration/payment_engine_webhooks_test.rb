@@ -106,6 +106,34 @@ class PaymentEngineWebhooksTest < ActionDispatch::IntegrationTest
     assert_equal "paid", @purchase.reload.status
   end
 
+  test "approved notification records one Meta Pixel Purchase event" do
+    with_env("META_PIXEL_ID" => "123456789012345") do
+      assert_difference("MetaPixelEvent.where(name: 'Purchase').count", 1) do
+        post "/payment_engine/webhooks/epayco", params: webhook_payload
+      end
+      assert_response :ok
+
+      event = MetaPixelEvent.find_by!(event_id: "purchase-#{@purchase.id}")
+      assert_equal @owner, event.user
+      assert_equal 14_900.0, event.custom_data.fetch("value")
+      assert_equal "COP", event.custom_data.fetch("currency")
+
+      2.times { post "/payment_engine/webhooks/epayco", params: webhook_payload }
+      assert_equal 1, MetaPixelEvent.where(name: "Purchase").count
+    end
+  end
+
+  test "rejected notification does not record a Meta Pixel Purchase event" do
+    with_env("META_PIXEL_ID" => "123456789012345") do
+      assert_no_difference("MetaPixelEvent.where(name: 'Purchase').count") do
+        post "/payment_engine/webhooks/epayco",
+             params: webhook_payload.merge("x_cod_response" => "2", "x_response" => "Rechazada")
+      end
+      assert_response :ok
+      assert_equal "failed", @purchase.reload.status
+    end
+  end
+
   test "refund notification revokes the membership granted by the purchase" do
     post "/payment_engine/webhooks/epayco", params: webhook_payload
     assert_response :ok

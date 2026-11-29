@@ -61,6 +61,12 @@ class Transaction < ApplicationRecord
     SpendingAlertService.call(user: user, category: category, month: date)
   end
 
+  # Activation analytics: only the user's earliest expense is recorded, from
+  # any channel (manual, import, WhatsApp, AI). Delivery stays consent-gated.
+  after_commit on: [ :create ], if: :expense? do
+    MetaPixel::Recorder.first_expense(self)
+  end
+
   after_commit on: [ :update ], if: :expense? do
     SpendingAlertService.call(user: user, category: category, month: date)
     if saved_change_to_date?

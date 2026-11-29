@@ -55,7 +55,7 @@ class UserConsentTest < ActiveSupport::TestCase
     legal = @user.user_consents.legal.order(:consent_type)
 
     assert_equal %w[privacy terms], legal.map(&:consent_type)
-    assert_equal [ "2026-11-07", "2026-11-06" ], legal.map(&:document_version)
+    assert_equal [ "2026-11-29", "2026-11-06" ], legal.map(&:document_version)
     assert legal.all? { |consent| consent.user == @user }
     assert legal.all?(&:granted?)
     assert legal.all? { |consent| consent.occurred_at.present? }

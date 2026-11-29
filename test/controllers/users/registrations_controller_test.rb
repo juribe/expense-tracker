@@ -119,7 +119,7 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     legal = user.user_consents.legal.order(:consent_type)
 
     assert_equal %w[privacy terms], legal.map(&:consent_type)
-    assert_equal [ "2026-11-07", "2026-11-06" ], legal.map(&:document_version)
+    assert_equal [ "2026-11-29", "2026-11-06" ], legal.map(&:document_version)
     assert legal.all? { |consent| consent.occurred_at.present? }
     assert_equal [ user.id ], legal.map(&:user_id).uniq
   end

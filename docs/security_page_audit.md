@@ -1,6 +1,6 @@
 # Auditoría de la página de Seguridad
 
-Fecha de revisión: 7 de noviembre de 2026.
+Fecha de revisión: 29 de noviembre de 2026.
 
 Este informe es interno. Recoge la evidencia usada para reescribir la página
 pública de Seguridad, las medidas que no pudieron verificarse y los puntos que

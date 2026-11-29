@@ -1,0 +1,115 @@
+.tracking-consent {
+  position: fixed;
+  z-index: 1085;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 0.9rem;
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #212529);
+  box-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.18);
+}
+
+.tracking-consent-copy {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.tracking-consent-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.tracking-consent-description {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.tracking-consent-link {
+  color: inherit;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.tracking-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.tracking-consent-button {
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--bs-primary, #4d8fde);
+  border-radius: 0.55rem;
+  background: var(--bs-primary, #4d8fde);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tracking-consent-button--secondary {
+  border-color: var(--bs-border-color, #dee2e6);
+  background: transparent;
+  color: inherit;
+}
+
+.tracking-consent-button:focus-visible,
+.tracking-consent-reset:focus-visible {
+  outline: 2px solid var(--bs-primary, #4d8fde);
+  outline-offset: 2px;
+}
+
+.tracking-consent-reset {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth-cookie-settings {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #e7edf5;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.auth-cookie-settings .tracking-consent-reset {
+  color: #52637b;
+  font-size: 0.75rem;
+}
+
+footer .tracking-consent-reset,
+.footer-bottom .tracking-consent-reset {
+  margin-left: 0.75rem;
+}
+
+@media (max-width: 575.98px) {
+  .tracking-consent {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    padding: 0.9rem;
+  }
+
+  .tracking-consent-actions {
+    justify-content: stretch;
+  }
+
+  .tracking-consent-button {
+    flex: 1 1 8rem;
+  }
+}

@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#eaf2ff">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= render "shared/meta_pixel" %>
 
     <%= yield :head %>
 
@@ -26,6 +27,7 @@
     <%= stylesheet_link_tag :theme, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :auth, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :pwa, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag :tracking_consent, "data-turbo-track": "reload" %>
   </head>
 
   <body class="auth-body">
@@ -172,6 +174,12 @@
             <% end %>
 
             <%= yield %>
+
+            <% if meta_pixel_configured? %>
+              <div class="auth-cookie-settings">
+                <%= meta_pixel_cookie_settings_button %>
+              </div>
+            <% end %>
           </div>
         </section>
       </main>
@@ -179,5 +187,7 @@
 
     <%= javascript_include_tag "auth_form", defer: true %>
     <%= javascript_include_tag "pwa", defer: true %>
+    <%= render "shared/tracking_consent" %>
+    <%= javascript_include_tag "tracking_consent", defer: true %>
   </body>
 </html>

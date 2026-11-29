@@ -677,7 +677,7 @@ pages:
       settings:
         icon: "◌"
         title: "Contenido y cookies"
-        description: "Aplicamos una política de seguridad de contenido y usamos cookies seguras en producción. La aplicación no incorpora cookies de analítica, publicidad ni píxeles de seguimiento."
+        description: "Aplicamos una política de seguridad de contenido y usamos cookies seguras en producción. Las cookies necesarias mantienen la sesión; las de medición publicitaria (Meta Pixel) solo se activan si las aceptas y nunca reciben datos financieros."
     - type: item
       settings:
         icon: "⌁"
