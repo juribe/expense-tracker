@@ -762,9 +762,9 @@
     "semantic_hash": ""
   },
   "test/controllers/gmail_connections_controller_test.rb": {
-    "mtime": 1794531395.0127897,
-    "seen": 1794582007.786703,
-    "ast_hash": "2c9c13677ae2c0cd6de842279dafa35a",
+    "mtime": 1795972351.6909325,
+    "seen": 1795972380.592813,
+    "ast_hash": "8e1917d59a51e9f58c4508a03ea28c36",
     "semantic_hash": ""
   },
   "test/controllers/money_sources_controller_test.rb": {
@@ -1020,15 +1020,15 @@
     "semantic_hash": ""
   },
   "config/locales/en.yml": {
-    "mtime": 1795451509.1062198,
-    "seen": 1795452356.206819,
-    "ast_hash": "80e1e42220fbd2b384593a17a6f43405",
+    "mtime": 1795972351.6907089,
+    "seen": 1795972380.616626,
+    "ast_hash": "95310f89f670f06b0f8c5d3a240a12cc",
     "semantic_hash": ""
   },
   "config/locales/es.yml": {
-    "mtime": 1795566952.800252,
-    "seen": 1795566995.403569,
-    "ast_hash": "9b41a17152ea78dcabfa122f052eacb7",
+    "mtime": 1795972351.6906667,
+    "seen": 1795972380.616628,
+    "ast_hash": "068384bba165e0178ff834c850f98c88",
     "semantic_hash": ""
   },
   "config/queue.yml": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": "e496195eff725be31c96c856982de36f"
   },
   "db/seed_data/financial_institutions.yml": {
-    "mtime": 1795969888.4946606,
-    "seen": 1795969913.283603,
+    "mtime": 1795971653.0213218,
+    "seen": 1795972084.6941628,
     "ast_hash": "e45792175dfd470a736fac899f79dd8d",
     "semantic_hash": ""
   },
@@ -11001,6 +11001,12 @@
     "mtime": 1795969474.711478,
     "seen": 1795969739.881978,
     "ast_hash": "d5d803a76a5e3988e769f63520208e22",
+    "semantic_hash": ""
+  },
+  "test/system/gmail_oauth_warning_test.rb": {
+    "mtime": 1795971029.579233,
+    "seen": 1795971548.4265401,
+    "ast_hash": "167627eeea761b6d116b36c8777ef374",
     "semantic_hash": ""
   }
 }

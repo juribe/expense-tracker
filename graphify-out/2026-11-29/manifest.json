@@ -762,9 +762,9 @@
     "semantic_hash": ""
   },
   "test/controllers/gmail_connections_controller_test.rb": {
-    "mtime": 1794531395.0127897,
-    "seen": 1794582007.786703,
-    "ast_hash": "2c9c13677ae2c0cd6de842279dafa35a",
+    "mtime": 1795970843.9737003,
+    "seen": 1795971548.4047139,
+    "ast_hash": "e82883ed87c59ec3f27b836a9d24278b",
     "semantic_hash": ""
   },
   "test/controllers/money_sources_controller_test.rb": {
@@ -1020,15 +1020,15 @@
     "semantic_hash": ""
   },
   "config/locales/en.yml": {
-    "mtime": 1795451509.1062198,
-    "seen": 1795452356.206819,
-    "ast_hash": "80e1e42220fbd2b384593a17a6f43405",
+    "mtime": 1795970898.7264132,
+    "seen": 1795971548.430346,
+    "ast_hash": "39d1f89456fa1f49ebf283dd26ae9674",
     "semantic_hash": ""
   },
   "config/locales/es.yml": {
-    "mtime": 1795566952.800252,
-    "seen": 1795566995.403569,
-    "ast_hash": "9b41a17152ea78dcabfa122f052eacb7",
+    "mtime": 1795970898.7264323,
+    "seen": 1795971548.430348,
+    "ast_hash": "c8db9a9dea149aefc1f0a9650f9dafef",
     "semantic_hash": ""
   },
   "config/queue.yml": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": "e496195eff725be31c96c856982de36f"
   },
   "db/seed_data/financial_institutions.yml": {
-    "mtime": 1795967465.9691412,
-    "seen": 1795967564.4488902,
+    "mtime": 1795969888.4946606,
+    "seen": 1795969913.283603,
     "ast_hash": "e45792175dfd470a736fac899f79dd8d",
     "semantic_hash": ""
   },
@@ -10980,9 +10980,9 @@
     "semantic_hash": ""
   },
   "test/integration/meta_pixel_tracking_test.rb": {
-    "mtime": 1795966934.4649296,
-    "seen": 1795967204.032609,
-    "ast_hash": "938d6fefd89d6b7a11ea08deffeff41a",
+    "mtime": 1795969448.9854581,
+    "seen": 1795969739.929278,
+    "ast_hash": "dd17b4617386cfb1c7ef2afe29c79186",
     "semantic_hash": ""
   },
   "test/models/meta_pixel_event_test.rb": {
@@ -10995,6 +10995,18 @@
     "mtime": 1795967311.9320245,
     "seen": 1795967564.450411,
     "ast_hash": "a31acf5134d56332f921e60628a0ca97",
+    "semantic_hash": ""
+  },
+  "app/helpers/meta_pixel_helper.rb": {
+    "mtime": 1795969474.711478,
+    "seen": 1795969739.881978,
+    "ast_hash": "d5d803a76a5e3988e769f63520208e22",
+    "semantic_hash": ""
+  },
+  "test/system/gmail_oauth_warning_test.rb": {
+    "mtime": 1795971029.579233,
+    "seen": 1795971548.4265401,
+    "ast_hash": "167627eeea761b6d116b36c8777ef374",
     "semantic_hash": ""
   }
 }
