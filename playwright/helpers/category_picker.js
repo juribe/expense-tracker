@@ -1,5 +1,21 @@
 const { expect } = require('@playwright/test');
 
+// Bootstrap moves focus to the dialog at the end of its fade-in. Interacting
+// before that blur closes the picker's listbox, so the later Enter chooses
+// nothing. Wait for the currently open modal to finish showing first.
+async function waitForOpenModal(page) {
+  await page.evaluate(() => new Promise((resolve) => {
+    const modal = document.querySelector('.modal.show');
+    if (!modal || !window.bootstrap) return resolve();
+
+    const instance = window.bootstrap.Modal.getInstance(modal);
+    if (!instance || instance._isTransitioning !== true) return resolve();
+
+    modal.addEventListener('shown.bs.modal', resolve, { once: true });
+    window.setTimeout(resolve, 2000);
+  }));
+}
+
 // Drives the category picker's visible combobox. The picker keeps a hidden
 // native select for form submission, so specs exercise the real control
 // instead of calling selectOption() on the hidden element.
@@ -10,6 +26,7 @@ async function pickCategory(page, fieldId, label) {
   const input = page.locator(`#${fieldId}_search`);
   const listbox = page.locator(`#${fieldId}_listbox`);
 
+  await waitForOpenModal(page);
   await input.click();
   await input.fill(label);
 
