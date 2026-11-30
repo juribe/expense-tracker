@@ -53,6 +53,10 @@ class MetaPixelTrackingTest < ActionDispatch::IntegrationTest
     policy = response.headers["Content-Security-Policy"]
     assert_includes policy, "script-src 'self' https://connect.facebook.net"
     assert_includes policy, "connect-src 'self' https://connect.facebook.net https://www.facebook.com"
+    # Meta's one-click Conversions API gateway posts to per-pixel hosts outside
+    # Facebook's domains, so CSP must allow its AWS and Cloud Run gateways.
+    assert_includes policy, "https://*.ecs.us-east-1.on.aws"
+    assert_includes policy, "https://*.cloud.run"
     assert_includes policy, "img-src 'self' data: https://www.facebook.com"
   end
 

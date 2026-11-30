@@ -13,10 +13,12 @@
     Purchase: true
   };
 
+  // content_type is intentionally omitted: Meta only accepts product or
+  // product_group, and these pages do not reference catalog items.
   var VIEW_CONTENT = {
-    landing: { content_name: "Yogasto", content_category: "landing", content_type: "website" },
-    features: { content_name: "Funcionalidades", content_category: "features", content_type: "website" },
-    pricing: { content_name: "Planes y precios", content_category: "pricing", content_type: "website" }
+    landing: { content_name: "Yogasto", content_category: "landing" },
+    features: { content_name: "Funcionalidades", content_category: "features" },
+    pricing: { content_name: "Planes y precios", content_category: "pricing" }
   };
 
   function metaContent(name) {

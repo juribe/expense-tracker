@@ -6,6 +6,20 @@
 module MetaPixelTracking
   extend ActiveSupport::Concern
 
+  # Meta's one-click Conversions API gateway sends each browser event to a
+  # per-pixel endpoint on AWS ECS or Cloud Run, outside Facebook's domains.
+  META_CSP_CONNECT_SOURCES = %w[
+    https://connect.facebook.net
+    https://www.facebook.com
+    https://*.ecs.us-east-1.on.aws
+    https://*.ecs.us-east-2.on.aws
+    https://*.ecs.us-west-1.on.aws
+    https://*.ecs.us-west-2.on.aws
+    https://*.ecs.eu-west-1.on.aws
+    https://*.a.run.app
+    https://*.cloud.run
+  ].freeze
+
   included do
     before_action :clear_foreign_meta_pixel_session
 
@@ -55,7 +69,7 @@ module MetaPixelTracking
     return unless meta_pixel_active?
 
     append_csp_sources(policy, :script_src, %w[https://connect.facebook.net])
-    append_csp_sources(policy, :connect_src, %w[https://connect.facebook.net https://www.facebook.com])
+    append_csp_sources(policy, :connect_src, META_CSP_CONNECT_SOURCES)
     append_csp_sources(policy, :img_src, %w[https://www.facebook.com https://connect.facebook.net])
   end
 
