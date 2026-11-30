@@ -77492,7 +77492,7 @@
       "file_type": "code",
       "norm_label": ".append_csp_sources()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L100"
+      "source_location": "L114"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_clear_foreign_meta_pixel_session",
@@ -77504,7 +77504,7 @@
       "file_type": "code",
       "norm_label": ".clear_foreign_meta_pixel_session()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L109"
+      "source_location": "L123"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_determine_meta_pixel_page_type",
@@ -77516,7 +77516,7 @@
       "file_type": "code",
       "norm_label": ".determine_meta_pixel_page_type()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L80"
+      "source_location": "L94"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_active_pred",
@@ -77528,7 +77528,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_active?()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L42"
+      "source_location": "L56"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_claimed_events",
@@ -77540,7 +77540,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_claimed_events()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L70"
+      "source_location": "L84"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_configured_pred",
@@ -77552,7 +77552,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_configured?()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L20"
+      "source_location": "L34"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_consent_decided_pred",
@@ -77564,7 +77564,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_consent_decided?()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L24"
+      "source_location": "L38"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_csp",
@@ -77576,7 +77576,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_csp()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L54"
+      "source_location": "L68"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_page_type",
@@ -77588,7 +77588,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_page_type()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L32"
+      "source_location": "L46"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_page_view_pred",
@@ -77600,7 +77600,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_page_view?()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L38"
+      "source_location": "L52"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_pending_events",
@@ -77612,7 +77612,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_pending_events()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L64"
+      "source_location": "L78"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_pending_events_json",
@@ -77624,7 +77624,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_pending_events_json()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L49"
+      "source_location": "L63"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_meta_pixel_tracking_allowed_pred",
@@ -77636,7 +77636,7 @@
       "file_type": "code",
       "norm_label": ".meta_pixel_tracking_allowed?()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L28"
+      "source_location": "L42"
     },
     {
       "id": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_public_cms_page_type",
@@ -77648,7 +77648,7 @@
       "file_type": "code",
       "norm_label": ".public_cms_page_type()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L93"
+      "source_location": "L107"
     },
     {
       "id": "app_controllers_plans_controller_planscontroller_meta_pixel_purchase_event",
@@ -86300,7 +86300,7 @@
       "file_type": "code",
       "norm_label": ".delivery()",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L76"
+      "source_location": "L90"
     },
     {
       "id": "app_models_meta_pixel_event_metapixelevent_custom_data_is_safe",
@@ -92420,7 +92420,7 @@
       "file_type": "code",
       "norm_label": "bindinitiatecheckout()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L148"
+      "source_location": "L150"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_boot",
@@ -92432,7 +92432,7 @@
       "file_type": "code",
       "norm_label": "boot()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L167"
+      "source_location": "L169"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_config",
@@ -92444,7 +92444,7 @@
       "file_type": "code",
       "norm_label": "config()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L27"
+      "source_location": "L29"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_ensurefbq",
@@ -92456,7 +92456,7 @@
       "file_type": "code",
       "norm_label": "ensurefbq()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L49"
+      "source_location": "L51"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_init",
@@ -92468,7 +92468,7 @@
       "file_type": "code",
       "norm_label": "init()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L90"
+      "source_location": "L92"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_loadscript",
@@ -92480,7 +92480,7 @@
       "file_type": "code",
       "norm_label": "loadscript()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L67"
+      "source_location": "L69"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_metacontent",
@@ -92492,7 +92492,7 @@
       "file_type": "code",
       "norm_label": "metacontent()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L22"
+      "source_location": "L24"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_state",
@@ -92504,7 +92504,7 @@
       "file_type": "code",
       "norm_label": "state()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L83"
+      "source_location": "L85"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_track",
@@ -92516,7 +92516,7 @@
       "file_type": "code",
       "norm_label": "track()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L101"
+      "source_location": "L103"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_trackpage",
@@ -92528,7 +92528,7 @@
       "file_type": "code",
       "norm_label": "trackpage()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L123"
+      "source_location": "L125"
     },
     {
       "id": "app_assets_javascripts_meta_pixel_trackpending",
@@ -92540,7 +92540,7 @@
       "file_type": "code",
       "norm_label": "trackpending()",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L141"
+      "source_location": "L143"
     },
     {
       "id": "test_services_source_recognition_matcher_bank_group_test_sourcerecognition_matcherbankgrouptest_attach_source",
@@ -111056,7 +111056,7 @@
       "file_type": "code",
       "norm_label": ".create_user()",
       "source_file": "test/integration/meta_pixel_tracking_test.rb",
-      "source_location": "L249"
+      "source_location": "L253"
     },
     {
       "id": "test_integration_meta_pixel_tracking_test_metapixeltrackingtest_deny_tracking",
@@ -167442,7 +167442,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L162",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -167454,7 +167454,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L168",
+      "source_location": "L170",
       "weight": 1.0
     },
     {
@@ -167466,36 +167466,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L172",
+      "source_location": "L174",
       "weight": 1.0
     },
     {
       "source": "app_assets_javascripts_meta_pixel_boot",
       "target": "app_assets_javascripts_meta_pixel_init",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L176",
-      "weight": 1.0
-    },
-    {
-      "source": "app_assets_javascripts_meta_pixel_boot",
-      "target": "app_assets_javascripts_meta_pixel_trackpage",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L177",
-      "weight": 1.0
-    },
-    {
-      "source": "app_assets_javascripts_meta_pixel_boot",
-      "target": "app_assets_javascripts_meta_pixel_trackpending",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -167507,7 +167483,7 @@
     },
     {
       "source": "app_assets_javascripts_meta_pixel_boot",
-      "target": "app_assets_javascripts_meta_pixel_bindinitiatecheckout",
+      "target": "app_assets_javascripts_meta_pixel_trackpage",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -167515,6 +167491,30 @@
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
       "source_location": "L179",
+      "weight": 1.0
+    },
+    {
+      "source": "app_assets_javascripts_meta_pixel_boot",
+      "target": "app_assets_javascripts_meta_pixel_trackpending",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/assets/javascripts/meta_pixel.js",
+      "source_location": "L180",
+      "weight": 1.0
+    },
+    {
+      "source": "app_assets_javascripts_meta_pixel_boot",
+      "target": "app_assets_javascripts_meta_pixel_bindinitiatecheckout",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/assets/javascripts/meta_pixel.js",
+      "source_location": "L181",
       "weight": 1.0
     },
     {
@@ -167526,7 +167526,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L28",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -167538,7 +167538,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L91",
+      "source_location": "L93",
       "weight": 1.0
     },
     {
@@ -167550,7 +167550,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L94",
+      "source_location": "L96",
       "weight": 1.0
     },
     {
@@ -167562,7 +167562,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L95",
+      "source_location": "L97",
       "weight": 1.0
     },
     {
@@ -167574,24 +167574,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L102",
+      "source_location": "L104",
       "weight": 1.0
     },
     {
       "source": "app_assets_javascripts_meta_pixel_track",
       "target": "app_assets_javascripts_meta_pixel_init",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L105",
-      "weight": 1.0
-    },
-    {
-      "source": "app_assets_javascripts_meta_pixel_track",
-      "target": "app_assets_javascripts_meta_pixel_state",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -167602,6 +167590,18 @@
       "weight": 1.0
     },
     {
+      "source": "app_assets_javascripts_meta_pixel_track",
+      "target": "app_assets_javascripts_meta_pixel_state",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/assets/javascripts/meta_pixel.js",
+      "source_location": "L109",
+      "weight": 1.0
+    },
+    {
       "source": "app_assets_javascripts_meta_pixel_trackpage",
       "target": "app_assets_javascripts_meta_pixel_state",
       "relation": "calls",
@@ -167610,7 +167610,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L125",
+      "source_location": "L127",
       "weight": 1.0
     },
     {
@@ -167622,7 +167622,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L129",
+      "source_location": "L131",
       "weight": 1.0
     },
     {
@@ -167634,7 +167634,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L135",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -167646,7 +167646,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L144",
+      "source_location": "L146",
       "weight": 1.0
     },
     {
@@ -173238,7 +173238,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L77",
+      "source_location": "L91",
       "weight": 1.0
     },
     {
@@ -173250,7 +173250,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L44",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -173262,7 +173262,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L71",
+      "source_location": "L85",
       "weight": 1.0
     },
     {
@@ -173274,7 +173274,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L21",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -173286,7 +173286,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L25",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -173298,7 +173298,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L55",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -173310,7 +173310,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L57",
+      "source_location": "L71",
       "weight": 1.0
     },
     {
@@ -173322,7 +173322,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L65",
+      "source_location": "L79",
       "weight": 1.0
     },
     {
@@ -173334,7 +173334,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L29",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
@@ -173346,7 +173346,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L29",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
@@ -221010,7 +221010,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "test/integration/meta_pixel_tracking_test.rb",
-      "source_location": "L250",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -237971,7 +237971,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L101",
+      "source_location": "L103",
       "weight": 1.0
     },
     {
@@ -237982,7 +237982,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L123",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -237993,7 +237993,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L141",
+      "source_location": "L143",
       "weight": 1.0
     },
     {
@@ -238004,7 +238004,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L148",
+      "source_location": "L150",
       "weight": 1.0
     },
     {
@@ -238015,7 +238015,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L167",
+      "source_location": "L169",
       "weight": 1.0
     },
     {
@@ -238026,7 +238026,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -238037,7 +238037,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L27",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -238048,7 +238048,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L49",
+      "source_location": "L51",
       "weight": 1.0
     },
     {
@@ -238059,7 +238059,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L67",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -238070,7 +238070,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L83",
+      "source_location": "L85",
       "weight": 1.0
     },
     {
@@ -238081,7 +238081,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/assets/javascripts/meta_pixel.js",
-      "source_location": "L90",
+      "source_location": "L92",
       "weight": 1.0
     },
     {
@@ -293526,13 +293526,24 @@
     },
     {
       "source": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking",
+      "target": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_public_cms_page_type",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
+      "source_location": "L107",
+      "weight": 1.0
+    },
+    {
+      "source": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking",
       "target": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_append_csp_sources",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L100",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
@@ -293543,7 +293554,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L109",
+      "source_location": "L123",
       "weight": 1.0
     },
     {
@@ -293554,7 +293565,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L20",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -293565,7 +293576,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L24",
+      "source_location": "L38",
       "weight": 1.0
     },
     {
@@ -293576,7 +293587,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L28",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -293587,7 +293598,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L32",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -293598,7 +293609,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L38",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -293609,7 +293620,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L42",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -293620,7 +293631,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L49",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -293631,7 +293642,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L54",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -293642,7 +293653,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L64",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -293653,7 +293664,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L70",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
@@ -293664,7 +293675,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L76",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -293675,18 +293686,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L80",
-      "weight": 1.0
-    },
-    {
-      "source": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking",
-      "target": "app_controllers_concerns_meta_pixel_tracking_metapixeltracking_public_cms_page_type",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/controllers/concerns/meta_pixel_tracking.rb",
-      "source_location": "L93",
+      "source_location": "L94",
       "weight": 1.0
     },
     {
@@ -348103,7 +348103,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "test/integration/meta_pixel_tracking_test.rb",
-      "source_location": "L249",
+      "source_location": "L253",
       "weight": 1.0
     },
     {
@@ -364123,5 +364123,5 @@
       "source_file": "public/icon.svg"
     }
   ],
-  "built_at_commit": "b6f69023e37256106ed606aae2b566d7db40fae6"
+  "built_at_commit": "59ee8ecfe11940f9f4cd00eb81cb7a1ffe170fc8"
 }
