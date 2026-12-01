@@ -81,6 +81,7 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
                            money_source: @default_source)
     get dashboard_path, params: { month: "2026-03" }
     assert_response :success
+    assert_select "[data-testid=dashboard-recent-expenses] .dash-movement-name", text: "Lunch"
   end
 
   test "GET /dashboard includes expense summary and budgets" do

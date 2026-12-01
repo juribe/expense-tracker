@@ -51,10 +51,19 @@ class DashboardController < ApplicationController
       @span = @budget_period.to_range
       @period_label = @budget_period.label
     else
-      @month = params[:month] ? Date.parse(params[:month]) : Time.zone.today
+      @month = parse_month(params[:month]) || Time.zone.today
       @budget_period = @month
       @span = @month.beginning_of_month..@month.end_of_month
       @period_label = I18n.l(@month, format: :month_year)
     end
+  end
+
+  # The period selector submits "YYYY-MM"; Date.parse does not accept that
+  # format on its own. Full dates remain valid for direct links.
+  def parse_month(value)
+    value = value.to_s
+    return nil if value.blank?
+
+    value.match?(/\A\d{4}-\d{2}\z/) ? Date.strptime(value, "%Y-%m") : Date.parse(value)
   end
 end

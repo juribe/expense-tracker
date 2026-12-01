@@ -12,9 +12,10 @@ class FinancialHabitsDetailTest < ActiveSupport::TestCase
   end
 
   test "builds merchant detail with ranking and related movements" do
-    4.times { |i| expense(-12_000, date: Date.current.beginning_of_month + i.days, description: "Café") }
+    analysis_date = Date.new(2026, 11, 20)
+    4.times { |i| expense(-12_000, date: analysis_date.beginning_of_month + i.days, description: "Café") }
 
-    result = FinancialHabits::Detail.new(user: @user, key: "merchant_frequency").call
+    result = FinancialHabits::Detail.new(user: @user, key: "merchant_frequency", date: analysis_date).call
 
     assert_equal :ok, result[:state]
     assert_equal "ranking", result[:detail][:visualization][:type]

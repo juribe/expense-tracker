@@ -24,18 +24,20 @@ class FinancialHabitsAnalysisTest < ActiveSupport::TestCase
   end
 
   test "detects income spending pattern" do
-    income(5_000_000, date: Date.current.beginning_of_month)
-    8.times { |i| expense(-100_000, date: Date.current.beginning_of_month + (i % 4).days, description: "Comida") }
+    analysis_date = Date.new(2026, 11, 20)
+    income(5_000_000, date: analysis_date.beginning_of_month)
+    8.times { |i| expense(-100_000, date: analysis_date.beginning_of_month + (i % 4).days, description: "Comida") }
 
-    result = FinancialHabits::Analysis.new(user: @user).call
+    result = FinancialHabits::Analysis.new(user: @user, date: analysis_date).call
 
     assert_includes result[:discoveries].map { |item| item[:key] }, "income_spending_pattern"
   end
 
   test "detects recurring merchants" do
-    4.times { |i| expense(-12_000, date: Date.current.beginning_of_month + i.days, description: "Café") }
+    analysis_date = Date.new(2026, 11, 20)
+    4.times { |i| expense(-12_000, date: analysis_date.beginning_of_month + i.days, description: "Café") }
 
-    result = FinancialHabits::Analysis.new(user: @user).call
+    result = FinancialHabits::Analysis.new(user: @user, date: analysis_date).call
 
     assert_includes result[:discoveries].map { |item| item[:key] }, "merchant_frequency"
   end
