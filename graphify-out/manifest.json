@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "app/controllers/users/registrations_controller.rb": {
-    "mtime": 1795967244.8135972,
-    "seen": 1795967564.382057,
-    "ast_hash": "bd9e0f9630f6225a7867ec5254801830",
+    "mtime": 1796161923.3346355,
+    "seen": 1796162334.807598,
+    "ast_hash": "e8548ef7222bd7421667ba6a44ea6c94",
     "semantic_hash": ""
   },
   "app/helpers/application_helper.rb": {
@@ -558,9 +558,9 @@
     "semantic_hash": "a0485cfed7bf98be5b26bd8b06846da7"
   },
   "config/routes.rb": {
-    "mtime": 1795452934.356854,
-    "seen": 1795462565.6732821,
-    "ast_hash": "544db16d82c58976f29a777f8d35e5de",
+    "mtime": 1796161923.3372498,
+    "seen": 1796162334.835257,
+    "ast_hash": "6566c3ced28f857db94ae15aa93dceae",
     "semantic_hash": ""
   },
   "db/queue_schema.rb": {
@@ -624,9 +624,9 @@
     "semantic_hash": ""
   },
   "playwright/auth.spec.js": {
-    "mtime": 1792714157.375894,
-    "seen": 1793490696.635103,
-    "ast_hash": "857c5832c7ec831982181387f62c46e8",
+    "mtime": 1796162758.2647858,
+    "seen": 1796162795.774184,
+    "ast_hash": "e7322639ae7aab6c465dfc901a894116",
     "semantic_hash": ""
   },
   "playwright/categories.spec.js": {
@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "playwright/helpers/auth.js": {
-    "mtime": 1795452934.4739447,
-    "seen": 1795462565.6848571,
-    "ast_hash": "b0ab1a4c3b561dc217d5f6314ca4e144",
+    "mtime": 1796161923.3378294,
+    "seen": 1796162334.846821,
+    "ast_hash": "275bb420eed7ef73436f13e2d73378e3",
     "semantic_hash": ""
   },
   "playwright/money_source_tags.spec.js": {
@@ -792,9 +792,9 @@
     "semantic_hash": ""
   },
   "test/integration/devise_auth_flows_test.rb": {
-    "mtime": 1794499786.1943798,
-    "seen": 1794499851.153044,
-    "ast_hash": "ff7c4a1d34a6824e00780d07b6006549",
+    "mtime": 1796162171.5408127,
+    "seen": 1796162334.853033,
+    "ast_hash": "c2b6489d4e4d8c5789e9b2d160919b57",
     "semantic_hash": ""
   },
   "test/jobs/gmail_sync_job_test.rb": {
@@ -1020,15 +1020,15 @@
     "semantic_hash": ""
   },
   "config/locales/en.yml": {
-    "mtime": 1795972351.6907089,
-    "seen": 1795972380.616626,
-    "ast_hash": "95310f89f670f06b0f8c5d3a240a12cc",
+    "mtime": 1796162095.0180154,
+    "seen": 1796162334.874353,
+    "ast_hash": "2cde12a10d35fc564666ae0e43a20911",
     "semantic_hash": ""
   },
   "config/locales/es.yml": {
-    "mtime": 1795972351.6906667,
-    "seen": 1795972380.616628,
-    "ast_hash": "068384bba165e0178ff834c850f98c88",
+    "mtime": 1796162146.2668872,
+    "seen": 1796162334.8743548,
+    "ast_hash": "ccce37a29afcd9a4763171c422c41003",
     "semantic_hash": ""
   },
   "config/queue.yml": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": "e496195eff725be31c96c856982de36f"
   },
   "db/seed_data/financial_institutions.yml": {
-    "mtime": 1796072356.0922422,
-    "seen": 1796072478.45473,
+    "mtime": 1796162395.8616226,
+    "seen": 1796162598.539476,
     "ast_hash": "e45792175dfd470a736fac899f79dd8d",
     "semantic_hash": ""
   },
@@ -4854,9 +4854,9 @@
     "semantic_hash": ""
   },
   "app/assets/javascripts/auth_form.js": {
-    "mtime": 1792849928.153495,
-    "seen": 1793490696.634254,
-    "ast_hash": "9eaba17758662ebe6611444722898288",
+    "mtime": 1796161923.3337057,
+    "seen": 1796162334.799857,
+    "ast_hash": "ffeed163125673ae45d77fcb2ee70420",
     "semantic_hash": ""
   },
   "app/assets/javascripts/auto_submit.js": {
@@ -4998,9 +4998,9 @@
     "semantic_hash": ""
   },
   "test/controllers/users/registrations_controller_test.rb": {
-    "mtime": 1795966261.6527593,
-    "seen": 1795967204.031438,
-    "ast_hash": "e3accfcfbb45b49a06fee6d85a3053ee",
+    "mtime": 1796162503.743741,
+    "seen": 1796162598.517693,
+    "ast_hash": "1b0d9e7c36837596f10a5f7394d814fb",
     "semantic_hash": ""
   },
   "test/models/user_test.rb": {
@@ -7746,9 +7746,9 @@
     "semantic_hash": ""
   },
   "app/controllers/users/confirmations_controller.rb": {
-    "mtime": 1794531394.776733,
-    "seen": 1794582007.785182,
-    "ast_hash": "07408f9937db4542a68ab5f672a41c64",
+    "mtime": 1796161923.3343816,
+    "seen": 1796162334.8073668,
+    "ast_hash": "6c122260b9283ac4d2af7b5b6c793737",
     "semantic_hash": ""
   },
   "db/migrate/20261103112817_add_requires_membership_to_users.rb": {
@@ -10032,9 +10032,9 @@
     "semantic_hash": ""
   },
   "test/controllers/users/confirmations_controller_test.rb": {
-    "mtime": 1794531395.0171566,
-    "seen": 1794582007.7867641,
-    "ast_hash": "edf85decd8670592e20c3d0be6b4ec5a",
+    "mtime": 1796161923.3380728,
+    "seen": 1796162334.852155,
+    "ast_hash": "962db9185ee561068d7dfd596de4fcc9",
     "semantic_hash": ""
   },
   "app/lib/mcp/safe_logger.rb": {
@@ -10980,9 +10980,9 @@
     "semantic_hash": ""
   },
   "test/integration/meta_pixel_tracking_test.rb": {
-    "mtime": 1796072273.7718642,
-    "seen": 1796072478.433884,
-    "ast_hash": "d8ce114ebfd49c0ff4aca3c74bc9ab18",
+    "mtime": 1796161923.3389604,
+    "seen": 1796162334.85346,
+    "ast_hash": "87e39c4f45ac182444867ee7c87a6e83",
     "semantic_hash": ""
   },
   "test/models/meta_pixel_event_test.rb": {
@@ -10992,9 +10992,9 @@
     "semantic_hash": ""
   },
   "docs/meta_pixel.md": {
-    "mtime": 1795967311.9320245,
-    "seen": 1795967564.450411,
-    "ast_hash": "a31acf5134d56332f921e60628a0ca97",
+    "mtime": 1796162121.7155004,
+    "seen": 1796162334.8760262,
+    "ast_hash": "d4be8dc9663e230d60b7a9249d18b927",
     "semantic_hash": ""
   },
   "app/helpers/meta_pixel_helper.rb": {
