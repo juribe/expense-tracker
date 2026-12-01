@@ -1,0 +1,15 @@
+<header class="auth-register-header">
+  <div class="auth-register-header-inner">
+    <%= link_to root_path,
+                class: "auth-register-brand",
+                aria: { label: t("auth.registration.home_link", app_name: AppName.current) } do %>
+      <img src="/brand/yogasto-logo-claro.svg" alt="<%= AppName.current %>" class="auth-register-logo auth-brand-logo-light">
+      <img src="/brand/yogasto-logo-fondo-oscuro.svg" alt="<%= AppName.current %>" class="auth-register-logo auth-brand-logo-dark">
+    <% end %>
+
+    <p class="auth-register-login">
+      <span><%= t("auth.sign_in_prompt") %></span>
+      <%= link_to t("auth.log_in"), new_session_path(resource_name) %>
+    </p>
+  </div>
+</header>

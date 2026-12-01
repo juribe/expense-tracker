@@ -1,0 +1,74 @@
+<div class="<%= ["auth-preview", local_assigns[:extra_class]].compact.join(" ") %>" aria-hidden="true">
+  <div class="auth-preview-window">
+    <div class="auth-preview-head">
+      <div class="auth-preview-brand">
+        <span class="auth-mini-icon"><img src="/brand/yogasto-simbolo.png" alt="" width="14" height="14"></span>
+        <%= AppName.current %>
+      </div>
+      <div class="auth-period">
+        <%= t("auth.intro.preview.period") %>
+        <i class="ti ti-chevron-down"></i>
+      </div>
+    </div>
+
+    <div class="auth-preview-body">
+      <div class="auth-preview-nav">
+        <div class="auth-navrow auth-navrow-active"><i class="ti ti-layout-dashboard"></i> <%= t("auth.intro.preview.nav.dashboard") %></div>
+        <div class="auth-navrow"><i class="ti ti-receipt"></i> <%= t("auth.intro.preview.nav.expenses") %></div>
+        <div class="auth-navrow"><i class="ti ti-download"></i> <%= t("auth.intro.preview.nav.incomes") %></div>
+        <div class="auth-navrow"><i class="ti ti-arrows-exchange"></i> <%= t("auth.intro.preview.nav.transfers") %></div>
+        <div class="auth-navrow"><i class="ti ti-tags"></i> <%= t("auth.intro.preview.nav.categories") %></div>
+        <div class="auth-navrow"><i class="ti ti-chart-pie"></i> <%= t("auth.intro.preview.nav.reports") %></div>
+      </div>
+
+      <div class="auth-dash">
+        <div class="auth-small-label"><%= t("auth.intro.preview.expenses_label") %></div>
+        <div class="auth-total">
+          <%= t("auth.intro.preview.expenses_total") %>
+          <span class="auth-change"><i class="ti ti-arrow-up-right"></i> 12%</span>
+        </div>
+
+        <div class="auth-chart">
+          <div class="auth-bar"></div>
+          <div class="auth-bar"></div>
+          <div class="auth-bar"></div>
+          <div class="auth-bar"></div>
+          <div class="auth-bar"></div>
+          <div class="auth-bar"></div>
+          <div class="auth-bar"></div>
+          <div class="auth-bar"></div>
+          <div class="auth-bar"></div>
+          <div class="auth-bar"></div>
+        </div>
+        <div class="auth-months">
+          <% t("auth.intro.preview.months").each do |month| %>
+            <span><%= month %></span>
+          <% end %>
+        </div>
+
+        <div class="auth-categories">
+          <div class="auth-cat">
+            <span><%= t("auth.intro.preview.categories.food") %></span>
+            <div class="auth-track"><div class="auth-fill"></div></div>
+            <span class="auth-pct">38%</span>
+          </div>
+          <div class="auth-cat">
+            <span><%= t("auth.intro.preview.categories.transport") %></span>
+            <div class="auth-track"><div class="auth-fill"></div></div>
+            <span class="auth-pct">22%</span>
+          </div>
+          <div class="auth-cat">
+            <span><%= t("auth.intro.preview.categories.housing") %></span>
+            <div class="auth-track"><div class="auth-fill"></div></div>
+            <span class="auth-pct">15%</span>
+          </div>
+          <div class="auth-cat">
+            <span><%= t("auth.intro.preview.categories.entertainment") %></span>
+            <div class="auth-track"><div class="auth-fill"></div></div>
+            <span class="auth-pct">8%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

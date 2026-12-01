@@ -56,6 +56,11 @@ Rails.application.routes.draw do
 
   # Allow sign out via GET as a no-JS fallback (Turbo/JS may not be loaded)
   devise_scope :user do
+    # Post-sign-up state for confirmable accounts. The address comes from the
+    # session set by Users::RegistrationsController#create, never from params.
+    get "users/confirmation_pending",
+        to: "users/registrations#confirmation_pending",
+        as: :user_confirmation_pending
     get "users/sign_out", to: "users/sessions#destroy", as: :user_session_sign_out_get
     post "users/recovery_code_authentication",
          to: "users/recovery_code_authentications#create",

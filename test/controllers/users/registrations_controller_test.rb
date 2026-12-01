@@ -43,6 +43,9 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :unprocessable_entity
+    assert_select "#user_consents_error"
+    assert_select "#user_terms_accepted[aria-describedby='user_consents_error']"
+    assert_select "#user_privacy_accepted[aria-describedby='user_consents_error']"
     assert_includes response.body, I18n.t("auth.consents.terms_required", default: "Debes aceptar los Términos y condiciones para crear tu cuenta.")
     assert_includes response.body, I18n.t("auth.consents.privacy_required", default: "Debes aceptar la Política de privacidad para crear tu cuenta.")
   end
@@ -286,6 +289,80 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to root_path
+  end
+
+  test "sign up without password confirmation succeeds with the current password rules" do
+    sign_out :user
+    email = "no-password-confirmation-#{SecureRandom.hex(4)}@example.com"
+
+    assert_difference("User.count", 1) do
+      post user_registration_path, params: {
+        user: {
+          name: "Sin Confirmación",
+          email: email,
+          password: "password123",
+          terms_accepted: "1",
+          privacy_accepted: "1"
+        }
+      }
+    end
+
+    user = User.find_by!(email: email)
+    assert user.valid_password?("password123")
+    assert_not user.confirmed?
+    assert_redirected_to user_confirmation_pending_path
+  end
+
+  test "sign up still rejects a password that does not meet the minimum length without confirmation" do
+    sign_out :user
+
+    assert_no_difference("User.count") do
+      post user_registration_path, params: {
+        user: {
+          name: "Contraseña Corta",
+          email: "short-password-without-confirmation@example.com",
+          password: "short",
+          terms_accepted: "1",
+          privacy_accepted: "1"
+        }
+      }
+    end
+
+    assert_response :unprocessable_entity
+    assert_select "#user_password_error"
+  end
+
+  test "confirmation pending page shows the address used to sign up" do
+    sign_out :user
+    email = "pending-email-#{SecureRandom.hex(4)}@example.com"
+
+    post user_registration_path, params: {
+      user: {
+        name: "Pendiente",
+        email: email,
+        password: "password123",
+        terms_accepted: "1",
+        privacy_accepted: "1"
+      }
+    }
+
+    assert_redirected_to user_confirmation_pending_path
+    follow_redirect!
+
+    assert_response :success
+    assert_select "[data-testid='confirmation-email']", text: /#{Regexp.escape(email)}/
+    assert_select "form[action='#{user_confirmation_path}'] input[name='user[email]'][value='#{email}']"
+  end
+
+  test "confirmation pending page without a pending sign up redirects to sign in" do
+    sign_out :user
+
+    get user_confirmation_pending_path
+
+    assert_redirected_to new_user_session_path
+    follow_redirect!
+    assert_response :success
+    assert_select ".alert-danger"
   end
 
   private

@@ -1,0 +1,18 @@
+<section class="auth-intro auth-intro-register" aria-label="<%= t("auth.intro.aria_label", app_name: AppName.current) %>">
+  <div class="auth-pitch auth-pitch-register">
+    <div class="auth-kicker"><%= t("auth.registration.kicker") %></div>
+    <%= content_tag(local_assigns[:title_tag] || :h1, class: "auth-title") { t("auth.registration.title_html") } %>
+    <p class="auth-lead"><%= t("auth.registration.lead") %></p>
+  </div>
+
+  <ul class="auth-benefits">
+    <% t("auth.registration.benefits").each do |benefit| %>
+      <li class="auth-benefit">
+        <span class="auth-benefit-icon" aria-hidden="true"><i class="ti ti-check"></i></span>
+        <span><%= benefit %></span>
+      </li>
+    <% end %>
+  </ul>
+
+  <%= render "devise/shared/dashboard_preview", extra_class: "auth-preview-register" %>
+</section>

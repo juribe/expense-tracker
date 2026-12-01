@@ -106,8 +106,9 @@ confirmación del correo es un paso posterior de activación y no se usa para el
 evento.
 
 - Se crea un `MetaPixelEvent` con `event_id = registration-<user_id>`.
-- El evento se guarda en la sesión para entregarlo en la siguiente página,
-  incluso si el usuario aún no ha confirmado el correo.
+- El evento se guarda en la sesión para entregarlo en la pantalla de
+  confirmación pendiente (`/users/confirmation_pending`), incluso si el usuario
+  aún no ha confirmado el correo.
 - No se dispara si el formulario falla, si hay errores de validación ni al
   mostrar el formulario.
 - El índice único de `event_id` impide duplicados.
@@ -161,8 +162,10 @@ envía únicamente `content_name`, `content_category` y `content_type` desde el
 navegador; no se persisten datos financieros.
 
 Las URLs de páginas internas no se envían porque el pixel no se carga allí. Las
-páginas de confirmación de correo y recuperación de contraseña tampoco cargan el
-pixel, para no exponer tokens de la URL.
+páginas de confirmación de correo con token y recuperación de contraseña tampoco
+cargan el pixel, para no exponer tokens de la URL. La pantalla de confirmación
+pendiente no contiene tokens y solo entrega el `CompleteRegistration` ya
+registrado tras crear la cuenta.
 
 ## 6. Verificación
 

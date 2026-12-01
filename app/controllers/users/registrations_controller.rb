@@ -25,12 +25,25 @@ class Users::RegistrationsController < Devise::RegistrationsController
     super do |resource|
       next unless resource.persisted?
 
-      event = MetaPixel::Recorder.registration(resource)
-      next unless event
-
-      session[:meta_pixel_event_ids] = (Array(session[:meta_pixel_event_ids]) | [ event.id ])
-      session[:meta_pixel_event_owner_id] = resource.id
+      remember_pending_confirmation(resource)
+      record_registration_event(resource)
     end
+  end
+
+  # The confirmation screen is reached right after sign-up. The address is read
+  # from the session so it can never be supplied or probed through the URL.
+  def confirmation_pending
+    return redirect_to root_path if user_signed_in?
+
+    # The page already explains the next step, so Devise's generic sign-up
+    # notice would only duplicate the message.
+    flash.delete(:notice) if flash[:notice] == t("devise.registrations.signed_up_but_unconfirmed")
+
+    @pending_confirmation_email = session[:pending_confirmation_email].to_s
+    return if @pending_confirmation_email.present?
+
+    redirect_to new_session_path(resource_name),
+                alert: t("auth.registration.confirmation.email_missing")
   end
 
   protected
@@ -68,6 +81,20 @@ class Users::RegistrationsController < Devise::RegistrationsController
     return true if credential&.verify_and_consume!(params[:totp_code])
 
     RecoveryCode.consume!(current_user, params[:recovery_code]).present?
+  end
+
+  def remember_pending_confirmation(resource)
+    return unless resource.respond_to?(:confirmed?) && !resource.confirmed?
+
+    session[:pending_confirmation_email] = resource.email
+  end
+
+  def record_registration_event(resource)
+    event = MetaPixel::Recorder.registration(resource)
+    return unless event
+
+    session[:meta_pixel_event_ids] = (Array(session[:meta_pixel_event_ids]) | [ event.id ])
+    session[:meta_pixel_event_owner_id] = resource.id
   end
 
   # The registration form carries virtual consent fields. Mark the resource so
@@ -112,6 +139,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
   protected
 
   def after_inactive_sign_up_path_for(resource)
+    return user_confirmation_pending_path if resource.inactive_message == :unconfirmed
+
     super
   end
 end

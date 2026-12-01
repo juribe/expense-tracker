@@ -15,31 +15,42 @@ class DeviseAuthFlowsTest < ActionDispatch::IntegrationTest
     @user.confirm
   end
 
-  test "sign up page renders the required fields and navigation links" do
+  test "sign up page renders the conversion layout and required fields" do
     get new_user_registration_path
     assert_response :success
-    assert_select "h1", text: I18n.t("auth.sign_up")
+    assert_select "h1", text: /Empieza a entender a dónde se va tu plata/
+    assert_select "h2", text: "Crea tu cuenta gratis"
+    assert_select ".auth-benefit", count: 3
+    assert_select ".auth-benefit", text: /Ten tus gastos e ingresos en un solo lugar/
+    assert_select ".auth-benefit", text: /Registra tus movimientos fácilmente/
+    assert_select ".auth-benefit", text: /Visualiza tus hábitos y encuentra oportunidades de ahorro/
     assert_select "#user_name[required]"
     assert_select "#user_name[maxlength='255']"
-    assert_select "#user_email"
-    assert_select "#user_password"
-    assert_select "#user_password_confirmation"
+    assert_select "#user_name[autocomplete='name']"
+    assert_select "#user_name[autofocus]", count: 0
+    assert_select "#user_email[autocomplete='email']"
+    assert_select "#user_password[autocomplete='new-password']"
+    assert_select "#user_password_confirmation", count: 0
     assert_select "#user_terms_accepted"
     assert_select "#user_privacy_accepted"
     assert_select "#user_marketing_consent"
-    assert_select "a[href='/terminos-y-condiciones']",
+    assert_select "a[href='/terminos-y-condiciones']", minimum: 1,
                   text: I18n.t("auth.consents.terms_link", default: "Términos y condiciones")
-    assert_select "a[href='/privacidad']",
+    assert_select "a[href='/privacidad']", minimum: 1,
                   text: I18n.t("auth.consents.privacy_link", default: "Política de privacidad")
-    assert_select "button[type='submit']", text: I18n.t("auth.sign_up")
+    assert_select "button[type='submit']", text: /Crear mi cuenta gratis/
     assert_select "a[href='#{new_user_session_path}']", text: I18n.t("auth.log_in")
-    assert_select "a[href='#{new_user_confirmation_path}']", text: I18n.t("auth.resend_confirmation")
+    assert_select "a[href='#{new_user_confirmation_path}']", count: 0
+    assert_select "meta[name='description']"
   end
 
-  test "password visibility toggles are not in the tab order on sign up" do
+  test "sign up offers one keyboard accessible password visibility toggle" do
     get new_user_registration_path
 
-    assert_select ".auth-toggle[tabindex='-1']", count: 2
+    assert_select ".auth-toggle", count: 1
+    assert_select ".auth-toggle[data-toggle-pw-target='#user_password']"
+    assert_select ".auth-toggle[tabindex='-1']", count: 0
+    assert_select ".auth-toggle[aria-pressed='false']"
   end
 
   test "sign up page makes legal consents required and leaves marketing optional" do
@@ -53,12 +64,13 @@ class DeviseAuthFlowsTest < ActionDispatch::IntegrationTest
     assert_select "#user_marketing_consent[checked]", count: 0
   end
 
-  test "sign up page renders inside the dedicated auth layout" do
+  test "sign up page renders inside the dedicated auth layout with a simple header" do
     get new_user_registration_path
 
     assert_response :success
     assert_select "[data-testid='auth-page']", count: 1
-    assert_select ".auth-intro"
+    assert_select ".auth-register-header"
+    assert_select ".auth-intro-register"
     assert_select ".auth-card form.auth-form"
     assert_select "#main-wrapper", count: 0
   end
@@ -112,7 +124,7 @@ class DeviseAuthFlowsTest < ActionDispatch::IntegrationTest
     assert_select "#user_name[maxlength='255']"
   end
 
-  test "sign up creates an unconfirmed user and sends a confirmation email" do
+  test "sign up creates an unconfirmed user without asking for password confirmation" do
     assert_difference("User.count", 1) do
       assert_emails 1 do
         post user_registration_path, params: {
@@ -120,7 +132,6 @@ class DeviseAuthFlowsTest < ActionDispatch::IntegrationTest
             name: "Jane Doe",
             email: "jane@example.com",
             password: "password123",
-            password_confirmation: "password123",
             terms_accepted: "1",
             privacy_accepted: "1",
             marketing_consent: "0"
@@ -130,34 +141,73 @@ class DeviseAuthFlowsTest < ActionDispatch::IntegrationTest
     end
     user = User.find_by(email: "jane@example.com")
     assert_equal "Jane Doe", user.name
+    assert user.valid_password?("password123")
     assert_not user.confirmed?
     assert_equal 2, user.user_consents.legal.count
     assert_equal 1, user.user_consents.marketing.count
-    assert_redirected_to root_path
+    assert_redirected_to user_confirmation_pending_path
   end
 
-  test "sign up lands on the home page with the confirmation email notice" do
-    create_maglev_site!
-
+  test "sign up lands on a clear confirmation pending page with the email and resend action" do
     post user_registration_path, params: {
       user: {
         name: "Jane Doe",
         email: "jane@example.com",
         password: "password123",
-        password_confirmation: "password123",
         terms_accepted: "1",
         privacy_accepted: "1",
         marketing_consent: "0"
       }
     }
-    assert_redirected_to root_path
+    assert_redirected_to user_confirmation_pending_path
     follow_redirect!
 
     assert_response :success
-    assert_select "#flashTitle", text: I18n.t("devise.registrations.signed_up_but_unconfirmed")
+    assert_select "h1", text: "¡Tu cuenta está casi lista!"
+    assert_select "[data-testid='confirmation-email']", text: /jane@example.com/
+    assert_select ".auth-pending-steps li", count: 3
+    assert_select "form[action='#{user_confirmation_path}'] button[type='submit']", text: /Reenviar correo/
+    assert_select "a[href='#{new_user_session_path}']", text: /Volver a iniciar sesión/
+    assert_select "meta[name='robots'][content*='noindex']"
   end
 
-  test "sign up with mismatched passwords re-renders the form with errors" do
+  test "sign up with an existing email shows the error next to the email field" do
+    assert_no_difference("User.count") do
+      post user_registration_path, params: {
+        user: {
+          name: "Jane Doe",
+          email: @user.email,
+          password: "password123",
+          terms_accepted: "1",
+          privacy_accepted: "1"
+        }
+      }
+    end
+
+    assert_response :unprocessable_entity
+    assert_select "#user_email_error", text: /ya está en uso/
+    assert_select "#user_email[value='#{@user.email}']"
+    assert_select "#error_explanation"
+    assert_select ".auth-error-title", text: "Revisa los datos de tu cuenta:"
+  end
+
+  test "sign up without a name shows the error next to the name field" do
+    post user_registration_path, params: {
+      user: {
+        name: "",
+        email: "jane@example.com",
+        password: "password123",
+        terms_accepted: "1",
+        privacy_accepted: "1"
+      }
+    }
+
+    assert_response :unprocessable_entity
+    assert_select "#user_name_error", text: /no puede estar en blanco/
+    assert_select "#user_name"
+  end
+
+  test "sign up with mismatched passwords re-renders the form with an inline password error" do
     assert_no_difference("User.count") do
       post user_registration_path, params: {
         user: {
@@ -173,6 +223,7 @@ class DeviseAuthFlowsTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     assert_select "#error_explanation"
     assert_select ".alert-danger"
+    assert_select "#user_password_error", text: /no coincide/
     assert_select "[data-testid='auth-page']", count: 1
   end
 

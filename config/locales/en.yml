@@ -2573,6 +2573,8 @@ en:
     two_factor_title: "Two-step verification"
     two_factor_subtitle: "Confirm your identity with your security key or a recovery code."
     use_security_key: "Use security key"
+    show_password: "Show password"
+    hide_password: "Hide password"
     consents:
       terms_prefix: "I have read and accept the"
       terms_link: "Terms and conditions"
@@ -2583,6 +2585,46 @@ en:
       optional: "Optional"
       terms_required: "You must accept the Terms and conditions to create your account."
       privacy_required: "You must accept the Privacy policy to create your account."
+    registration:
+      page_title: "Create a free account"
+      meta_description: "Create your free Yogasto account and start understanding where your money goes. Track expenses, organize your accounts and discover habits to make better decisions with your money."
+      home_link: "Go to the %{app_name} home page"
+      kicker: "Simple personal finance"
+      title_html: "Start understanding<br> where your <span>money goes.</span>"
+      lead: "Track your expenses, organize your accounts and discover habits to make better decisions with your money."
+      benefits:
+        - "Keep your expenses and income in one place."
+        - "Record your transactions easily."
+        - "See your habits and find savings opportunities."
+      form_title: "Create your free account"
+      form_subtitle: "You only need your name, email and a password."
+      errors:
+        heading: "Check your account details:"
+      trial_notice: "You are creating your account to start the %{days}-day free trial."
+      payment_option_notice: "Your selection: %{name} — $%{price} %{currency}"
+      submit: "Create my free account"
+      submitting: "Creating your account…"
+      trust:
+        privacy: "Your finances are private."
+      legal_prefix: "By creating your account you accept the"
+      legal_and: "and the"
+      terms_link: "Terms and conditions"
+      privacy_link: "Privacy policy"
+      confirmation:
+        page_title: "Confirm your email"
+        heading: "Your account is almost ready!"
+        body: "We sent a confirmation email to"
+        instructions_title: "To activate your account:"
+        instructions:
+          - "Open the Yogasto email in your inbox."
+          - "Click the confirmation link."
+          - "If you cannot find it after a few minutes, check your spam or promotions folder."
+        spam_tip: "The email may take a few minutes. Also check your spam or promotions folder."
+        resend: "Resend confirmation email"
+        resending: "Resending…"
+        resent: "We sent you a new confirmation email. Check your inbox and spam folder."
+        back_to_login: "Back to sign in"
+        email_missing: "Sign in to continue confirming your account."
 
   profile:
     communications:

@@ -1,34 +1,81 @@
-<% content_for :title, "#{t("auth.sign_up")} | #{AppName.current}" %>
+<% content_for :title, t("auth.registration.page_title") %>
+<% content_for :meta_description, t("auth.registration.meta_description") %>
+<% content_for :auth_page_class, "auth-page-register" %>
+<% content_for :auth_header do %>
+  <%= render "devise/registrations/header" %>
+<% end %>
+<% content_for :auth_intro do %>
+  <%= render "devise/registrations/intro" %>
+<% end %>
 
-<div class="auth-heading">
-  <h1><%= t("auth.sign_up") %></h1>
-  <p><%= t("auth.sign_up_subtitle") %></p>
+<div class="auth-heading auth-heading-register">
+  <h2><%= t("auth.registration.form_title") %></h2>
+  <p><%= t("auth.registration.form_subtitle") %></p>
 </div>
 
 <% if params[:trial].present? || session[:trial_intent] %>
-  <div class="auth-field"><p>Estás creando tu cuenta para comenzar la prueba gratuita de <%= PaymentEngine::Configuration.free_trial_duration_days %> días.</p></div>
+  <p class="auth-intent">
+    <i class="ti ti-gift" aria-hidden="true"></i>
+    <span><%= t("auth.registration.trial_notice", days: PaymentEngine::Configuration.free_trial_duration_days) %></span>
+  </p>
 <% elsif params[:payment_option_id].present? || session[:pending_payment_option_id] %>
-  <% po = PaymentEngine::PaymentOption.find_by(id: (params[:payment_option_id] || session[:pending_payment_option_id])) %>
-  <% if po %><div class="auth-field"><p>Tu selección: <%= po.name %> — $<%= number_with_delimiter(po.price.to_i, delimiter: ".") %> <%= po.currency %></p></div><% end %>
+  <% payment_option = PaymentEngine::PaymentOption.find_by(id: (params[:payment_option_id] || session[:pending_payment_option_id])) %>
+  <% if payment_option %>
+    <p class="auth-intent">
+      <i class="ti ti-credit-card" aria-hidden="true"></i>
+      <span><%= t("auth.registration.payment_option_notice",
+                   name: payment_option.name,
+                   price: number_with_delimiter(payment_option.price.to_i, delimiter: "."),
+                   currency: payment_option.currency) %></span>
+    </p>
+  <% end %>
 <% end %>
 
 <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "auth-form" }) do |f| %>
   <%= hidden_field_tag :trial, (params[:trial] || session[:trial_intent]) %>
   <%= hidden_field_tag :payment_option_id, (params[:payment_option_id] || session[:pending_payment_option_id]) %>
-  <%= render "devise/shared/error_messages", resource: resource %>
 
+  <% if resource.errors.any? %>
+    <div id="error_explanation" class="alert alert-danger auth-alert" role="alert" data-turbo-temporary>
+      <p class="auth-error-title"><%= t("auth.registration.errors.heading") %></p>
+      <ul class="auth-error-list">
+        <% resource.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% name_errors = resource.errors[:name] %>
   <div class="auth-field">
     <%= f.label :name, class: "auth-label" %>
-    <%= f.text_field :name, autofocus: true, autocomplete: "name",
-                     required: true, maxlength: User::NAME_MAX_LENGTH,
-                     class: "auth-input", placeholder: t("auth.name_placeholder") %>
+    <%= f.text_field :name,
+                     autocomplete: "name",
+                     required: true,
+                     maxlength: User::NAME_MAX_LENGTH,
+                     class: "auth-input",
+                     placeholder: t("auth.name_placeholder"),
+                     aria: { invalid: name_errors.any?, describedby: ("user_name_error" if name_errors.any?) } %>
+    <% if name_errors.any? %>
+      <p class="auth-field-error" id="user_name_error"><%= name_errors.first %></p>
+    <% end %>
   </div>
 
+  <% email_errors = resource.errors[:email] %>
   <div class="auth-field">
     <%= f.label :email, class: "auth-label" %>
-    <%= f.email_field :email, autocomplete: "email", class: "auth-input", placeholder: t("auth.email_placeholder") %>
+    <%= f.email_field :email,
+                      autocomplete: "email",
+                      required: true,
+                      class: "auth-input",
+                      placeholder: t("auth.email_placeholder"),
+                      aria: { invalid: email_errors.any?, describedby: ("user_email_error" if email_errors.any?) } %>
+    <% if email_errors.any? %>
+      <p class="auth-field-error" id="user_email_error"><%= email_errors.first %></p>
+    <% end %>
   </div>
 
+  <% password_errors = (resource.errors[:password] + resource.errors[:password_confirmation]).uniq %>
   <div class="auth-field">
     <div class="auth-label-row">
       <%= f.label :password, class: "auth-label" %>
@@ -37,28 +84,34 @@
       <% end %>
     </div>
     <div class="auth-input-wrap">
-      <%= f.password_field :password, autocomplete: "new-password", class: "auth-input auth-input-password", placeholder: t("auth.password_placeholder") %>
-      <button type="button" class="auth-toggle" data-toggle-pw-target="#user_password" tabindex="-1"
-              aria-label="<%= t('auth.show_password') %>" title="<%= t('auth.show_password') %>">
-        <i class="ti ti-eye"></i>
+      <%= f.password_field :password,
+                           autocomplete: "new-password",
+                           required: true,
+                           class: "auth-input auth-input-password",
+                           placeholder: t("auth.password_placeholder"),
+                           aria: { invalid: password_errors.any?, describedby: ("user_password_error" if password_errors.any?) } %>
+      <button type="button"
+              class="auth-toggle"
+              data-toggle-pw-target="#user_password"
+              data-show-label="<%= t("auth.show_password") %>"
+              data-hide-label="<%= t("auth.hide_password") %>"
+              aria-label="<%= t("auth.show_password") %>"
+              aria-pressed="false"
+              title="<%= t("auth.show_password") %>">
+        <i class="ti ti-eye" aria-hidden="true"></i>
       </button>
     </div>
+    <% if password_errors.any? %>
+      <p class="auth-field-error" id="user_password_error"><%= password_errors.first %></p>
+    <% end %>
   </div>
 
-  <div class="auth-field">
-    <%= f.label :password_confirmation, class: "auth-label" %>
-    <div class="auth-input-wrap">
-      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "auth-input auth-input-password", placeholder: t("auth.password_repeat_placeholder") %>
-      <button type="button" class="auth-toggle" data-toggle-pw-target="#user_password_confirmation" tabindex="-1"
-              aria-label="<%= t('auth.show_password') %>" title="<%= t('auth.show_password') %>">
-        <i class="ti ti-eye"></i>
-      </button>
-    </div>
-  </div>
-
+  <% legal_error_messages = [t("auth.consents.terms_required"), t("auth.consents.privacy_required")] %>
+  <% legal_errors = resource.errors[:base] & legal_error_messages %>
   <div class="auth-consents" data-testid="registration-consents">
     <div class="auth-consent">
-      <%= f.check_box :terms_accepted, required: true, class: "auth-consent-input" %>
+      <%= f.check_box :terms_accepted, required: true, class: "auth-consent-input",
+                      aria: { describedby: ("user_consents_error" if legal_errors.any?) } %>
       <label for="user_terms_accepted" class="auth-consent-copy">
         <span><%= t("auth.consents.terms_prefix") %></span>
         <%= link_to t("auth.consents.terms_link"), "/terminos-y-condiciones",
@@ -67,7 +120,8 @@
     </div>
 
     <div class="auth-consent">
-      <%= f.check_box :privacy_accepted, required: true, class: "auth-consent-input" %>
+      <%= f.check_box :privacy_accepted, required: true, class: "auth-consent-input",
+                      aria: { describedby: ("user_consents_error" if legal_errors.any?) } %>
       <label for="user_privacy_accepted" class="auth-consent-copy">
         <span><%= t("auth.consents.privacy_prefix") %></span>
         <%= link_to t("auth.consents.privacy_link"), "/privacidad",
@@ -83,26 +137,32 @@
         <span class="auth-consent-optional"><%= t("auth.consents.optional") %></span>
       </label>
     </div>
+
+    <% if legal_errors.any? %>
+      <div class="auth-consent-errors" id="user_consents_error">
+        <% legal_errors.each do |message| %>
+          <p class="auth-field-error"><%= message %></p>
+        <% end %>
+      </div>
+    <% end %>
   </div>
 
-  <button type="submit" class="auth-submit">
-    <span><%= t("auth.sign_up") %></span>
+  <button type="submit" class="auth-submit" data-loading-text="<%= t("auth.registration.submitting") %>">
+    <span><%= t("auth.registration.submit") %></span>
     <i class="ti ti-arrow-right" aria-hidden="true"></i>
   </button>
 <% end %>
 
-<div class="auth-privacy">
-  <i class="ti ti-shield-check" aria-hidden="true"></i>
-  <span><%= t("auth.privacy") %></span>
+<div class="auth-trust">
+  <p>
+    <span class="auth-trust-icon" aria-hidden="true">🔒</span>
+    <span><%= t("auth.registration.trust.privacy") %></span>
+  </p>
 </div>
 
-<div class="auth-divider"></div>
-
-<p class="auth-footer-link">
-  <%= t("auth.sign_in_prompt") %>
-  <%= link_to t("auth.log_in"), new_session_path(resource_name) %>
+<p class="auth-legal-links">
+  <%= t("auth.registration.legal_prefix") %>
+  <%= link_to t("auth.registration.terms_link"), "/terminos-y-condiciones", target: "_blank", rel: "noopener" %>,
+  <%= t("auth.registration.legal_and") %>
+  <%= link_to t("auth.registration.privacy_link"), "/privacidad", target: "_blank", rel: "noopener" %>.
 </p>
-
-<div class="auth-links">
-  <%= render "devise/shared/secondary_links" %>
-</div>

@@ -5,6 +5,19 @@ class Users::ConfirmationsController < Devise::ConfirmationsController
 
   protected
 
+  # The post-sign-up screen resends through this same Devise action. Return
+  # there instead of the generic sign-in screen so the instructions and the
+  # address stay visible after a resend.
+  def after_resending_confirmation_instructions_path_for(resource_name)
+    if params[:return_to] == "confirmation_pending" &&
+       session[:pending_confirmation_email].present?
+      flash[:notice] = t("auth.registration.confirmation.resent")
+      return user_confirmation_pending_path
+    end
+
+    super
+  end
+
   def after_confirmation_path_for(resource_name, resource)
     if session[:trial_intent]
       # Route to plans page where user (now signed in after confirmation? confirmation doesn't sign in automatically)

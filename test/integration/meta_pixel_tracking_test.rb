@@ -185,17 +185,17 @@ class MetaPixelTrackingTest < ActionDispatch::IntegrationTest
         }
       end
 
-      assert_redirected_to root_path
+      assert_redirected_to user_confirmation_pending_path
       event = MetaPixelEvent.find_by!(event_id: "registration-#{User.find_by!(email: email).id}")
       assert_nil event.delivered_at
 
-      get pricing_path
+      follow_redirect!
       assert_response :success
       assert_select 'script[src*="meta_pixel"]', count: 1
       assert_includes response.body, "CompleteRegistration"
       refute_nil event.reload.delivered_at
 
-      get pricing_path
+      get user_confirmation_pending_path
       assert_response :success
       refute_includes response.body, "CompleteRegistration"
       assert_equal 1, MetaPixelEvent.where(name: "CompleteRegistration").count

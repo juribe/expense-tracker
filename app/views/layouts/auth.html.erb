@@ -3,6 +3,9 @@
   <head>
     <title><%= @page_title.present? ? "#{@page_title} | #{AppName.current}" : (content_for(:title) || AppName.current) %></title>
     <meta name="robots" content="<%= (controller_name == "home" && action_name == "index") ? "index, follow" : "noindex, nofollow" %>">
+    <% if content_for?(:meta_description) %>
+      <meta name="description" content="<%= yield(:meta_description) %>">
+    <% end %>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="theme-color" content="#eaf2ff">
     <%= csrf_meta_tags %>
@@ -31,22 +34,29 @@
   </head>
 
   <body class="auth-body">
-    <div class="auth-page" data-testid="auth-page">
+    <div class="auth-page <%= yield(:auth_page_class) if content_for?(:auth_page_class) %>" data-testid="auth-page">
       <div class="auth-blob auth-blob-one" aria-hidden="true"></div>
       <div class="auth-blob auth-blob-two" aria-hidden="true"></div>
       <div class="auth-blob auth-blob-three" aria-hidden="true"></div>
 
-      <div class="auth-top-login">
-        <% if controller_name == "sessions" %>
-          <%= t("auth.sign_up_prompt") %>
-          <%= link_to t("auth.sign_up"), new_registration_path(resource_name) %>
-        <% else %>
-          <%= t("auth.sign_in_prompt") %>
-          <%= link_to t("auth.log_in"), new_session_path(resource_name) %>
-        <% end %>
-      </div>
+      <% if content_for?(:auth_header) %>
+        <%= yield :auth_header %>
+      <% else %>
+        <div class="auth-top-login">
+          <% if controller_name == "sessions" %>
+            <%= t("auth.sign_up_prompt") %>
+            <%= link_to t("auth.sign_up"), new_registration_path(resource_name) %>
+          <% else %>
+            <%= t("auth.sign_in_prompt") %>
+            <%= link_to t("auth.log_in"), new_session_path(resource_name) %>
+          <% end %>
+        </div>
+      <% end %>
 
       <main class="auth-shell">
+        <% if content_for?(:auth_intro) %>
+          <%= yield :auth_intro %>
+        <% else %>
         <section class="auth-intro" aria-label="<%= t("auth.intro.aria_label", app_name: AppName.current) %>">
           <div class="auth-brand">
             <%= link_to root_path, class: "auth-brand-link", aria: { label: t("auth.home_link", default: "Ir al inicio de Yogasto") } do %>
@@ -86,83 +96,11 @@
             </div>
           </div>
 
-          <div class="auth-preview" aria-hidden="true">
-            <div class="auth-preview-window">
-              <div class="auth-preview-head">
-                <div class="auth-preview-brand">
-                  <span class="auth-mini-icon"><img src="/brand/yogasto-simbolo.png" alt="" width="14" height="14"></span>
-                  <%= AppName.current %>
-                </div>
-                <div class="auth-period">
-                  <%= t("auth.intro.preview.period") %>
-                  <i class="ti ti-chevron-down"></i>
-                </div>
-              </div>
-
-              <div class="auth-preview-body">
-                <div class="auth-preview-nav">
-                  <div class="auth-navrow auth-navrow-active"><i class="ti ti-layout-dashboard"></i> <%= t("auth.intro.preview.nav.dashboard") %></div>
-                  <div class="auth-navrow"><i class="ti ti-receipt"></i> <%= t("auth.intro.preview.nav.expenses") %></div>
-                  <div class="auth-navrow"><i class="ti ti-download"></i> <%= t("auth.intro.preview.nav.incomes") %></div>
-                  <div class="auth-navrow"><i class="ti ti-arrows-exchange"></i> <%= t("auth.intro.preview.nav.transfers") %></div>
-                  <div class="auth-navrow"><i class="ti ti-tags"></i> <%= t("auth.intro.preview.nav.categories") %></div>
-                  <div class="auth-navrow"><i class="ti ti-chart-pie"></i> <%= t("auth.intro.preview.nav.reports") %></div>
-                </div>
-
-                <div class="auth-dash">
-                  <div class="auth-small-label"><%= t("auth.intro.preview.expenses_label") %></div>
-                  <div class="auth-total">
-                    <%= t("auth.intro.preview.expenses_total") %>
-                    <span class="auth-change"><i class="ti ti-arrow-up-right"></i> 12%</span>
-                  </div>
-
-                  <div class="auth-chart">
-                    <div class="auth-bar"></div>
-                    <div class="auth-bar"></div>
-                    <div class="auth-bar"></div>
-                    <div class="auth-bar"></div>
-                    <div class="auth-bar"></div>
-                    <div class="auth-bar"></div>
-                    <div class="auth-bar"></div>
-                    <div class="auth-bar"></div>
-                    <div class="auth-bar"></div>
-                    <div class="auth-bar"></div>
-                  </div>
-                  <div class="auth-months">
-                    <% t("auth.intro.preview.months").each do |month| %>
-                      <span><%= month %></span>
-                    <% end %>
-                  </div>
-
-                  <div class="auth-categories">
-                    <div class="auth-cat">
-                      <span><%= t("auth.intro.preview.categories.food") %></span>
-                      <div class="auth-track"><div class="auth-fill"></div></div>
-                      <span class="auth-pct">38%</span>
-                    </div>
-                    <div class="auth-cat">
-                      <span><%= t("auth.intro.preview.categories.transport") %></span>
-                      <div class="auth-track"><div class="auth-fill"></div></div>
-                      <span class="auth-pct">22%</span>
-                    </div>
-                    <div class="auth-cat">
-                      <span><%= t("auth.intro.preview.categories.housing") %></span>
-                      <div class="auth-track"><div class="auth-fill"></div></div>
-                      <span class="auth-pct">15%</span>
-                    </div>
-                    <div class="auth-cat">
-                      <span><%= t("auth.intro.preview.categories.entertainment") %></span>
-                      <div class="auth-track"><div class="auth-fill"></div></div>
-                      <span class="auth-pct">8%</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <%= render "devise/shared/dashboard_preview" %>
 
           <div class="auth-intro-foot"><%= t("auth.intro.foot") %></div>
         </section>
+        <% end %>
 
         <section class="auth-form-area" aria-label="<%= t("auth.intro.form_aria_label") %>">
           <div class="auth-card">

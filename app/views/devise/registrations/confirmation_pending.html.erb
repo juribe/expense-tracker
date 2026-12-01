@@ -1,0 +1,46 @@
+<% content_for :title, t("auth.registration.confirmation.page_title") %>
+<% content_for :auth_page_class, "auth-page-register auth-page-confirmation" %>
+<% content_for :auth_header do %>
+  <%= render "devise/registrations/header" %>
+<% end %>
+<% content_for :auth_intro do %>
+  <%= render "devise/registrations/intro", title_tag: :h2 %>
+<% end %>
+
+<div class="auth-heading auth-pending-heading">
+  <span class="auth-pending-icon" aria-hidden="true"><i class="ti ti-mail-opened"></i></span>
+  <h1><%= t("auth.registration.confirmation.heading") %></h1>
+  <p><%= t("auth.registration.confirmation.body") %></p>
+  <p class="auth-pending-email" data-testid="confirmation-email"><%= @pending_confirmation_email %></p>
+</div>
+
+<div class="auth-pending-steps-wrap">
+  <h2 class="auth-pending-title"><%= t("auth.registration.confirmation.instructions_title") %></h2>
+  <ol class="auth-pending-steps">
+    <% t("auth.registration.confirmation.instructions").each do |instruction| %>
+      <li><%= instruction %></li>
+    <% end %>
+  </ol>
+  <p class="auth-pending-tip">
+    <i class="ti ti-info-circle" aria-hidden="true"></i>
+    <span><%= t("auth.registration.confirmation.spam_tip") %></span>
+  </p>
+</div>
+
+<%= form_with url: user_confirmation_path,
+              method: :post,
+              scope: :user,
+              class: "auth-form auth-resend-form" do |f| %>
+  <%= hidden_field_tag :return_to, "confirmation_pending" %>
+  <%= f.hidden_field :email, value: @pending_confirmation_email %>
+
+  <button type="submit" class="auth-submit auth-submit-secondary"
+          data-loading-text="<%= t("auth.registration.confirmation.resending") %>">
+    <span><%= t("auth.registration.confirmation.resend") %></span>
+    <i class="ti ti-mail-forward" aria-hidden="true"></i>
+  </button>
+<% end %>
+
+<p class="auth-footer-link">
+  <%= link_to t("auth.registration.confirmation.back_to_login"), new_session_path(resource_name) %>
+</p>
