@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "app/controllers/dashboard_controller.rb": {
-    "mtime": 1795566952.7831745,
-    "seen": 1795566995.3354602,
-    "ast_hash": "99e10abd1c1a6d0210dac1f0d018555d",
+    "mtime": 1796164143.607799,
+    "seen": 1796164310.1534731,
+    "ast_hash": "80768c293701e57052610eb05aae9390",
     "semantic_hash": ""
   },
   "app/controllers/expenses_controller.rb": {
@@ -1020,15 +1020,15 @@
     "semantic_hash": ""
   },
   "config/locales/en.yml": {
-    "mtime": 1796162095.0180154,
-    "seen": 1796162334.874353,
-    "ast_hash": "2cde12a10d35fc564666ae0e43a20911",
+    "mtime": 1796163157.8351614,
+    "seen": 1796164310.223854,
+    "ast_hash": "90abf1afa63e7f54b83c1c5db92a481a",
     "semantic_hash": ""
   },
   "config/locales/es.yml": {
-    "mtime": 1796162146.2668872,
-    "seen": 1796162334.8743548,
-    "ast_hash": "ccce37a29afcd9a4763171c422c41003",
+    "mtime": 1796163153.6483736,
+    "seen": 1796164310.223855,
+    "ast_hash": "c112967c9f1a79a6af5da9420ef84b8d",
     "semantic_hash": ""
   },
   "config/queue.yml": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": "e496195eff725be31c96c856982de36f"
   },
   "db/seed_data/financial_institutions.yml": {
-    "mtime": 1796162395.8616226,
-    "seen": 1796162598.539476,
+    "mtime": 1796164212.61122,
+    "seen": 1796164310.2240179,
     "ast_hash": "e45792175dfd470a736fac899f79dd8d",
     "semantic_hash": ""
   },
@@ -1464,9 +1464,9 @@
     "semantic_hash": ""
   },
   "test/controllers/dashboard_controller_test.rb": {
-    "mtime": 1794637868.2979984,
-    "seen": 1794638041.663071,
-    "ast_hash": "2f85fffe22db86bd6bf33dd428841f73",
+    "mtime": 1796164150.0961869,
+    "seen": 1796164310.1981308,
+    "ast_hash": "20fad541fd6cbdc55254d09a37b320ba",
     "semantic_hash": ""
   },
   "test/integration/app_health_test.rb": {
@@ -8256,9 +8256,9 @@
     "semantic_hash": ""
   },
   "test/services/financial_habits/analysis_test.rb": {
-    "mtime": 1793908771.3257356,
-    "seen": 1793909326.605428,
-    "ast_hash": "4821b0421b7750d39352b73d9c5472a0",
+    "mtime": 1796164155.816062,
+    "seen": 1796164310.212121,
+    "ast_hash": "e654462957277dcebcde6d4656b57060",
     "semantic_hash": ""
   },
   "app/services/financial_habits/behavior_change_analyzer.rb": {
@@ -8292,9 +8292,9 @@
     "semantic_hash": ""
   },
   "test/services/financial_habits/detail_test.rb": {
-    "mtime": 1793912324.9464147,
-    "seen": 1793912353.5288131,
-    "ast_hash": "c02e36e23c7ee47a7df331900f406533",
+    "mtime": 1796164160.4463086,
+    "seen": 1796164310.212123,
+    "ast_hash": "a2379b36f40a8b34b7f4e8da8eb303ef",
     "semantic_hash": ""
   },
   "app/assets/javascripts/financial_habits.js": {

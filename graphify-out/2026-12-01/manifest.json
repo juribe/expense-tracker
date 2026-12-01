@@ -624,9 +624,9 @@
     "semantic_hash": ""
   },
   "playwright/auth.spec.js": {
-    "mtime": 1796161923.3376086,
-    "seen": 1796162334.8460748,
-    "ast_hash": "ee008be9d48615b19ef795ab5c8699bd",
+    "mtime": 1796162758.2647858,
+    "seen": 1796162795.774184,
+    "ast_hash": "e7322639ae7aab6c465dfc901a894116",
     "semantic_hash": ""
   },
   "playwright/categories.spec.js": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": "e496195eff725be31c96c856982de36f"
   },
   "db/seed_data/financial_institutions.yml": {
-    "mtime": 1796161818.0737762,
-    "seen": 1796162334.8745139,
+    "mtime": 1796162395.8616226,
+    "seen": 1796162598.539476,
     "ast_hash": "e45792175dfd470a736fac899f79dd8d",
     "semantic_hash": ""
   },
@@ -4998,9 +4998,9 @@
     "semantic_hash": ""
   },
   "test/controllers/users/registrations_controller_test.rb": {
-    "mtime": 1796161923.3383505,
-    "seen": 1796162334.852293,
-    "ast_hash": "523993fad98cfa97d92cdcaba19a9ec9",
+    "mtime": 1796162503.743741,
+    "seen": 1796162598.517693,
+    "ast_hash": "1b0d9e7c36837596f10a5f7394d814fb",
     "semantic_hash": ""
   },
   "test/models/user_test.rb": {

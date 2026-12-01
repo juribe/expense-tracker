@@ -40508,7 +40508,7 @@
       "file_type": "code",
       "norm_label": ".sign_up_params()",
       "source_file": "test/controllers/users/registrations_controller_test.rb",
-      "source_location": "L367"
+      "source_location": "L370"
     },
     {
       "id": "test_models_user_test_usertest_build_registration_user",
@@ -347758,7 +347758,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "test/controllers/users/registrations_controller_test.rb",
-      "source_location": "L367",
+      "source_location": "L370",
       "weight": 1.0
     },
     {

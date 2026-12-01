@@ -1,7 +1,7 @@
 # Graph Report - expense-tracker  (2026-12-01)
 
 ## Corpus Check
-- 1683 files · ~1,755,331 words
+- 1683 files · ~1,755,337 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
