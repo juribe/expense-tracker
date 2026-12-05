@@ -116,6 +116,18 @@ module Ai
       value.is_a?(String) ? value.presence : nil
     end
 
+    # LLMs answer the literal string "null" for a missing category. Treat the
+    # common placeholders as unassigned instead of a category name.
+    PLACEHOLDER_CATEGORIES = %w[null none nil n/a].freeze
+
+    def normalize_category(value)
+      text = value.to_s.strip
+      return if text.blank?
+      return if PLACEHOLDER_CATEGORIES.include?(text.downcase)
+
+      text
+    end
+
     def normalize_transaction(entry, today)
       return nil unless entry.is_a?(Hash)
 
@@ -130,7 +142,7 @@ module Ai
         amount: amount,
         currency: normalize_currency(entry["currency"]),
         merchant: merchant,
-        category: entry["category"].to_s.strip.presence,
+        category: normalize_category(entry["category"]),
         occurred_at: occurred_at.iso8601,
         confidence: normalize_confidence(entry["confidence"]),
         card_last_four: normalize_card(entry["card_last_four"]),

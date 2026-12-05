@@ -135,6 +135,44 @@ module Gmail
       assert_equal transporte, result.expense.category
     end
 
+    test "uses the matching rule category over the prefilled guess" do
+      transporte = Category.create!(name: "Transporte", user: @user, is_default: false, category_type: "expense")
+      salud = Category.create!(name: "Salud", user: @user, is_default: false, category_type: "expense")
+      rule = @user.transaction_rules.create!(name: "Tanqueo", merchant_contains: "EDS SANTA MARIA",
+                                             category: transporte)
+      prefill = Gmail::CategoryPrefill::Prefill.new(category: salud, suggestion: nil)
+
+      result = recorder.call(@transaction.merge(merchant: "EDS SANTA MARIA DEL MA", category: nil),
+                             money_source: @money_source, prefill: prefill)
+
+      assert result.expense?
+      assert_equal transporte, result.expense.category
+      assert_equal rule.id, result.expense.rule_id
+      assert_includes result.expense.applied_rule_ids, rule.id
+    end
+
+    test "uses the matching rule category for a review candidate" do
+      transporte = Category.create!(name: "Transporte", user: @user, is_default: false, category_type: "expense")
+      @user.transaction_rules.create!(name: "Tanqueo", merchant_contains: "EDS SANTA MARIA",
+                                      category: transporte)
+      prefill = Gmail::CategoryPrefill::Prefill.new(category: @mercado, suggestion: nil)
+
+      result = recorder.call(@transaction.merge(merchant: "EDS SANTA MARIA DEL MA", category: nil),
+                             money_source: nil, prefill: prefill)
+
+      assert result.candidate?
+      assert_equal transporte, result.candidate.category
+    end
+
+    test "keeps the prefilled category when no rule matches" do
+      prefill = Gmail::CategoryPrefill::Prefill.new(category: @mercado, suggestion: nil)
+
+      result = recorder.call(@transaction, money_source: @money_source, prefill: prefill)
+
+      assert result.expense?
+      assert_equal @mercado, result.expense.category
+    end
+
     test "stores the prefilled suggestion on the candidate" do
       prefill = Gmail::CategoryPrefill::Prefill.new(category: nil, suggestion: "Videojuegos")
 

@@ -6,7 +6,8 @@ module Gmail
   # known; anything without either lands as a reviewable ExpenseCandidate.
   # Never creates categories. A `prefill` (Gmail::CategoryPrefill::Prefill)
   # carries the category already resolved for the email, so the recorder does
-  # not resolve it twice.
+  # not resolve it twice. A matching transaction rule always outranks that
+  # guessed category.
   #
   #   Gmail::TransactionRecorder.new(user: user, gmail_message_id: id, subject: subject)
   #     .call(transaction, money_source: source, prefill: prefill)
@@ -36,16 +37,27 @@ module Gmail
         user: @user,
         explicit: money_source
       ).resolve
+      matching_rule_category = rule_category(transaction, money_source)
+      category = matching_rule_category || category
+      suggestion = nil if matching_rule_category
       # A real expense without a funding source would breach the money-source
       # rule; the candidate pipeline collects these for review instead.
       if money_source.blank? || category.nil?
         return create_candidate(transaction, money_source, category, suggestion)
       end
 
-      create_expense(transaction, category, money_source)
+      create_expense(transaction, category, money_source, prefer_rules: matching_rule_category.present?)
     end
 
     private
+
+    # A user-authored rule outranks the category guessed by the import
+    # pipeline (AI extraction, AI suggestion or learned classification).
+    def rule_category(transaction, money_source)
+      probe = Expense.new(user: @user, amount: transaction[:amount],
+                          description: transaction[:merchant], money_source: money_source)
+      TransactionRules::Applicator.new(@user).matching_category_rule(probe)&.category
+    end
 
     def resolve_category(transaction)
       Categories::ClosestResolver.call(
@@ -55,7 +67,7 @@ module Gmail
       ).category
     end
 
-    def create_expense(transaction, category, money_source)
+    def create_expense(transaction, category, money_source, prefer_rules: false)
       expense = Expenses::Create.call(
         user: @user,
         amount: transaction[:amount],
@@ -64,7 +76,8 @@ module Gmail
         occurred_at: occurred_at_for(transaction),
         source: @source,
         gmail_message_id: @gmail_message_id,
-        money_source: money_source
+        money_source: money_source,
+        prefer_rules: prefer_rules
       )
       Result.new(expense: expense)
     end

@@ -81,6 +81,13 @@ module Ai
       assert_match(/\A\d{4}-\d{2}-\d{2}T/, transaction[:occurred_at])
     end
 
+    test "treats a literal null category as unassigned" do
+      data = parse("transactions" => [ { "type" => "expense", "amount" => 5000, "merchant" => "EDS",
+                                         "category" => "null" } ])
+
+      assert_nil data[:transactions].first[:category]
+    end
+
     # Regression: a PSE payment notification has no merchant name, so the
     # extractor used to drop it and mark the email as failed.
     test "accepts a bank payment without a merchant using the transaction type as description" do

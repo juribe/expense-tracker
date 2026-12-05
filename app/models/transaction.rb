@@ -9,6 +9,10 @@ class Transaction < ApplicationRecord
   # category; rules then never override it.
   attr_accessor :category_locked_by_user
 
+  # Set by import paths when the supplied category is a guess: matching rules
+  # take precedence and are recorded as applied.
+  attr_accessor :prefer_rules
+
   belongs_to :user
   belongs_to :category, optional: true
   belongs_to :recurring_template, optional: true
@@ -254,6 +258,10 @@ class Transaction < ApplicationRecord
     return if applied_rule_ids.any?
     return unless TransactionRule.active.for_user(user).exists?
 
-    TransactionRules::Applicator.new(user).apply(self, prefer_rules: source == "ai" && !category_locked_by_user)
+    TransactionRules::Applicator.new(user).apply(self, prefer_rules: rules_take_precedence?)
+  end
+
+  def rules_take_precedence?
+    (source == "ai" || prefer_rules) && !category_locked_by_user
   end
 end

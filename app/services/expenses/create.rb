@@ -23,7 +23,7 @@ module Expenses
       new(**kwargs).call
     end
 
-    def initialize(user:, amount:, description:, category:, occurred_at:, source:, gmail_message_id: nil, money_source: nil, idempotency_key: nil)
+    def initialize(user:, amount:, description:, category:, occurred_at:, source:, gmail_message_id: nil, money_source: nil, idempotency_key: nil, prefer_rules: false)
       @user = user
       @amount = amount
       @description = description
@@ -33,6 +33,7 @@ module Expenses
       @gmail_message_id = gmail_message_id
       @money_source = money_source
       @idempotency_key = idempotency_key
+      @prefer_rules = prefer_rules
     end
 
     def call
@@ -40,7 +41,7 @@ module Expenses
       @resolved_money_source = resolve_money_source
       raise_if_money_source_blank!
 
-      Expense.new(
+      expense = Expense.new(
         user: @user,
         category: resolve_category!,
         amount: parse_amount!,
@@ -50,7 +51,9 @@ module Expenses
         gmail_message_id: @gmail_message_id.presence,
         money_source: @resolved_money_source,
         idempotency_key: @idempotency_key
-      ).tap(&:save!)
+      )
+      expense.prefer_rules = @prefer_rules
+      expense.tap(&:save!)
     end
 
     private
