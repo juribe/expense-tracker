@@ -1,16 +1,16 @@
-# Graph Report - expense-tracker  (2026-12-01)
+# Graph Report - expense-tracker  (2026-12-04)
 
 ## Corpus Check
-- 1683 files · ~1,755,370 words
+- 1683 files · ~1,755,710 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 12981 nodes · 18295 edges · 1245 communities (571 shown, 546 thin omitted)
+- 12984 nodes · 18303 edges · 1232 communities (578 shown, 519 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 620 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `99163d90`
+- Built from commit: `bdd73534`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - Gmail::ExpenseImporterTest
 - Category Management UI/UX Spec
 - Ai::StatementExtractor
-- .render
+- FinancialSetupsController
 - FinancialSetups::Completer
 - Gmail::SyncServiceTest
 - application.js
@@ -63,7 +63,7 @@
 - bindModal
 - Credits::Projection::Builder
 - Source Recognition Implementation Guide
-- ExpensesController
+- .render
 - Credit Cards & Loans — UI/UX Design Specification
 - Reglas automáticas — UI/UX Design Spec
 - Ai::Tasks::StatementExtraction
@@ -98,7 +98,7 @@
 - SavingsOpportunities::Narrative
 - Reports::Filter
 - Ai::Tasks::Base
-- SecurityReauthentication
+- SecuritySettingsController
 - GmailSyncJobTest
 - FinancialSetupTest
 - MoneySourceRecognitionTest
@@ -173,8 +173,8 @@
 - ai_entry_turbo.spec.js
 - BudgetsHelper
 - FinancialCatalogSeeder
-- .money_tracking_detailed?
-- SecuritySettingsController
+- RecurringTemplatesController
+- Mcp::EndpointController
 - ExpensePlayground::Evaluation
 - financial_setup_wizard.spec.js
 - Ai::ImageExpenseExtractor
@@ -287,14 +287,14 @@
 - Expenses::RecurringAssignment
 - ExpenseResolverServiceTest
 - ExpensePlayground::Evaluations::ResultBuilder
-- ParsedStatement
+- ImportPipeline
 - Reports::Perspectives::Findings
 - RSpec Standards
-- PaymentEngine::Admin::MembershipsController
+- PaymentEngine::AuditLog
 - CreateSubcategorySavingTips
 - Expenses::ValueParsing
 - Users::SecondFactorWebauthnCredentialsController
-- Payments::RecurringLink
+- .call
 - SubcategorySavingTipTest
 - 3. Puntos que requieren decisión o validación legal
 - AiExecutionTest
@@ -313,7 +313,7 @@
 - questions.rb
 - Reports::Recurring
 - PaymentEngine::Payments::Verify
-- RecurringIncomes::CycleSummary
+- FinancialHabitsController
 - PaymentEngine::Providers::Epayco::WebhookHandler
 - Expense Tracker Design System
 - Expenses
@@ -324,7 +324,7 @@
 - DebtCapacity::Comparison
 - FinancialAnalysisService
 - MoneySourceRecognition
-- SeoContentTestSupport
+- CmsPageSeoContentSeederTest
 - Ai::CategoryClassifier
 - Expense
 - ExpenseResolver::DateResult
@@ -359,8 +359,8 @@
 - credits.js
 - Reports::SavingsCapacity
 - SavingsOpportunities::SmallExpenses
-- .call
-- RecurringTemplateActions
+- ExpenseEvaluationsController
+- Reports::Base
 - Goals::LinkToPocket
 - Expenses::FileImport::Readers::Base
 - PayCycle
@@ -397,7 +397,7 @@
 - Budget
 - McpSettingsHelper
 - Ai
-- Expenses::FileImport::TabularParser
+- .render_csv
 - Reports::SpendingTrendInsights
 - HelpCenter::PagePath
 - garbage_filter.rb
@@ -454,8 +454,8 @@
 - ErrorReporting::RollbarSettings
 - Mcp::ApplicationTool
 - connection_test.rb
-- Reports::TimeBuckets
-- FinancialChatMessage
+- MoneySourceExtractsController
+- Payments::RecurringLink
 - HelpCenterTestSupport
 - BalanceAdjustment
 - Expenses::BulkDestroy
@@ -469,7 +469,7 @@
 - financial_chat_channel_test.rb
 - MoneySources::DefaultSourceResolver
 - Users::PasskeysController
-- ExpenseCandidates::BulkConfirm
+- .payment_origins
 - ProviderDoubles
 - ReconciliationsController
 - datepicker.js
@@ -484,20 +484,20 @@
 - Ai::Router
 - Whatsapp::ReplySender
 - pay_cycle.rb
-- SpendingAlertServiceTest
-- ExpensePlayground::Evaluations::Runner
+- Whatsapp::PremiumMembershipGate
+- FinancialChatMessage
 - Auditoría de la página de Seguridad
 - Statements
 - Statements
-- TransactionRules::SuggestionService
+- FinancialHabits::Narrative
 - savings_capacity.js
 - ExpenseResolver
 - SavingsOpportunitiesNarrativeTest
 - .call
-- EmailTransactionDetector::Result
+- FinancialHabits::CycleEndSpendingAnalyzer
 - PremiumIdentities::UserAccessExtension
 - Reports::CreditCards
-- ImportPipeline
+- Mcp::SettingsController
 - MailInboundProcessJobTest
 - TransactionMoneySourceTest
 - CmsPage::PathSync
@@ -512,12 +512,12 @@
 - Speech-to-Text (local, faster-whisper)
 - Reconciliation::StateTest
 - Ai::Tasks::CategoryClassification
-- .fail!
+- .fresh?
 - Mcp::Presenters::TransactionPresenter
 - Error monitoring with Rollbar
 - Reconciliation
 - alerts.spec.js
-- PaymentEngine::Purchase
+- Categories::Decision
 - SecurityHeadersTest
 - Reports::Perspectives::Recommendations
 - Cloudflare Email Worker — Expense Tracker
@@ -537,7 +537,7 @@
 - Users::SessionsController
 - Users::SessionsControllerTest
 - ExpensesValueParsingTest
-- ExpenseCandidates::BulkDiscard
+- ReconciliationSnapshot
 - monthly_expenses_ui.js
 - ChartkickAssetTest
 - ReportsCssTest
@@ -564,11 +564,11 @@
 - PublicCmsTestSupport
 - ApplicationSystemTestCase
 - ActiveSupport::TestCase
-- ExpenseCandidates::BulkUpdate
+- .debt?
 - WhatsappSettingsController
 - Mcp::Idempotency
 - Mcp::Tools::Accounts::GetAccountsTool
-- Expenses::FileImport::Pipeline
+- Reports::TimeBuckets
 - ConfirmationUrlValidatorTest
 - MailInboundHandleJobTest
 - InstitutionCachedNameCascadeTest
@@ -591,7 +591,7 @@
 - TestSupport::AdminsController
 - MoneySourceInstitutionTest
 - DebtCapacityRecommendationsTest
-- Ai::Router::Result
+- extra_payments_create_test.rb
 - Reports::Perspectives::Comparison
 - MoneySources::StatementTest
 - pwa.js
@@ -599,7 +599,7 @@
 - Mcp::Tools::SavingsGoals::ContributeToSavingsGoalTool
 - MailInboundSourceRegistrationTest
 - WhatsappInboundMessage
-- Gmf::ChargeCreator
+- .call
 - Payments::CreateManual
 - debt_capacity.js
 - DebtCapacity::Recommendations
@@ -614,7 +614,7 @@
 - CreditsHelper
 - DeviseMailerTest
 - Gmf::AccumulatorRecalculator
-- PaymentEngine::AuditLog
+- .refresh!
 - statement_imports.js
 - DebtCapacityComparisonTest
 - TestSupport::ConfirmationsController
@@ -624,8 +624,8 @@
 - PaymentEngineRenewalTest
 - message.rb
 - FinancialHabits::MerchantFrequencyAnalyzer
-- .call
-- Expenses::BulkUpdate
+- Expenses::FileProcessorTest
+- .parse_ids
 - Centro de ayuda
 - .current
 - VerificationSourceLinkTest
@@ -635,7 +635,7 @@
 - CreateMailInboundDeliveries
 - MailInboundDeliveryTest
 - .record
-- SourceRecognition::Catalog
+- Ai::Router::Result
 - MailInboundProcessJobVerificationTest
 - EmailForwardingVerificationTest
 - Mcp::Tools::Budgets::CreateBudgetTool
@@ -643,19 +643,19 @@
 - UserInboundEmailTokenTest
 - Mcp::Tools::Budgets::GetBudgetDetailsTool
 - LegalDocumentHelpers
-- Ai::Tasks::ClarificationResolution
+- .parse_json
 - ForwardingVerificationDetectorTest
 - RecipientResolverDbTest
 - email_sources.js
 - .call
 - Mcp::Tools::Budgets::GetBudgetProgressTool
 - .current
-- extra_payments_create_test.rb
+- ImportsController
 - Gmail::MoneyTrackingImportTest
 - design_add_expense_form.md
 - HelpCenter::Search
 - initializeExpenseFilters
-- .parse_ids
+- Mcp::SafeLogger
 - Gmf::ExpenseUpdateHandler
 - SecondFactorAuthentication
 - PostgreSQL Database Setup
@@ -670,10 +670,10 @@
 - Mcp::Tools::Expenses::CreateExpenseTool
 - Mcp::Tools::Expenses::DeleteExpenseTool
 - StatementFormatMapping
-- fingerprint.rb
+- Expenses::ActivityClassifier
 - SourceRecognition::GuidedWizardTest
 - PaymentEngine::Admin::ProvidersController
-- Mcp::SafeLogger
+- .create
 - Credits::Rate::PeriodConverter
 - Mcp::Tools::Expenses::UpdateExpenseTool
 - Auditoría de la política de privacidad
@@ -690,7 +690,7 @@
 - initializeRulesIndex
 - WebauthnTestHelper
 - recovery_code.rb
-- WebHookHandlerWhatsappServiceTest
+- financial_habits/analysis_state.rb
 - Gmf::ChargeDestroyHandler
 - budgets.spec.js
 - Reports::CashFlowTrend
@@ -713,10 +713,10 @@
 - initializeCategoryIndex
 - PaymentEngine::ApplicationController
 - home.js
-- ReportsCreditCardsTest
+- PaymentEngine::Webhooks::EventsController
 - McpAccessToken
-- ReconciliationSnapshot
-- ExpensePlaygroundEvaluationCaseJob
+- Ai::Tasks::TransactionExtraction
+- Ai::CategoryClassifierTest
 - Mcp
 - .claim!
 - Gmf::Reconciler
@@ -727,7 +727,7 @@
 - McpToolHelper
 - SourceRecognition::ApplyToSearchConfig
 - HelpCenterSeed
-- .call
+- Mcp::Authentication
 - PaymentEngine
 - .call
 - MailInbound::Processor
@@ -736,15 +736,15 @@
 - SecuritySettingsControllerTest
 - McpAccessTokenTest
 - forwarding_rule.js
-- EmailForwardingVerification
+- Mcp::HttpTransport
 - PaymentEngine::Result
-- .debt?
+- SourceRecognition::MatcherTest
 - PaymentEngine::Admin::SubscriptionsController
 - ExpensesControllerTest
 - .bank_charge?
 - Database backups
 - Loans::NextPayment
-- .answer
+- Goals::Complete
 - ScopeProcessedEmailsUniquenessToUser
 - Payments::Apply
 - Gmf::Period
@@ -760,13 +760,13 @@
 - TransactionRulesHelper
 - SidebarNavigationTest
 - Mcp::Tools::Context::GetFinancialContextTool
-- Expenses
+- Mcp::Tools::SavingsGoals::GetSavingsGoalsTool
 - transaction_rules_changes.spec.js
 - MoneySourceGmfTest
-- .refresh!
+- PaymentsControllerTest
 - FinancialInstitutionsController
 - Expenses::Inputs::TextImage
-- MetaPixelTrackingTest
+- ExpensePlaygroundRun
 - Ai::StatementExtractorTest
 - CreateGmfUvtYears
 - CreateGmfMonthlyAccumulators
@@ -781,7 +781,7 @@
 - GmfPeriodTest
 - GmfUvtTest
 - PaymentEngine::Providers::Epayco
-- ReportsOverviewTest
+- MetaPixelTrackingTest
 - PaymentEngine
 - PaymentEngine
 - PaymentEngine
@@ -835,7 +835,7 @@
 - db_backup.sh
 - lib/payment_engine.rb
 - MailInbound::Acceptance
-- Mcp::Tools::SavingsGoals::GetSavingsGoalsTool
+- Expenses::FileImport::Enrichers::Confidence
 - EmailWebhookControllerTest
 - Maglev
 - CreateActiveStorageTables
@@ -843,24 +843,24 @@
 - AlertSettingsController
 - UserConsent
 - Admin::UsersController
-- RecurringTablesHelper
+- ReportsPerspectivesTest
 - Users::ConfirmationsController
 - PrivacyHelper
 - CategoriesHelper
-- PaymentEngine::Admin::PurchasesController
+- PaymentEngine::Purchase
 - Seguridad
 - ChangePaymentEngineOwnerIdsToString
 - ChangePaymentEngineOwnerIdsToString
 - Reports::AvailableCycleController
-- PaymentEngine::Webhooks::EventsController
-- Ai::Execution
+- .call
+- SpendingAlertServiceTest
 - FinancialHabits
 - Gmail::OauthClient
 - .call
-- Mcp::Tools::Pockets::GetPocketDetailsTool
-- ExpenseResolver::Serializer
+- MetaPixel
+- ReconciliationsControllerTest
 - AddTrialUniqueIndex
-- ExpenseCandidatesControllerTest
+- RollbarErrorReportingTest
 - SEO y GEO del sitio público
 - AddTrialUniqueIndex
 - ReportsPerspectivesRecommendationsTest
@@ -881,12 +881,12 @@
 - CreateMaglevSectionContent
 - CreateMaglevAssets
 - CreateMaglevPagePaths
-- MaglevThemeHelper
+- .call
 - Expenses::Inputs::Image
 - AddLocalesToSites
 - GmailSetupSyncJob
 - TranslateSectionContent
-- SpendingAlert
+- DataCollectorTest
 - Expenses::Result
 - FinancialHabits
 - BetterPagePathCanonicalIndices
@@ -896,7 +896,7 @@
 - AddOpenGraphTagsToPages
 - AddStyleToSites
 - CreateMaglevSectionsContentStores
-- CategoryPickerHelperTest
+- Mcp::Tools::Pockets::GetPocketDetailsTool
 - transaction_rules_extended.spec.js
 - AddPublishedPayloadToPages
 - Pwa::ServiceWorkersController
@@ -904,26 +904,26 @@
 - .run
 - .normalize_name
 - MoneySourcesStatementExportsTest
-- MoneySources::StatementMoneyTrackingTest
-- Ai::ImageExpenseExtractorTest
+- ContactMessage
+- MetaPixelEvent
 - ExpenseCandidateOwnershipTest
 - SeoContentSeed
 - ReportsPagesTest
 - ExpenseCandidateTest
 - TransactionRules::SuggestionServiceTest
 - sender_authentication.rb
-- ReportsAnalysisTest
+- PremiumIdentitiesProtectionTest
 - financial_setup_gmf_exemption.js
 - Expenses::RecurringAssignmentTest
 - ReportsLoansTest
 - ReportsSavingsCapacityControllerTest
-- CategoryOptionTest
-- MailInbound::Providers::CloudflareTest
+- ExpenseResolver::Serializer
+- Gmf::ChargeCreator
 - reports_budgets.js
 - ChangeAiRequestsErrorToText
 - SourceRecognition::AmbiguousTokens
-- TransactionRules::Applicator
-- RecurringExpenses::CycleSummary
+- PaymentEngine::Memberships::RevokeForRefund
+- .index
 - init
 - SavingsOpportunities::Simulator
 - .advance
@@ -932,16 +932,16 @@
 - AddSavingsPotentialToCategories
 - ExpenseCandidates::BulkDiscardTest
 - MoneyTrackingController
-- ContactMessagesController
+- ContactMailer
 - .call
 - ReportsInsightsTest
-- SourceRecognition::SubjectTemplates
+- Ai::ImageExpenseExtractorTest
 - encryption_backfill.rb
 - MonthlyReportsController
 - Users::PasskeyAuthenticationOptionsController
 - HelpArticleIndexTest
 - MoneySourceLoanInterestTest
-- MailInbound::Result
+- ReportsAnalysisTest
 - Auditoría de los Términos y condiciones
 - Payments::LoanInterestEffectsTest
 - dashboard.spec.js
@@ -949,7 +949,7 @@
 - HelpCategoryIndexTest
 - credit_cards_and_loans.spec.js
 - DashboardHelperTest
-- HelpCenter::SearchController
+- HelpCenter::CategoryArticles
 - HelpArticleRatingTest
 - Admin::UsersControllerTest
 - AddConfirmableToUsers
@@ -962,9 +962,8 @@
 - Expenses::Inputs::Rules::Audio
 - ReportsAvailableCycleTest
 - Statements::ReviewBuilderTest
-- Reports::BaseController
 - WebauthnCredential
-- Users::TwoFactorAuthenticationsController
+- HelpCenterSearchTest
 - Reports::CycleBalances
 - Expenses::ProcessorTest
 - WhatsappHelperTest
@@ -979,27 +978,28 @@
 - Expenses
 - Users::SecondFactorWebauthnCredentialsControllerTest
 - Payments::RecurringLinkTest
-- MonthlyExpensesController
+- RecurringTemplateActions
 - CreateTotpCredentials
 - MailInbound::MessageParserTest
 - FilterParameterLoggingTest
-- Ai::MetricsTest
+- MonthlyExpensesSortTest
 - RecoveryCodeTest
 - ExpenseClarificationTest
-- MonthlyIncomesController
+- Gmail::TransactionRecorder::Result
 - CreateUserConsents
-- ExpensePlaygroundEvaluationsComparatorTest
+- .call
 - SwitchToLocalizedPageFields
 - initializeFinancialInstitutionsIndex
 - CreatePremiumIdentities
 - PaymentEngine
-- ExpenseResolverHeuristicResolverTest
+- GmailFilterWizardMoneyTrackingTest
 - Expenses::FileImport::Readers::Pdf
-- RecurringExpenses::CycleSummaryTest
-- ReportsCashFlowTrendTest
-- Reports::BudgetsController
+- PaymentEngineWebhooksTest
+- PaymentTest
+- MailInboundServiceTest
 - ProgressBarsTest
 - McpSafeLoggerTest
+- PremiumIdentitiesCaptureTest
 - DashboardControllerTest
 - WhatsappInboundMessagePurgeJobTest
 - UserMfaTest
@@ -1007,18 +1007,18 @@
 - .write
 - MoneyTracking::BackfillTest
 - DeploymentTrackingTest
-- FinancialInstitutionsIndexTest
-- ExpensePlaygroundEvaluationsDatasetTest
-- ImportsHelper
+- PremiumIdentitiesMembershipHistoryTest
+- MonthlyExpensesProcessModalTest
+- .meta_pixel_configured?
 - admin_users.js
 - Reports::CategorySpendingController
 - extraction.rb
-- .call
+- Expenses
 - tracking_consent.js
 - StatementImportsHelper
-- Gmail::TransactionRecorder::Result
-- MoneySourcesLoanInterestTest
-- BudgetTest
+- BankSetupWizardTest
+- ExpenseCandidatesControllerTest
+- HelpCenterRatingsControllerTest
 - AddUniqueIndexToPendingWhatsappConnections
 - Política de privacidad
 - AddUniqueExternalReferenceToPaymentEnginePayments
@@ -1029,7 +1029,7 @@
 - PremiumIdentityTest
 - ReportsCycleTransactionsCsvTest
 - PremiumIdentitiesReleaseTest
-- ReconciliationReconcileModalTest
+- SessionsControllerTest
 - Gmail
 - Loans::InterestCalculatorTest
 - DbBackupScriptTest
@@ -1037,42 +1037,41 @@
 - Reconciliation::ExpenseSearchTest
 - SimulatorTest
 - AddGmfExemptToMoneySources
-- CategoryReportNavigationTest
+- MembershipAccessGatingTest
 - AddPublishedAtToSitesAndPages
 - EncryptionBackfillTest
 - transaction_rules.spec.js
 - perspectives/thresholds.rb
 - AddCounterCachesToMembershipTypes
-- DeletePlaintextAiRequests
+- MembershipRenewalHeroTest
 - pwa.rb
-- ExpensePlaygroundEvaluationCaseJobTest
+- PremiumIdentityFreeAccessTest
 - McpEndpointControllerTest
 - HelpCenterSeederTest
 - BalanceEffectTest
 - Users::PasskeysControllerTest
-- PaymentEngineMembershipTypeCounterCacheTest
+- PublicCmsSeoPagesTest
 - ReportsRecurringTest
 - Whatsapp::ConnectServiceTest
-- Ai::Tasks::ParsedExpense
+- MailInboundContentPurgerTest
 - WebauthnConfig
 - Users::ConfirmationsControllerTest
 - WebauthnConfigTest
-- TransactionBalanceRuleTest
+- CategoryReportNavigationTest
 - AddGmfMetadataToTransactions
 - MailInbound::SenderAuthenticationTest
 - RecurringListingFiltersBulletTest
-- GoalAllocationMoneyTrackingTest
-- TransactionRuleTest
+- TransactionRulesIndexTest
 - MoneySources::ModeSwitchTest
 - MailerHostTest
 - UserWebauthnTest
-- Ai::Tasks::CategorySuggestionTest
-- ErrorReporting::RollbarSettingsTest
+- FinancialHabits
+- UpdateCategoriesRemoveSlugImageAddTags
 - FinancialChats::MessagesControllerTest
 - CreateMetaPixelEvents
-- PaySettingsController
+- AddDeletedAtToMoneySources
 - ReportsCategorySpendingTest
-- .call
+- PaymentEngine
 - MonthlyIncomesRedesignTest
 - bind
 - RobotsTxtTest
@@ -1086,58 +1085,39 @@
 - ExpensesMoneyTrackingTest
 - Gmail::TransactionRecorderTest
 - AddCanonicalToPages
-- PaymentTest
+- AddTrialConfigToSettings
 - Expenses::MoneySourceDetectionTest
 - GmailConnectionFilterValidationTest
 - ExpensePlaygroundEvaluationsResultBuilderTest
-- Expenses
-- MoneySourceStatementExportsTest
-- ReportsBudgetsTest
-- ReportsFilterTest
-- MonthlyExpensesProcessModalTest
+- CategoriesControllerTest
+- GoalsControllerTest
+- MoneySourceStatementTest
+- McpSettingsTest
+- AdminUsersBulkDeleteTest
 - UserMoneyTrackingTest
-- Reports::TransactionsController
+- CategorySpendingDrillDownTest
 - AdjustGeneralIndexForSoftDelete
 - GoalAllocationsMoneyTrackingTest
-- TransactionRulesControllerTest
+- SavingsCapacityReportTest
 - Goals
 - AddRecurringPaidInFullToTransactions
 - AddIdempotencyKeyToTransactions
 - MetaPixelEventTest
 - Users::RecoveryCodeAuthenticationsControllerTest
-- TransactionRulesFlowTest
-- MoneyTrackingControllerTest
 - AddTrialConfigToSettings
 - AddLockVersionToMaglevPages
 - AvailableCycleReportTest
-- HelpCenter::TextNormalizer
 - UserTest
-- ProcessedEmail
+- GmailConnectionsControllerTest
 - PaySettingsControllerTest
-- FinancialHabitsDetailTest
 - AppHealthTest
-- AddSuggestedSavingsPercentageToCategories
-- AddEmailSourceOnboarding
-- AddIconToCategories
-- AddRequiresMembershipToUsers
-- AddCounterCachesToMembershipTypes
-- AddSeoFieldsToMaglevPages
-- AddWebauthnIdToUsers
-- AddInterestCalculationToCreditAccounts
-- AllowVirtualGoalAllocations
-- AddAccessDurationToPaymentOptions
-- AlertSettingsControllerTest
-- AlertsControllerTest
-- PaymentEngineCommercialTest
-- EmailSourcesControllerTest
-- FinancialInstitutionsControllerTest
-- Users::TwoFactorAuthenticationsControllerTest
+- CmsPage
 
 ## God Nodes (most connected - your core abstractions)
 1. `Category` - 107 edges
 2. `User` - 104 edges
 3. `Devise::Test::IntegrationHelpers` - 103 edges
-4. `Expense` - 99 edges
+4. `Expense` - 100 edges
 5. `ApplicationHelper` - 79 edges
 6. `ReportsHelper` - 72 edges
 7. `initializePlayground()` - 69 edges
@@ -1171,7 +1151,7 @@
 - **Public Static Web Assets** — public_400_html, public_404_html, public_406_unsupported_browser_html, public_422_html, public_500_html, public_robots_txt, public_icon_png, public_icon_svg [INFERRED 0.85]
 - **Application Icon in Multiple Formats** — public_icon_png, public_icon_svg, app_brand_icon [INFERRED 0.90]
 
-## Communities (1245 total, 546 thin omitted)
+## Communities (1232 total, 519 thin omitted)
 
 ### Community 1 - "MoneySources::StatementExports::Base"
 Cohesion: 0.05
@@ -1197,8 +1177,8 @@ Nodes (38): Add Expense Form Design Spec, Bootstrap 5 Components, Category Dropd
 Cohesion: 0.10
 Nodes (5): Ai, Ai::StatementExtractor, Ai::StatementExtractor::ExtractionError, parse(), StandardError
 
-### Community 8 - ".render"
-Cohesion: 0.13
+### Community 8 - "FinancialSetupsController"
+Cohesion: 0.12
 Nodes (3): FinancialSetupsController, ApplicationController, FinancialSetupWizard
 
 ### Community 9 - "FinancialSetups::Completer"
@@ -1214,20 +1194,20 @@ Cohesion: 0.29
 Nodes (11): bindAvailableCredit(), bindForm(), bindInput(), decimalParts(), formatCurrencyNumber(), formatInput(), formatValue(), init() (+3 more)
 
 ### Community 12 - "Ai::TransactionExtractor"
-Cohesion: 0.09
-Nodes (12): Ai, Ai::Tasks, Ai::Tasks::TransactionExtraction, Base, Ai, Ai::TransactionExtractor, Ai::TransactionExtractor::ExtractionError, parse() (+4 more)
+Cohesion: 0.12
+Nodes (8): Ai, Ai::TransactionExtractor, Ai::TransactionExtractor::ExtractionError, parse(), StandardError, Ai, Ai::TransactionExtractorTest, TestCase
 
 ### Community 13 - "SourceRecognition::GuidedWizard"
 Cohesion: 0.13
 Nodes (4): for_user(), SourceRecognition, SourceRecognition::GuidedWizard, sources_for()
 
 ### Community 15 - "CheckoutStatusTest"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (6): CheckoutStatusTest, Base, IntegrationTest, VerifyApprovedProvider, VerifyCancelledProvider, VerifyErrorProvider
 
 ### Community 16 - "SourceRecognition::Matcher"
-Cohesion: 0.10
-Nodes (6): call(), SourceRecognition, SourceRecognition::Matcher, TestCase, SourceRecognition, SourceRecognition::MatcherTest
+Cohesion: 0.13
+Nodes (3): call(), SourceRecognition, SourceRecognition::Matcher
 
 ### Community 17 - "ExpenseResolver::Amounts::SumValidator"
 Cohesion: 0.10
@@ -1250,12 +1230,12 @@ Cohesion: 0.08
 Nodes (24): 10. Accessibility, 11. What to implement (engineering), 12. Acceptance criteria (UI), 13. Assumptions, 14. Out of scope, 15. Mockup, 1. Existing product (source of truth), 2. User flow (+16 more)
 
 ### Community 22 - "Category"
-Cohesion: 0.05
-Nodes (9): CategoriesController, ApplicationController, Category, ApplicationRecord, adjust_counters(), IncomesControllerTest, IntegrationTest, CategoryOptionListTest (+1 more)
+Cohesion: 0.04
+Nodes (13): CategoriesController, ApplicationController, Category, ApplicationRecord, adjust_counters(), IncomesControllerTest, IntegrationTest, MoneySourcesLoanInterestTest (+5 more)
 
 ### Community 23 - "ExpensePlaygroundController"
-Cohesion: 0.08
-Nodes (7): ExpensePlaygroundController, ApplicationController, ExpensePlaygroundRun, ApplicationRecord, call(), Expenses, Expenses::FileProcessor
+Cohesion: 0.10
+Nodes (5): ExpensePlaygroundController, ApplicationController, call(), Expenses, Expenses::FileProcessor
 
 ### Community 25 - "SourceRecognition::DiscoveryService"
 Cohesion: 0.16
@@ -1264,6 +1244,10 @@ Nodes (4): call(), SourceRecognition, SourceRecognition::DiscoveryService, Sourc
 ### Community 26 - "Mail inbound"
 Cohesion: 0.10
 Nodes (19): Architecture, Cloudflare, Cloudflare, Cloudflare setup already applied, Common, Configuration, Delivery persistence, Gmail (+11 more)
+
+### Community 27 - "SpendingAlertService"
+Cohesion: 0.11
+Nodes (4): ApplicationRecord, SpendingAlert, CategorySpend, SpendingAlertService
 
 ### Community 29 - "FinancialSetups::StepPresenter"
 Cohesion: 0.10
@@ -1274,8 +1258,8 @@ Cohesion: 0.19
 Nodes (4): Gmail, Gmail::Client, Gmail::Client::Error, StandardError
 
 ### Community 31 - "MailInboundService"
-Cohesion: 0.13
-Nodes (5): MailInboundHandleJob, ApplicationJob, MailInboundDelivery, ApplicationRecord, MailInboundService
+Cohesion: 0.10
+Nodes (7): MailInboundHandleJob, ApplicationJob, MailInboundDelivery, ApplicationRecord, MailInbound, MailInbound::Result, MailInboundService
 
 ### Community 32 - "analyze_benchmark_500.py"
 Cohesion: 0.25
@@ -1286,12 +1270,16 @@ Cohesion: 0.18
 Nodes (5): configure(), Gmail, Gmail::SetupScanServiceTest, Gmail::SetupScanServiceTest::FakeClient, TestCase
 
 ### Community 34 - "ExpenseResolver::CandidateDetector"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (5): ExpenseResolver, ExpenseResolver::CandidateDetector, ExpenseResolver, ExpenseResolver::Text, ExpenseResolver::Text::Service
 
 ### Community 35 - "Detailed relationships"
 Cohesion: 0.09
 Nodes (22): 1. Models & their relationships, 2. Services & their relationships, 3. Key cross-cutting relationships, 4. Data-flow story, Association map, Category, CreditAccount, Detailed relationships (+14 more)
+
+### Community 36 - "FinancialInstitution"
+Cohesion: 0.13
+Nodes (4): FinancialInstitution, ApplicationRecord, SourceRecognition, SourceRecognition::Catalog
 
 ### Community 37 - "pickCategory"
 Cohesion: 0.05
@@ -1321,9 +1309,9 @@ Nodes (3): Credits, Credits::Projection, Credits::Projection::Builder
 Cohesion: 0.31
 Nodes (10): Source Recognition Implementation Guide, Recognition Edit Panel, Gmail Connection Guard, MoneySourceRecognition Data Model, MoneySourceRecognitionIdentifier Data Model, Recognition Configured Predicate, Recognition Controller Action, Suggestion Chips UI (+2 more)
 
-### Community 48 - "ExpensesController"
+### Community 48 - ".render"
 Cohesion: 0.06
-Nodes (7): ExpensesController, ApplicationController, Expenses, Expenses::CsvExporter, Expenses, Expenses::CsvExporterTest, TestCase
+Nodes (6): ContactMessagesController, ApplicationController, ExpensesController, ApplicationController, BaseController, Reports::TransactionsController
 
 ### Community 49 - "Credit Cards & Loans — UI/UX Design Specification"
 Cohesion: 0.10
@@ -1425,21 +1413,25 @@ Nodes (5): call(), reconcilable_balance(), Reconciliation, Reconciliation::Calcu
 Cohesion: 0.19
 Nodes (8): Error, StandardError, SpeechToText, SpeechToText::Error, SpeechToText::PreprocessingError, SpeechToText::ProviderUnavailableError, SpeechToText::TranscriptionError, SpeechToText::UnsupportedFormatError
 
+### Community 81 - "Reports::Filter"
+Cohesion: 0.07
+Nodes (7): ApplicationController, Reports::BaseController, Reports::Filter, TestCase, ReportsCashFlowTrendTest, TestCase, ReportsFilterTest
+
 ### Community 82 - "Ai::Tasks::Base"
 Cohesion: 0.17
 Nodes (5): Ai, Ai::Tasks, Ai::Tasks::Base, Ai::Tasks::Base::InvalidResponse, StandardError
 
-### Community 83 - "SecurityReauthentication"
-Cohesion: 0.14
-Nodes (5): SecurityReauthentication, Users::PasskeyRegistrationOptionsController, Users::SecurityKeyRegistrationOptionsController, PasskeyRegistrationOptionsController, SecurityKeyRegistrationOptionsController
+### Community 83 - "SecuritySettingsController"
+Cohesion: 0.08
+Nodes (9): SecurityReauthentication, ApplicationController, SecuritySettingsController, Users::PasskeyRegistrationOptionsController, Users::SecurityKeyRegistrationOptionsController, ApplicationRecord, RecoveryCode, PasskeyRegistrationOptionsController (+1 more)
 
 ### Community 88 - "Application Brand Icon"
 Cohesion: 1.00
 Nodes (3): Application Brand Icon, Application Icon (PNG Raster), Application Icon (SVG Vector)
 
 ### Community 90 - "PaymentEngine::Membership"
-Cohesion: 0.04
-Nodes (21): PaymentEngine, PaymentEngine::Membership, ApplicationRecord, PaymentEngine, PaymentEngine::Access, IntegrationTest, ReconciliationsControllerTest, IntegrationTest (+13 more)
+Cohesion: 0.05
+Nodes (17): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::MembershipsController, BaseController, PaymentEngine, PaymentEngine::Membership, ApplicationRecord, PaymentEngine (+9 more)
 
 ### Community 91 - "Expenses::BulkCreate"
 Cohesion: 0.18
@@ -1450,20 +1442,24 @@ Cohesion: 0.15
 Nodes (6): BaseController, Reports::TransfersController, Base, Reports::Transfers, TestCase, ReportsTransfersTest
 
 ### Community 95 - "Reports::MoneySources"
-Cohesion: 0.06
-Nodes (11): BaseController, Reports::MoneySourcesController, Reports::Base, Base, Reports::MoneySources, Base, TestCase, ReportsBaseTest (+3 more)
+Cohesion: 0.12
+Nodes (6): BaseController, Reports::MoneySourcesController, Base, Reports::MoneySources, TestCase, ReportsMoneySourcesTest
+
+### Community 96 - "PublicCmsSeoHelper"
+Cohesion: 0.09
+Nodes (3): HelpCenterHelper, MaglevThemeHelper, PublicCmsSeoHelper
 
 ### Community 98 - "Transfer"
-Cohesion: 0.10
-Nodes (8): ApplicationRecord, Transfer, MoneySources, rebuild!(), IntegrationTest, TransfersControllerTest, TestCase, TransferTest
+Cohesion: 0.08
+Nodes (10): Reconciliation, Reconciliation::Invalidatable, ApplicationRecord, Transfer, MoneySources, rebuild!(), IntegrationTest, TransfersControllerTest (+2 more)
 
 ### Community 99 - "MailInbound::MessageParser"
 Cohesion: 0.18
 Nodes (5): call(), MailInbound, MailInbound::MessageParser, MailInbound::MessageParser::Error, StandardError
 
 ### Community 100 - "Expenses::FileImport::CandidateBuilder"
-Cohesion: 0.21
-Nodes (3): Expenses, Expenses::FileImport, Expenses::FileImport::CandidateBuilder
+Cohesion: 0.13
+Nodes (6): Expenses, Expenses::FileImport, Expenses::FileImport::CandidateBuilder, Expenses, Expenses::FileImport, Expenses::FileImport::Pipeline
 
 ### Community 101 - ".money"
 Cohesion: 0.04
@@ -1473,10 +1469,6 @@ Nodes (28): Mcp, Mcp::NextPaymentDate, Mcp, Mcp::Presenters, Mcp::Presenters::Cr
 Cohesion: 0.11
 Nodes (3): Dashboard::PositionSnapshot, Dashboard::PositionSnapshotTest, TestCase
 
-### Community 103 - "Categories::ClosestResolver"
-Cohesion: 0.26
-Nodes (3): Categories::ClosestResolver, FinancialHabits, FinancialHabits::Aliases
-
 ### Community 104 - "k"
 Cohesion: 0.09
 Nodes (45): d(), E(), f(), g(), k(), A(), B(), be() (+37 more)
@@ -1484,6 +1476,10 @@ Nodes (45): d(), E(), f(), g(), k(), A(), B(), be() (+37 more)
 ### Community 105 - "expense_evaluations_index.js"
 Cohesion: 0.31
 Nodes (15): csrfToken(), escapeHtml(), evalPatch(), fieldDetailRow(), loadEvaluationHistory(), loadFailedCases(), mappingControls(), money() (+7 more)
+
+### Community 106 - "TransactionRule"
+Cohesion: 0.07
+Nodes (10): ApplicationRecord, TransactionRule, TransactionRules, TransactionRules::Applicator, IntegrationTest, TransactionRulesControllerTest, IntegrationTest, TransactionRulesFlowTest (+2 more)
 
 ### Community 107 - "Implementation"
 Cohesion: 0.18
@@ -1496,6 +1492,10 @@ Nodes (27): Comandos útiles, Convenciones, Cómo usar este documento, Estado gl
 ### Community 110 - "recognition.js"
 Cohesion: 0.15
 Nodes (18): bindRecognition(), bindRecognitionHelp(), hideRecognitionVeil(), recognitionAcceptChip(), recognitionCountEl(), recognitionFieldName(), recognitionForm(), recognitionHelpShow() (+10 more)
+
+### Community 111 - "RecurringTemplates::CycleSummary"
+Cohesion: 0.05
+Nodes (10): MonthlyIncomesController, ApplicationController, RecurringTablesHelper, RecurringExpenses::CycleSummary, RecurringIncomes::CycleSummary, RecurringTemplates::CycleSummary, TestCase, RecurringExpenses::CycleSummaryTest (+2 more)
 
 ### Community 112 - "CategoryPicker"
 Cohesion: 0.23
@@ -1518,7 +1518,7 @@ Cohesion: 0.22
 Nodes (4): MailInbound, MailInbound::Providers, MailInbound::Providers::Resend, Base
 
 ### Community 117 - "PaymentEngine::UserAccess"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (4): PaymentEngine, PaymentEngine::UserAccess, PaymentEngineUserAccessTest, TestCase
 
 ### Community 119 - "Mcp::Presenters::CategoryPresenter"
@@ -1528,10 +1528,6 @@ Nodes (8): Mcp, Mcp::Presenters, Mcp::Presenters::CategoryPresenter, Mcp, Mcp::T
 ### Community 120 - "institution_autocomplete.js"
 Cohesion: 0.26
 Nodes (13): escapeInstitutionHtml(), institutionBind(), institutionCloseList(), institutionExhaustiveData(), institutionFold(), institutionHiddenInput(), institutionItemHtml(), institutionLabelFor() (+5 more)
-
-### Community 121 - "FinancialHabits::Detail"
-Cohesion: 0.06
-Nodes (16): FinancialHabitsController, ApplicationController, FinancialHabitsAnalysisJob, ApplicationJob, acquire_lock(), FinancialHabits, FinancialHabits::AnalysisState, lock_key() (+8 more)
 
 ### Community 122 - "MoneySources::ModeSwitch"
 Cohesion: 0.09
@@ -1546,12 +1542,12 @@ Cohesion: 0.15
 Nodes (9): PremiumAccessTest, PremiumGateAllTestController, PremiumGateAuthOrderTestController, PremiumGateExceptTestController, PremiumGateTestController, ApplicationController, IntegrationTest, FinancialChatMarkdownRendererTest (+1 more)
 
 ### Community 125 - "Income"
-Cohesion: 0.14
-Nodes (3): IncomesController, ApplicationController, Income
+Cohesion: 0.07
+Nodes (7): IncomesController, ApplicationController, Income, FinancialHabitsAnalysisTest, TestCase, TestCase, ReportsOverviewTest
 
 ### Community 126 - "HelpArticleIndex"
-Cohesion: 0.07
-Nodes (11): Maglev, Maglev::Page::HelpCenterExtensionConcern, HelpArticleIndex, ApplicationRecord, HelpCategoryIndex, ApplicationRecord, HelpCenter::CategoryArticles, HelpCenter::CategoryDirectory (+3 more)
+Cohesion: 0.09
+Nodes (10): Maglev, Maglev::Page::HelpCenterExtensionConcern, HelpArticleIndex, ApplicationRecord, HelpCategoryIndex, ApplicationRecord, HelpCenter::CategoryDirectory, HelpCenter::CategoryDirectory::Entry (+2 more)
 
 ### Community 127 - "Mcp::Tools::Reports::PeriodSupport"
 Cohesion: 0.09
@@ -1582,11 +1578,11 @@ Cohesion: 0.33
 Nodes (4): ExpenseResolver, ExpenseResolver::Categories, ExpenseResolver::Categories::Service, ExpenseResolver::Categories::Service::Resolution
 
 ### Community 147 - "Statements::ReviewBuilder"
-Cohesion: 0.10
-Nodes (6): Statements, Statements::ReviewBuilder, Statements::ReviewBuilder::Review, MoneySources, MoneySources::MatchTest, TestCase
+Cohesion: 0.16
+Nodes (3): Statements, Statements::ReviewBuilder, Statements::ReviewBuilder::Review
 
 ### Community 148 - ".configuration"
-Cohesion: 0.20
+Cohesion: 0.16
 Nodes (4): Ai, ExpenseResolver, ExpenseResolver::ConfidenceGate, ExpenseResolver::HeuristicResolver
 
 ### Community 149 - ".success"
@@ -1598,8 +1594,8 @@ Cohesion: 0.06
 Nodes (4): CategoryPickerHelper, CategoryOption, CategoryOptionList, CategoryPickerField
 
 ### Community 177 - ".add_column"
-Cohesion: 0.12
-Nodes (5): UpdateCategoriesRemoveSlugImageAddTags, AddAccessDurationToPaymentOptions, UseMonthlyDayForLoanInterest, AddDeletedAtToMoneySources, AddTrialConfigToSettings
+Cohesion: 0.05
+Nodes (12): AddSuggestedSavingsPercentageToCategories, AddEmailSourceOnboarding, AddIconToCategories, AddAccessDurationToPaymentOptions, AddRequiresMembershipToUsers, AddCounterCachesToMembershipTypes, AddSeoFieldsToMaglevPages, AddWebauthnIdToUsers (+4 more)
 
 ### Community 178 - "Expenses::Inputs::File"
 Cohesion: 0.22
@@ -1617,20 +1613,20 @@ Nodes (4): FakeRecognition, PARSE_RESPONSE, { signUp }, { test, expect }
 Cohesion: 0.15
 Nodes (5): FinancialKeyword, ApplicationRecord, FinancialSubjectPattern, ApplicationRecord, FinancialCatalogSeeder
 
-### Community 185 - ".money_tracking_detailed?"
-Cohesion: 0.07
-Nodes (5): GoalsController, ApplicationController, Goals, Goals::Complete, Goals::Complete::Result
+### Community 185 - "RecurringTemplatesController"
+Cohesion: 0.06
+Nodes (4): GoalsController, ApplicationController, ApplicationController, RecurringTemplatesController
 
-### Community 186 - "SecuritySettingsController"
-Cohesion: 0.14
-Nodes (4): ApplicationController, SecuritySettingsController, ApplicationRecord, RecoveryCode
+### Community 186 - "Mcp::EndpointController"
+Cohesion: 0.25
+Nodes (3): API, Mcp, Mcp::EndpointController
 
 ### Community 188 - "financial_setup_wizard.spec.js"
 Cohesion: 0.32
 Nodes (5): choose(), { signUp }, skipCash(), skipSteps(), { test, expect }
 
 ### Community 189 - "Ai::ImageExpenseExtractor"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (4): Ai, Ai::ImageExpenseExtractor, Ai::ImageExpenseExtractor::ExtractionError, StandardError
 
 ### Community 190 - "Dashboard::CycleSummary"
@@ -1689,10 +1685,6 @@ Nodes (9): capabilities(), PaymentEngine, PaymentEngine::Providers, PaymentEngin
 Cohesion: 0.08
 Nodes (23): Action order, Associations, Authorization, Background Work, Real-Time, Concerns and Service Objects, Controllers, Controllers, Database, File layout (+15 more)
 
-### Community 211 - "Reports::Overview"
-Cohesion: 0.16
-Nodes (4): BaseController, Reports::OverviewController, Base, Reports::Overview
-
 ### Community 212 - "Dashboard::Onboarding"
 Cohesion: 0.09
 Nodes (6): OnboardingController, ApplicationController, OnboardingProgress, ApplicationRecord, Dashboard::Onboarding, Dashboard::Onboarding::Step
@@ -1730,8 +1722,12 @@ Cohesion: 0.28
 Nodes (5): filterCases(), handleEvaluationRoute(), mockEvaluationApi(), { signUp }, { test, expect }
 
 ### Community 221 - ".success?"
-Cohesion: 0.11
-Nodes (6): call(), PremiumIdentities, PremiumIdentities::Release, ServiceResult, Statements, Statements::Parser
+Cohesion: 0.09
+Nodes (9): Expenses, Expenses::FileImport, Expenses::FileImport::Readers, call(), PremiumIdentities, PremiumIdentities::Release, ServiceResult, Statements (+1 more)
+
+### Community 222 - "Gmail::ExpenseImporter"
+Cohesion: 0.15
+Nodes (3): ProcessedEmail, ApplicationRecord, Gmail::ExpenseImporter
 
 ### Community 223 - "Gmail::SyncService"
 Cohesion: 0.18
@@ -1747,7 +1743,7 @@ Nodes (5): Base, Webhooks, Webhooks::WhatsappController, ApplicationJob, Whatsap
 
 ### Community 226 - "PaymentEngine::MembershipType"
 Cohesion: 0.06
-Nodes (13): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::MembershipTypesController, BaseController, PaymentEngine, PaymentEngine::MembershipType, ApplicationRecord, PremiumIdentityFreeAccessTest (+5 more)
+Nodes (12): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::MembershipTypesController, BaseController, PaymentEngine, PaymentEngine::MembershipType, ApplicationRecord, GmailSyncDispatchJobTest (+4 more)
 
 ### Community 227 - "PrivacyPolicyTestSupport"
 Cohesion: 0.11
@@ -1770,31 +1766,35 @@ Cohesion: 0.15
 Nodes (5): Expenses::Processors::Image, Expenses::Processors::Image::VisionCandidateBuilder, Expenses::Processors::Image, Expenses::Processors::Image::VisionExtraction, Expenses::Processors::Image::VisionExtraction::Result
 
 ### Community 232 - "RecurringTemplateImporter"
-Cohesion: 0.09
-Nodes (5): ImportsController, ApplicationController, RecurringTemplateImporter, TestCase, RecurringTemplateImporterTest
+Cohesion: 0.10
+Nodes (4): ImportsHelper, RecurringTemplateImporter, TestCase, RecurringTemplateImporterTest
 
 ### Community 233 - "Institutions::BankMigrator"
 Cohesion: 0.06
 Nodes (12): CustomFinancialInstitution, ApplicationRecord, Institutions, Institutions::BankMigrator, Institutions::BankMigrator::MigrationOutcome, Institutions, Institutions::BankRecognitionConsolidator, Institutions::BankRecognitionConsolidator::Outcome (+4 more)
 
+### Community 234 - "TransactionRulesController"
+Cohesion: 0.09
+Nodes (4): ApplicationController, TransactionRulesController, TransactionRules, TransactionRules::SuggestionService
+
 ### Community 236 - "Gmail::SetupScanService"
-Cohesion: 0.17
-Nodes (3): call(), Gmail, Gmail::SetupScanService
+Cohesion: 0.13
+Nodes (5): call(), Gmail, Gmail::SetupScanService, SourceRecognition, SourceRecognition::SubjectTemplates
 
 ### Community 237 - "MailInboundProcessJob"
 Cohesion: 0.17
 Nodes (5): InboundEmailProcessJob, MailInboundProcessJob, ApplicationJob, MailInbound, MailInbound::SourceRegistrar
 
 ### Community 238 - "PaymentEngine::PaymentOption"
-Cohesion: 0.11
-Nodes (7): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::PaymentOptionsController, BaseController, PaymentEngine, PaymentEngine::PaymentOption, ApplicationRecord
+Cohesion: 0.09
+Nodes (9): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::PaymentOptionsController, BaseController, PaymentEngine, PaymentEngine::PaymentOption, ApplicationRecord, PaymentEngineMembershipTypeCounterCacheTest (+1 more)
 
 ### Community 239 - "createMoneySource"
 Cohesion: 0.07
 Nodes (20): { signUp }, { test, expect }, { createGoal }, { createMoneySource }, { signUp }, { test, expect }, createGoal(), { expect } (+12 more)
 
 ### Community 241 - "SavingsOpportunitiesController"
-Cohesion: 0.15
+Cohesion: 0.13
 Nodes (6): ApplicationController, SavingsOpportunitiesController, ApplicationJob, SavingsOpportunityAnalysisJob, SavingsOpportunities, SavingsOpportunities::AnalysisState
 
 ### Community 242 - "Ocr::LocalReader"
@@ -1806,16 +1806,16 @@ Cohesion: 0.50
 Nodes (3): Ocr, Ocr::LocalReaderTest, TestCase
 
 ### Community 245 - "MonthlyExpensesFormModalTest"
-Cohesion: 0.08
-Nodes (4): GmailOauthWarningTest, ImportTemplatesPremiumLockTest, MonthlyExpensesFormModalTest, StatementImportPremiumLockTest
+Cohesion: 0.10
+Nodes (3): GmailOauthWarningTest, MonthlyExpensesFormModalTest, ReconciliationReconcileModalTest
 
 ### Community 246 - "onboarding.js"
 Cohesion: 0.37
 Nodes (12): applyLaterSteps(), bindBanner(), bindLaterButtons(), hideForSession(), init(), laterSteps(), postponeCard(), remainingVisibleCards() (+4 more)
 
 ### Community 247 - "ExpensePlayground::Evaluations::Comparator"
-Cohesion: 0.25
-Nodes (3): ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::Comparator
+Cohesion: 0.16
+Nodes (5): ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::Comparator, ExpensePlaygroundEvaluationsComparatorTest, TestCase
 
 ### Community 248 - "SpeechToText::Result"
 Cohesion: 0.17
@@ -1854,7 +1854,7 @@ Cohesion: 0.40
 Nodes (3): TestCase, SpeechToText::FutureTestProvider, SpeechToTextTest
 
 ### Community 261 - "Ai::Tasks::SpreadsheetMapping"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (4): Ai, Ai::Tasks, Ai::Tasks::SpreadsheetMapping, Base
 
 ### Community 262 - "SpeechToText"
@@ -1878,8 +1878,8 @@ Cohesion: 0.12
 Nodes (14): Mcp, Mcp::Tools, Mcp::Tools::CreditCards, Mcp::Tools::CreditCards::CreateCreditCardPaymentTool, ApplicationTool, Mcp, Mcp::Tools, Mcp::Tools::DebtPayments (+6 more)
 
 ### Community 267 - "ExpensePlayground::Evaluations::CaseProcessor"
-Cohesion: 0.23
-Nodes (3): ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::CaseProcessor
+Cohesion: 0.15
+Nodes (5): Ai, Ai::Execution, ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::CaseProcessor
 
 ### Community 268 - "Ai::Providers::FlexAi"
 Cohesion: 0.33
@@ -1894,7 +1894,7 @@ Cohesion: 0.17
 Nodes (7): Expenses, Expenses::Processors, Expenses::Processors::Audio, Base, Expenses::Processors::Audio, Expenses::Processors::Audio::Transcription, Expenses::Processors::Audio::Transcription::Result
 
 ### Community 271 - "Gmail::CategoryPrefill"
-Cohesion: 0.23
+Cohesion: 0.21
 Nodes (3): Gmail, Gmail::CategoryPrefill, Gmail::CategoryPrefill::Prefill
 
 ### Community 273 - "imports_preview.js"
@@ -1926,7 +1926,7 @@ Cohesion: 0.27
 Nodes (3): Expenses::FileImport::Readers::Extraction, Expenses::FileImport::Readers::Xlsx, Base
 
 ### Community 283 - "Expenses::RowResolver"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (6): Expenses, Expenses::RowResolver, Expenses::RowResolver::Result, Expenses, Expenses::RowResolverTest, TestCase
 
 ### Community 284 - "Ai"
@@ -1954,52 +1954,52 @@ Cohesion: 0.24
 Nodes (4): WillPaginate, WillPaginate::ActionView, WillPaginate::ActionView::BootstrapLinkRenderer, LinkRenderer
 
 ### Community 291 - "Ai::Tasks::CategorySuggestion"
-Cohesion: 0.24
-Nodes (4): Ai, Ai::Tasks, Ai::Tasks::CategorySuggestion, Base
+Cohesion: 0.15
+Nodes (6): Ai, Ai::Tasks, Ai::Tasks::CategorySuggestion, Base, Ai::Tasks::CategorySuggestionTest, TestCase
 
 ### Community 292 - "ExpenseResolver::AmountResult"
-Cohesion: 0.18
-Nodes (3): ExpenseResolver, ExpenseResolver::AmountResult, ExpenseResolver::AmountResult::Result
+Cohesion: 0.11
+Nodes (6): ExpenseResolver, ExpenseResolver::AmountResult, ExpenseResolver::AmountResult::Result, ExpenseResolver, ExpenseResolver::Amounts, ExpenseResolver::Amounts::Service
 
 ### Community 293 - "financial_chat.js"
 Cohesion: 0.29
 Nodes (16): addUserBubble(), appendDelta(), autoGrow(), completeStreaming(), csrfToken(), currentTime(), escapeHtml(), failStreaming() (+8 more)
 
 ### Community 294 - "PaymentEngine::Webhooks::Process"
-Cohesion: 0.16
-Nodes (3): PaymentEngine, PaymentEngine::Webhooks, PaymentEngine::Webhooks::Process
+Cohesion: 0.13
+Nodes (4): FinancialAnalysisService::DeltaBuffer, PaymentEngine, PaymentEngine::Webhooks, PaymentEngine::Webhooks::Process
 
 ### Community 295 - "PaymentEngine::Providers::Epayco"
 Cohesion: 0.12
 Nodes (4): PaymentEngine, PaymentEngine::Providers, PaymentEngine::Providers::Epayco, Base
 
 ### Community 298 - "ExpenseResolverServiceTest"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (4): ExpenseResolver, ExpenseResolver::HeuristicResolver::Resolution, ExpenseResolverServiceTest, TestCase
 
 ### Community 299 - "ExpensePlayground::Evaluations::ResultBuilder"
 Cohesion: 0.38
 Nodes (3): ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::ResultBuilder
 
-### Community 300 - "ParsedStatement"
-Cohesion: 0.18
-Nodes (3): ParsedStatement, TestCase, StatementDuplicateDetectorTest
+### Community 300 - "ImportPipeline"
+Cohesion: 0.08
+Nodes (7): ImportPipeline, ImportPipeline::Result, ParsedStatement, FinancialSetupsControllerTest, IntegrationTest, TestCase, StatementDuplicateDetectorTest
 
 ### Community 302 - "RSpec Standards"
 Cohesion: 0.12
 Nodes (16): Controller Specs, Descriptions, File Structure, Guiding Principles, Model spec ordering, Model Spec Template, Quality Loop, Related Skills (+8 more)
 
-### Community 303 - "PaymentEngine::Admin::MembershipsController"
-Cohesion: 0.09
-Nodes (10): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::MembershipsController, BaseController, PaymentEngine, PaymentEngine::Memberships, PaymentEngine::Memberships::Grant, PaymentEngine (+2 more)
+### Community 303 - "PaymentEngine::AuditLog"
+Cohesion: 0.07
+Nodes (15): PaymentEngine, PaymentEngine::ReconcilePaymentsJob, Base, PaymentEngine, PaymentEngine::AuditLog, ApplicationRecord, PaymentEngine, PaymentEngine::Memberships (+7 more)
 
 ### Community 305 - "Expenses::ValueParsing"
 Cohesion: 0.11
 Nodes (10): Expenses, Expenses::FileImport, Expenses::FileImport::Enrichers, Expenses::FileImport::Enrichers::Activity, Expenses, Expenses::FileImport, Expenses::FileImport::Enrichers, Expenses::FileImport::Enrichers::MoneySource (+2 more)
 
-### Community 307 - "Payments::RecurringLink"
-Cohesion: 0.19
-Nodes (3): call(), Payments, Payments::RecurringLink
+### Community 307 - ".call"
+Cohesion: 0.17
+Nodes (6): Base, TestSupport, TestSupport::MembershipsController, PaymentEngine, PaymentEngine::Memberships, PaymentEngine::Memberships::StartFreeTrial
 
 ### Community 309 - "3. Puntos que requieren decisión o validación legal"
 Cohesion: 0.18
@@ -2034,7 +2034,7 @@ Cohesion: 0.33
 Nodes (4): Expenses, Expenses::Inputs, Expenses::Inputs::Text, Base
 
 ### Community 320 - ".send_to"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (4): Expenses::Clarification::Questions, Expenses, Expenses::Clarification, Expenses::Clarification::Resolver
 
 ### Community 322 - "CreditAccount"
@@ -2049,13 +2049,9 @@ Nodes (17): build_text(), candidate_label(), category_rows(), deliver(), direct_
 Cohesion: 0.21
 Nodes (4): BaseController, Reports::RecurringController, Base, Reports::Recurring
 
-### Community 325 - "PaymentEngine::Payments::Verify"
-Cohesion: 0.25
-Nodes (3): PaymentEngine, PaymentEngine::Payments, PaymentEngine::Payments::Verify
-
-### Community 326 - "RecurringIncomes::CycleSummary"
-Cohesion: 0.20
-Nodes (3): RecurringIncomes::CycleSummary, TestCase, RecurringIncomes::CycleSummaryTest
+### Community 326 - "FinancialHabitsController"
+Cohesion: 0.15
+Nodes (6): FinancialHabitsController, ApplicationController, FinancialHabitsAnalysisJob, ApplicationJob, FinancialHabits, FinancialHabits::AnalysisState
 
 ### Community 327 - "PaymentEngine::Providers::Epayco::WebhookHandler"
 Cohesion: 0.25
@@ -2074,27 +2070,23 @@ Cohesion: 0.24
 Nodes (3): SourceRecognition, SourceRecognition::BankSetupWizard, SourceRecognition::BankSetupWizard::Step
 
 ### Community 332 - ".call"
-Cohesion: 0.12
-Nodes (7): ExpenseResolver, ExpenseResolver::Amounts, ExpenseResolver::Amounts::Service, ExpenseResolver, ExpenseResolver::HeuristicParser, ExpenseResolverHeuristicParserTest, TestCase
+Cohesion: 0.10
+Nodes (10): Ai, Ai::Tasks, Ai::Tasks::ParsedExpense, ExpenseResolver, ExpenseResolver::HeuristicParser, ExpenseResolverHeuristicParserTest, TestCase, Expenses (+2 more)
 
 ### Community 333 - "ExpensePlayground::Evaluations::Metrics"
 Cohesion: 0.24
 Nodes (3): ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::Metrics
 
-### Community 337 - "SeoContentTestSupport"
-Cohesion: 0.12
-Nodes (5): PublicCmsSeoPagesTest, IntegrationTest, CmsPageSeoContentSeederTest, TestCase, SeoContentTestSupport
-
 ### Community 338 - "Ai::CategoryClassifier"
-Cohesion: 0.13
-Nodes (8): Ai, Ai::CategoryClassifier, Ai::CategoryClassifier::ExtractionError, parse(), StandardError, Ai, Ai::CategoryClassifierTest, TestCase
+Cohesion: 0.24
+Nodes (5): Ai, Ai::CategoryClassifier, Ai::CategoryClassifier::ExtractionError, parse(), StandardError
 
 ### Community 339 - "Expense"
-Cohesion: 0.04
-Nodes (24): Expense, SavingsOpportunities, SavingsOpportunities::Analysis, BudgetsFlowTest, IntegrationTest, TestCase, TransactionOutstandingSyncTest, TestCase (+16 more)
+Cohesion: 0.05
+Nodes (19): Expense, SavingsOpportunities, SavingsOpportunities::Analysis, BudgetsFlowTest, IntegrationTest, TestCase, TransactionOutstandingSyncTest, TestCase (+11 more)
 
 ### Community 340 - "ExpenseResolver::DateResult"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (6): ExpenseResolver, ExpenseResolver::DateResult, ExpenseResolver::DateResult::Result, ExpenseResolver, ExpenseResolver::Dates, ExpenseResolver::Dates::Service
 
 ### Community 342 - "Reports::CycleComparison"
@@ -2114,15 +2106,15 @@ Cohesion: 0.40
 Nodes (4): ExpenseResolver, ExpenseResolver::Text, ExpenseResolver::Text::ServiceTest, TestCase
 
 ### Community 349 - "Transaction"
-Cohesion: 0.07
-Nodes (6): Reconciliation, Reconciliation::Invalidatable, ApplicationRecord, Transaction, TestCase, TransactionCategoryTypeTest
+Cohesion: 0.09
+Nodes (4): ApplicationRecord, Transaction, TestCase, TransactionCategoryTypeTest
 
 ### Community 350 - "PublicCms::SitemapController"
 Cohesion: 0.17
 Nodes (3): PublicCms::SitemapController, Base, PublicSiteUrl
 
 ### Community 352 - "MailInbound::Providers::Cloudflare::SignatureVerifier"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (7): expected_signature(), MailInbound, MailInbound::Providers, MailInbound::Providers::Cloudflare, MailInbound::Providers::Cloudflare::SignatureVerifier, normalize_recipient(), valid?()
 
 ### Community 353 - "ExpenseResolver"
@@ -2154,8 +2146,8 @@ Cohesion: 0.17
 Nodes (11): 1. Catálogo global compartido, 2. Asociación MoneySource ⇄ entidad (polimórfica), 3. `bank` free text (transición), 4. Cache del nombre (`institution_cached_name`), 5. Reconocimiento: configuración por BANCO con seed source, 6. Tareas controladas (no seeds): migraciones de datos personales, 7. UI, Catálogo de entidades financieras y reconocimiento por banco (+3 more)
 
 ### Community 361 - "PremiumAccessTestHelper"
-Cohesion: 0.05
-Nodes (18): ExpensesAiEntryTest, IntegrationTest, ImportsControllerTest, IntegrationTest, MoneySourcesControllerTest, IntegrationTest, MonthlyExpensesControllerTest, IntegrationTest (+10 more)
+Cohesion: 0.06
+Nodes (16): ExpensesAiEntryTest, IntegrationTest, ImportsControllerTest, IntegrationTest, MoneySourcesControllerTest, IntegrationTest, MonthlyExpensesControllerTest, IntegrationTest (+8 more)
 
 ### Community 362 - "Categories"
 Cohesion: 0.50
@@ -2189,13 +2181,13 @@ Nodes (8): BaseController, Reports::SavingsCapacityController, cycle_from_param(
 Cohesion: 0.14
 Nodes (4): SavingsOpportunities, SavingsOpportunities::SmallExpenses, TestCase, SavingsOpportunitiesSmallExpensesTest
 
-### Community 372 - ".call"
-Cohesion: 0.14
-Nodes (4): ExpenseEvaluationsController, ApplicationController, CategoriesClosestResolverTest, TestCase
+### Community 372 - "ExpenseEvaluationsController"
+Cohesion: 0.09
+Nodes (7): ExpenseEvaluationsController, ApplicationController, ExpensePlaygroundEvaluationCaseJob, ApplicationJob, ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::Runner
 
-### Community 373 - "RecurringTemplateActions"
-Cohesion: 0.04
-Nodes (7): MoneySourceShowContext, RecurringTemplateActions, MoneySourceExtractsController, ApplicationController, ApplicationController, RecurringTemplatesController, RecurringTemplateProcessor
+### Community 373 - "Reports::Base"
+Cohesion: 0.14
+Nodes (5): Reports::Base, Base, TestCase, ReportsBaseTest, ReportsBaseTest::Probe
 
 ### Community 374 - "Goals::LinkToPocket"
 Cohesion: 0.25
@@ -2207,42 +2199,42 @@ Nodes (9): Expenses, Expenses::FileImport, Expenses::FileImport::Readers, Expens
 
 ### Community 376 - "PayCycle"
 Cohesion: 0.08
-Nodes (6): DashboardController, ApplicationController, FinancialSummaryController, ApplicationController, AlertsHelper, PayCycle
+Nodes (8): DashboardController, ApplicationController, FinancialSummaryController, ApplicationController, PaySettingsController, ApplicationController, AlertsHelper, PayCycle
 
 ### Community 379 - "expense_drawer.js"
 Cohesion: 0.47
 Nodes (4): csrfToken(), open(), setBusy(), submitDelete()
 
 ### Community 380 - "MailInbound::ProcessorTest"
-Cohesion: 0.17
-Nodes (4): MailInbound::ProcessorTest, MailInbound::ProcessorTest::FakeDetector, MailInbound::ProcessorTest::FakeExtractor, TestCase
+Cohesion: 0.09
+Nodes (8): EmailTransactionDetector, EmailTransactionDetector::Result, EmailTransactionDetectorTest, TestCase, MailInbound::ProcessorTest, MailInbound::ProcessorTest::FakeDetector, MailInbound::ProcessorTest::FakeExtractor, TestCase
 
 ### Community 382 - "ExpensePlaygroundEvaluationsRunnerTest"
 Cohesion: 0.17
 Nodes (5): ExpensePlaygroundEvaluationsRunnerTest, TestCase, MailInbound, MailInbound::AcceptanceTest, TestCase
 
 ### Community 386 - "EvaluationCase"
-Cohesion: 0.12
-Nodes (6): EvaluationCase, ApplicationRecord, EvaluationRunTest, TestCase, ExpensePlaygroundEvaluationsMetricsTest, TestCase
+Cohesion: 0.09
+Nodes (8): EvaluationCase, ApplicationRecord, ExpensePlaygroundEvaluationCaseJobTest, TestCase, EvaluationRunTest, TestCase, ExpensePlaygroundEvaluationsMetricsTest, TestCase
 
 ### Community 387 - "CreditExtraPayment"
-Cohesion: 0.17
-Nodes (3): CreditExtraPayment, ApplicationRecord, destroy!()
+Cohesion: 0.12
+Nodes (6): CreditExtraPayment, ApplicationRecord, destroy!(), Expenses, Expenses::BulkDestroyTest, TestCase
 
 ### Community 388 - "User"
 Cohesion: 0.03
-Nodes (22): ApplicationRecord, User, DashboardMoneyTrackingTest, IntegrationTest, EmailSourcesForwardingRuleTest, IntegrationTest, GmailFilterWizardMoneyTrackingTest, IntegrationTest (+14 more)
+Nodes (27): ApplicationRecord, User, DashboardMoneyTrackingTest, IntegrationTest, EmailSourcesForwardingRuleTest, IntegrationTest, GoalsMoneyTrackingTest, IntegrationTest (+19 more)
 
 ### Community 390 - "MailInbound::ContentPurger"
 Cohesion: 0.22
 Nodes (4): MailInboundContentPurgeJob, ApplicationJob, MailInbound, MailInbound::ContentPurger
 
 ### Community 392 - ".stub_method"
-Cohesion: 0.07
-Nodes (11): TestCase, RollbarErrorReportingTest, Expenses, Expenses::Clarification, Expenses::Clarification::ResolverTest, TestCase, Expenses, Expenses::FileProcessorTest (+3 more)
+Cohesion: 0.12
+Nodes (8): ExpenseResolverHeuristicResolverTest, TestCase, Expenses, Expenses::Clarification, Expenses::Clarification::ResolverTest, TestCase, TestCase, Whatsapp::ReplySenderTest
 
 ### Community 393 - "Expenses::Processors::Text"
-Cohesion: 0.27
+Cohesion: 0.31
 Nodes (4): Expenses, Expenses::Processors, Expenses::Processors::Text, Base
 
 ### Community 394 - "DebtCapacity::Metrics"
@@ -2265,10 +2257,6 @@ Nodes (3): Expenses, Expenses::FileImport, Expenses::FileImport::Enrichers
 Cohesion: 0.06
 Nodes (8): GoalAllocation, ApplicationRecord, Goal, ApplicationRecord, GoalAllocationTest, TestCase, GoalTest, TestCase
 
-### Community 402 - "MetaPixelTracking"
-Cohesion: 0.11
-Nodes (3): MetaPixelTracking, MetaPixelHelper, MetaPixel
-
 ### Community 403 - "file_import/result.rb"
 Cohesion: 0.50
 Nodes (3): Expenses, Expenses::FileImport, Expenses::FileImport::Result
@@ -2281,13 +2269,17 @@ Nodes (4): download(), fetch_media_url(), Whatsapp, Whatsapp::MediaFetcher
 Cohesion: 0.15
 Nodes (12): 1. Hechos verificados (no re-derivar), 2. Asignación de iconos (aprobada — usar tal cual), 3. Plan de implementación (TDD), 4. Definición de hecho (checklist), 5. Fuera de alcance (no lo hagas), Fase 1 — Migración + modelo (+ tests primero), Fase 2 — Seeds + backfill (+ tests primero), Fase 3 — Helper + UI mínima (+4 more)
 
+### Community 410 - "Budget"
+Cohesion: 0.14
+Nodes (4): Budget, ApplicationRecord, BudgetTest, TestCase
+
 ### Community 412 - "Ai"
 Cohesion: 0.40
 Nodes (4): Ai, Ai::Tasks, Ai::Tasks::ClarificationResolutionTest, TestCase
 
-### Community 413 - "Expenses::FileImport::TabularParser"
-Cohesion: 0.31
-Nodes (4): Expenses, Expenses::FileImport, Expenses::FileImport::TabularParser, Expenses::FileImport::TabularParser::Mapping
+### Community 413 - ".render_csv"
+Cohesion: 0.20
+Nodes (5): Expenses, Expenses::CsvExporter, Expenses, Expenses::CsvExporterTest, TestCase
 
 ### Community 414 - "Reports::SpendingTrendInsights"
 Cohesion: 0.05
@@ -2302,16 +2294,16 @@ Cohesion: 0.22
 Nodes (3): MoneyTracking, MoneyTracking::Backfill, AddMoneyTrackingModes
 
 ### Community 423 - "MailInbound::ForwardingVerificationDetector"
-Cohesion: 0.20
-Nodes (4): MailInbound, MailInbound::ConfirmationUrlValidator, MailInbound, MailInbound::ForwardingVerificationDetector
+Cohesion: 0.12
+Nodes (6): EmailForwardingVerification, ApplicationRecord, MailInbound, MailInbound::ConfirmationUrlValidator, MailInbound, MailInbound::ForwardingVerificationDetector
 
 ### Community 424 - "Ai::Tasks::SavingsOpportunityAnalysis"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (6): Ai, Ai::Tasks, Ai::Tasks::SavingsOpportunityAnalysis, Base, TestCase, SavingsOpportunityAnalysisTaskTest
 
 ### Community 428 - "FinancialHabits::Analysis"
-Cohesion: 0.10
-Nodes (6): FinancialHabitAnalyzer, FinancialHabits, FinancialHabits, FinancialHabits::Analysis, FinancialHabits, FinancialHabits::CycleEndSpendingAnalyzer
+Cohesion: 0.18
+Nodes (4): FinancialHabitAnalyzer, FinancialHabits, FinancialHabits, FinancialHabits::Analysis
 
 ### Community 432 - "FinancialChats::MessagesController"
 Cohesion: 0.12
@@ -2398,12 +2390,16 @@ Cohesion: 0.12
 Nodes (7): build_payment_source_actions(), for(), Transfers, Transfers::QuickActions, TestCase, Transfers, Transfers::QuickActionsTest
 
 ### Community 468 - "PremiumIdentity"
-Cohesion: 0.09
-Nodes (13): PremiumIdentity, ApplicationRecord, PremiumIdentities::Fingerprint, identity_for(), membership_for(), PremiumIdentities, used_by?(), PaymentEngine (+5 more)
+Cohesion: 0.06
+Nodes (15): PremiumIdentity, ApplicationRecord, call(), PremiumIdentities::Fingerprint, identity_for(), membership_for(), PremiumIdentities, used_by?() (+7 more)
 
 ### Community 469 - "events.rb"
 Cohesion: 0.21
 Nodes (7): invoke(), PaymentEngine, PaymentEngine::Events, PaymentEngine::Events::Event, publish(), publish_after_commit(), on()
+
+### Community 470 - "ErrorReporting::RollbarSettings"
+Cohesion: 0.12
+Nodes (5): ErrorReporting, ErrorReporting::RollbarSettings, ErrorReporting, ErrorReporting::RollbarSettingsTest, TestCase
 
 ### Community 471 - "Mcp::ApplicationTool"
 Cohesion: 0.09
@@ -2413,21 +2409,21 @@ Nodes (11): Mcp, Mcp::ApplicationTool, required_scope(), Mcp, Mcp::Audit, Mcp, M
 Cohesion: 0.40
 Nodes (4): ApplicationCable, ApplicationCable::ConnectionTest, ApplicationCable::ConnectionTest::WardenStub, TestCase
 
-### Community 474 - "FinancialChatMessage"
+### Community 473 - "MoneySourceExtractsController"
+Cohesion: 0.18
+Nodes (3): MoneySourceShowContext, MoneySourceExtractsController, ApplicationController
+
+### Community 474 - "Payments::RecurringLink"
 Cohesion: 0.19
-Nodes (4): FinancialChat, FinancialChatMessage, ApplicationRecord, ApplicationRecord
+Nodes (3): call(), Payments, Payments::RecurringLink
 
 ### Community 475 - "HelpCenterTestSupport"
-Cohesion: 0.12
-Nodes (10): HelpCenterRatingsControllerTest, IntegrationTest, HelpCenterIndexingTest, IntegrationTest, PublicCmsHelpCenterTest, IntegrationTest, HelpCenterIndexerTest, TestCase (+2 more)
+Cohesion: 0.13
+Nodes (10): HelpCenterSearchControllerTest, IntegrationTest, HelpCenterIndexingTest, IntegrationTest, PublicCmsHelpCenterTest, IntegrationTest, HelpCenterIndexerTest, TestCase (+2 more)
 
 ### Community 476 - "BalanceAdjustment"
 Cohesion: 0.16
 Nodes (8): BalanceAdjustment, ApplicationRecord, adjust_loan(), adjust_offset(), call(), MoneySources, MoneySources::BalanceAdjust, CreateBalanceAdjustments
-
-### Community 479 - "MetaPixel::Delivery"
-Cohesion: 0.15
-Nodes (4): MetaPixelEvent, ApplicationRecord, MetaPixel, MetaPixel::Delivery
 
 ### Community 480 - "ApplicationCable"
 Cohesion: 0.50
@@ -2449,9 +2445,9 @@ Nodes (3): FinancialChatBroadcastTest, FinancialChatChannelTest, TestCase
 Cohesion: 0.15
 Nodes (4): MoneySources, MoneySources::DefaultSourceResolver, MoneySources::DefaultSourceResolver::MissingSource, StandardError
 
-### Community 487 - "Users::PasskeysController"
-Cohesion: 0.19
-Nodes (3): Users::PasskeysController, WebauthnChallenge, PasskeysController
+### Community 488 - ".payment_origins"
+Cohesion: 0.10
+Nodes (4): ExpenseCandidates, ExpenseCandidates::BulkConfirm, ExpenseCandidates, ExpenseCandidates::BulkUpdate
 
 ### Community 489 - "ProviderDoubles"
 Cohesion: 0.20
@@ -2470,8 +2466,8 @@ Cohesion: 0.11
 Nodes (10): Mcp, Mcp::BudgetProgress, Mcp, Mcp::Presenters, Mcp::Presenters::BudgetPresenter, Mcp, Mcp::Tools, Mcp::Tools::Budgets (+2 more)
 
 ### Community 494 - "PaymentEngine::Admin::PaymentsController"
-Cohesion: 0.10
-Nodes (10): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::PaymentsController, BaseController, PaymentEngine, PaymentEngine::Memberships, PaymentEngine::Memberships::RevokeForRefund, PaymentEngine (+2 more)
+Cohesion: 0.14
+Nodes (7): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::PaymentsController, BaseController, PaymentEngine, PaymentEngine::Payments, PaymentEngine::Payments::Refund
 
 ### Community 495 - "MailInbound::Providers::Resend::ReceivingClient"
 Cohesion: 0.29
@@ -2486,20 +2482,20 @@ Cohesion: 0.29
 Nodes (3): Payments, Payments::CreateManualTest, TestCase
 
 ### Community 500 - "Ai::Router"
-Cohesion: 0.20
-Nodes (3): Ai, Ai::Router, call()
+Cohesion: 0.13
+Nodes (5): Ai, Ai::Router, call(), ExpenseResolver, ExpenseResolver::NaturalLanguageParser
 
 ### Community 501 - "Whatsapp::ReplySender"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (4): WhatsappHelper, Whatsapp, Whatsapp::ReplySender, GuidedRecognitionWizardSystemTest
 
 ### Community 502 - "pay_cycle.rb"
 Cohesion: 0.28
 Nodes (9): back(), calendar_month_range(), containing(), current(), cycles_between(), key_range(), PayCycle::Cycle, period_for() (+1 more)
 
-### Community 504 - "ExpensePlayground::Evaluations::Runner"
-Cohesion: 0.22
-Nodes (3): ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::Runner
+### Community 504 - "FinancialChatMessage"
+Cohesion: 0.19
+Nodes (4): FinancialChat, FinancialChatMessage, ApplicationRecord, ApplicationRecord
 
 ### Community 505 - "Auditoría de la página de Seguridad"
 Cohesion: 0.17
@@ -2522,28 +2518,24 @@ Cohesion: 0.40
 Nodes (4): ExpenseResolver, ExpenseResolver::Amounts, ExpenseResolver::Amounts::ServiceTest, TestCase
 
 ### Community 511 - "SavingsOpportunitiesNarrativeTest"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (4): TestCase, SavingsOpportunitiesNarrativeTest, SavingsOpportunitiesNarrativeTest::FakeRouter, SavingsOpportunitiesNarrativeTest::RecordingRouter
 
 ### Community 512 - ".call"
-Cohesion: 0.20
-Nodes (4): ApplicationRecord, SpreadsheetFormatMapping, Ai, Ai::SpreadsheetMapper
-
-### Community 513 - "EmailTransactionDetector::Result"
-Cohesion: 0.20
-Nodes (4): EmailTransactionDetector, EmailTransactionDetector::Result, EmailTransactionDetectorTest, TestCase
+Cohesion: 0.12
+Nodes (8): ApplicationRecord, SpreadsheetFormatMapping, Ai, Ai::SpreadsheetMapper, Expenses, Expenses::FileImport, Expenses::FileImport::TabularParser, Expenses::FileImport::TabularParser::Mapping
 
 ### Community 515 - "PremiumIdentities::UserAccessExtension"
-Cohesion: 0.27
+Cohesion: 0.29
 Nodes (3): PremiumIdentities::MembershipHistory, PremiumIdentities, PremiumIdentities::UserAccessExtension
 
 ### Community 516 - "Reports::CreditCards"
-Cohesion: 0.18
-Nodes (4): BaseController, Reports::CreditCardsController, Base, Reports::CreditCards
+Cohesion: 0.12
+Nodes (6): BaseController, Reports::CreditCardsController, Base, Reports::CreditCards, TestCase, ReportsCreditCardsTest
 
-### Community 517 - "ImportPipeline"
-Cohesion: 0.14
-Nodes (4): ImportPipeline, ImportPipeline::Result, FinancialSetupsControllerTest, IntegrationTest
+### Community 517 - "Mcp::SettingsController"
+Cohesion: 0.18
+Nodes (3): Mcp, Mcp::SettingsController, ApplicationController
 
 ### Community 518 - "MailInboundProcessJobTest"
 Cohesion: 0.18
@@ -2554,8 +2546,8 @@ Cohesion: 0.12
 Nodes (5): HelpCenter::RatingsController, ApplicationController, HelpArticleRating, ApplicationRecord, HelpCenter::RatingFingerprint
 
 ### Community 523 - "AiRequest"
-Cohesion: 0.20
-Nodes (5): AiRequest, ApplicationRecord, EncryptedSecret, encrypts_secret(), secret_encryptor()
+Cohesion: 0.11
+Nodes (9): AiRequest, ApplicationRecord, EncryptedSecret, encrypts_secret(), secret_encryptor(), DeletePlaintextAiRequests, Ai, Ai::MetricsTest (+1 more)
 
 ### Community 524 - "quick_transfer_modal.js"
 Cohesion: 0.83
@@ -2589,9 +2581,9 @@ Nodes (3): TestCase, Reconciliation, Reconciliation::StateTest
 Cohesion: 0.21
 Nodes (4): Ai, Ai::Tasks, Ai::Tasks::CategoryClassification, Base
 
-### Community 533 - ".fail!"
-Cohesion: 0.24
-Nodes (4): YogastoPasskeyAccountStatusGuard, YogastoPasskeyChallengeExpiryGuard, YogastoTwoFactorChallengeExpiryGuard, YogastoTwoFactorCredentialScopeGuard
+### Community 533 - ".fresh?"
+Cohesion: 0.19
+Nodes (5): WebauthnChallenge, YogastoPasskeyAccountStatusGuard, YogastoPasskeyChallengeExpiryGuard, YogastoTwoFactorChallengeExpiryGuard, YogastoTwoFactorCredentialScopeGuard
 
 ### Community 534 - "Mcp::Presenters::TransactionPresenter"
 Cohesion: 0.10
@@ -2609,9 +2601,9 @@ Nodes (3): TestCase, Reconciliation, Reconciliation::CheckBalanceTest
 Cohesion: 0.20
 Nodes (5): createExpense(), { createMoneySource }, { pickCategory }, { signUp, createCategory }, { test, expect }
 
-### Community 538 - "PaymentEngine::Purchase"
-Cohesion: 0.11
-Nodes (8): PlansController, ApplicationController, PaymentEngine, PaymentEngine::Payment, ApplicationRecord, PaymentEngine, PaymentEngine::Purchase, ApplicationRecord
+### Community 538 - "Categories::Decision"
+Cohesion: 0.22
+Nodes (3): Categories, Categories::Decision, Categories::Decision::Result
 
 ### Community 541 - "Cloudflare Email Worker — Expense Tracker"
 Cohesion: 0.25
@@ -2641,6 +2633,14 @@ Nodes (3): TestCase, SourceRecognition, SourceRecognition::MatcherBankGroupTest
 Cohesion: 0.16
 Nodes (6): broadcast(), FinancialChatChannel, stream_name_for(), Channel, FinancialAnalysisServiceTest, TestCase
 
+### Community 555 - "Users::SessionsController"
+Cohesion: 0.16
+Nodes (4): Users::SessionsController, Users::TwoFactorAuthenticationsController, SessionsController, TwoFactorAuthenticationsController
+
+### Community 558 - "ReconciliationSnapshot"
+Cohesion: 0.22
+Nodes (5): ApplicationRecord, ReconciliationSnapshot, call(), Reconciliation, Reconciliation::LeavePending
+
 ### Community 559 - "monthly_expenses_ui.js"
 Cohesion: 0.31
 Nodes (6): applyFromUrl(), compareRows(), sortTable(), syncFilterFields(), updateLinks(), valueFor()
@@ -2650,7 +2650,7 @@ Cohesion: 0.17
 Nodes (5): Ai, Ai::RouterTest, Ai::RouterTest::FakeTask, Base, TestCase
 
 ### Community 567 - "Gmail::FilterWizard"
-Cohesion: 0.24
+Cohesion: 0.22
 Nodes (3): Gmail, Gmail::FilterWizard, Gmail::FilterWizard::Step
 
 ### Community 568 - "Expenses::FileImport::ImportContext"
@@ -2659,7 +2659,11 @@ Nodes (3): Expenses, Expenses::FileImport, Expenses::FileImport::ImportContext
 
 ### Community 569 - "Devise::Test::IntegrationHelpers"
 Cohesion: 0.02
-Nodes (55): BankSetupWizardTest, IntegrationTest, BudgetsControllerTest, IntegrationTest, CategoriesControllerTest, IntegrationTest, CustomFinancialInstitutionsControllerTest, IntegrationTest (+47 more)
+Nodes (59): AlertSettingsControllerTest, IntegrationTest, AlertsControllerTest, IntegrationTest, BudgetsControllerTest, IntegrationTest, CustomFinancialInstitutionsControllerTest, IntegrationTest (+51 more)
+
+### Community 578 - "Reports::Budgets"
+Cohesion: 0.12
+Nodes (6): BaseController, Reports::BudgetsController, Base, Reports::Budgets, TestCase, ReportsBudgetsTest
 
 ### Community 584 - "row.rb"
 Cohesion: 0.50
@@ -2679,15 +2683,19 @@ Nodes (3): MailerHelper, ApplicationMailer, Base
 
 ### Community 599 - "PublicCmsTestSupport"
 Cohesion: 0.05
-Nodes (24): HelpCenterSearchControllerTest, IntegrationTest, PublicCmsSitemapControllerTest, IntegrationTest, DeviseAuthFlowsTest, IntegrationTest, MaglevEditorAuthorizationTest, IntegrationTest (+16 more)
+Nodes (21): PublicCmsSitemapControllerTest, IntegrationTest, DeviseAuthFlowsTest, IntegrationTest, MaglevEditorAuthorizationTest, IntegrationTest, PublicCmsContactPageTest, IntegrationTest (+13 more)
 
 ### Community 600 - "ApplicationSystemTestCase"
-Cohesion: 0.03
-Nodes (20): SystemTestCase, ApplicationSystemTestCase, AdminUsersBulkDeleteTest, CategoryInsightsSystemTest, CategorySpendingDrillDownTest, CreditsOpportunityTabTest, EmailSourcesSetupFlowTest, ExpenseCandidatesBulkBarTest (+12 more)
+Cohesion: 0.04
+Nodes (16): SystemTestCase, ApplicationSystemTestCase, CategoryInsightsSystemTest, CreditsOpportunityTabTest, EmailSourcesSetupFlowTest, ExpenseCandidatesBulkBarTest, ExpensesMobileLayoutTest, FinancialInstitutionsIndexTest (+8 more)
 
 ### Community 601 - "ActiveSupport::TestCase"
 Cohesion: 0.12
 Nodes (7): ActionDispatch, ActionDispatch::IntegrationTest, ActiveSupport, ActiveSupport::TestCase, ActiveSupport::TestCase::SlowTestTiming, BulletIntegrationHook, TestParallelism
+
+### Community 602 - ".debt?"
+Cohesion: 0.33
+Nodes (3): MoneySources, MoneySources::Statement::Movement, MoneySources::Statement::Result
 
 ### Community 603 - "WhatsappSettingsController"
 Cohesion: 0.13
@@ -2701,17 +2709,13 @@ Nodes (4): Mcp, Mcp::Idempotency, McpIdempotencyRecord, ApplicationRecord
 Cohesion: 0.29
 Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::Accounts, Mcp::Tools::Accounts::GetAccountsTool, ApplicationTool
 
-### Community 606 - "Expenses::FileImport::Pipeline"
-Cohesion: 0.15
-Nodes (7): Expenses, Expenses::FileImport, Expenses::FileImport::Enrichers, Expenses::FileImport::Enrichers::Confidence, Expenses, Expenses::FileImport, Expenses::FileImport::Pipeline
-
 ### Community 610 - "Statements::Adapters::RowCompilerTest"
 Cohesion: 0.33
 Nodes (4): TestCase, Statements, Statements::Adapters, Statements::Adapters::RowCompilerTest
 
 ### Community 611 - "Categories::HeuristicResolver"
-Cohesion: 0.10
-Nodes (7): Categories, Categories::ClosestResolver::Result, Categories, Categories::Decision, Categories::Decision::Result, Categories, Categories::HeuristicResolver
+Cohesion: 0.22
+Nodes (4): Categories, Categories::ClosestResolver::Result, Categories, Categories::HeuristicResolver
 
 ### Community 615 - "PaymentEngine::Providers::Registry"
 Cohesion: 0.13
@@ -2741,9 +2745,9 @@ Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::CreditCards, Mcp::Tools::CreditCards::Ge
 Cohesion: 0.33
 Nodes (3): Base, TestSupport, TestSupport::AdminsController
 
-### Community 631 - "Ai::Router::Result"
-Cohesion: 0.08
-Nodes (11): Ai::Router::Result, ExpensePlaygroundAudioControllerTest, IntegrationTest, ExpensePlaygroundControllerTest, IntegrationTest, Gmail, Gmail::CategoryPrefillTest, Gmail::CategoryPrefillTest::FailingSuggester (+3 more)
+### Community 631 - "extra_payments_create_test.rb"
+Cohesion: 0.33
+Nodes (6): ExtraPaymentsCreateTest, ExtraPaymentsReversalTest, ExtraPaymentsRevolvingCardTest, ExtraPaymentsRevolvingLoanTest, ExtraPaymentsRevolvingReversalTest, TestCase
 
 ### Community 634 - "pwa.js"
 Cohesion: 0.47
@@ -2757,9 +2761,9 @@ Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::SavingsGoals, Mcp::Tools::SavingsGoals::
 Cohesion: 0.25
 Nodes (4): ApplicationJob, WhatsappInboundMessagePurgeJob, ApplicationRecord, WhatsappInboundMessage
 
-### Community 639 - "Gmf::ChargeCreator"
-Cohesion: 0.15
-Nodes (4): Gmf, Gmf::ChargeCreator, Gmf, Gmf::TransferHandler
+### Community 639 - ".call"
+Cohesion: 0.18
+Nodes (4): Gmf, Gmf::MonthlyAccumulator, Gmf, Gmf::TransferHandler
 
 ### Community 640 - "Payments::CreateManual"
 Cohesion: 0.18
@@ -2793,10 +2797,6 @@ Nodes (3): TestCase, Statements, Statements::LayoutLearnerTest
 Cohesion: 0.15
 Nodes (4): Gmf, Gmf::AccumulatorRecalculator, Gmf::AccumulatorRecalculator::Movement, Gmf::AccumulatorRecalculator::Result
 
-### Community 655 - "PaymentEngine::AuditLog"
-Cohesion: 0.10
-Nodes (12): PaymentEngine, PaymentEngine::ReconcilePaymentsJob, Base, PaymentEngine, PaymentEngine::AuditLog, ApplicationRecord, PaymentEngine, PaymentEngine::Memberships (+4 more)
-
 ### Community 656 - "statement_imports.js"
 Cohesion: 0.18
 Nodes (22): applyBulk(), bind(), bindControls(), bindPayForm(), bindUploadForm(), csrfToken(), fillTemplate(), form() (+14 more)
@@ -2817,13 +2817,21 @@ Nodes (4): TestCase, Statements, Statements::Adapters, Statements::Adapters::Sum
 Cohesion: 0.20
 Nodes (4): PaymentEngineRenewalTest, Base, IntegrationTest, RenewalVerifyProvider
 
+### Community 665 - "Expenses::FileProcessorTest"
+Cohesion: 0.18
+Nodes (3): Expenses, Expenses::FileProcessorTest, TestCase
+
+### Community 666 - ".parse_ids"
+Cohesion: 0.08
+Nodes (6): BulkParamsParsing, UuidParams, ExpenseCandidates, ExpenseCandidates::BulkDiscard, Expenses, Expenses::BulkUpdate
+
 ### Community 667 - "Centro de ayuda"
 Cohesion: 0.22
 Nodes (8): Centro de ayuda, Comandos, Contenido enriquecido, Crear un artículo, Crear una categoría, PSE, URLs, Índice y datos derivados
 
 ### Community 668 - ".current"
-Cohesion: 0.05
-Nodes (18): API, Mcp, Mcp::EndpointController, Base, TestSupport, TestSupport::MembershipsController, PaymentEngine, PaymentEngine::Admin (+10 more)
+Cohesion: 0.07
+Nodes (11): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::SettingsController, BaseController, PaymentEngine, PaymentEngine::Setting, ApplicationRecord, PaymentEngine (+3 more)
 
 ### Community 672 - "debt_capacity_tabs.js"
 Cohesion: 0.60
@@ -2832,6 +2840,10 @@ Nodes (5): activeDesktopTab(), dropdownItemFor(), init(), syncTrigger(), trigger
 ### Community 673 - "Design Document"
 Cohesion: 0.50
 Nodes (3): Design Document, Review: Dashboard Design, Revision Feedback
+
+### Community 678 - "Ai::Router::Result"
+Cohesion: 0.08
+Nodes (11): Ai::Router::Result, ExpensePlaygroundAudioControllerTest, IntegrationTest, ExpensePlaygroundControllerTest, IntegrationTest, Gmail, Gmail::CategoryPrefillTest, Gmail::CategoryPrefillTest::FailingSuggester (+3 more)
 
 ### Community 681 - "Mcp::Tools::Budgets::CreateBudgetTool"
 Cohesion: 0.33
@@ -2845,8 +2857,8 @@ Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::Budgets, Mcp::Tools::Budgets::GetBudgetD
 Cohesion: 0.12
 Nodes (4): DataDeletionSeed, LegalDocumentHelpers, PrivacyPolicySeed, TermsAndConditionsSeed
 
-### Community 686 - "Ai::Tasks::ClarificationResolution"
-Cohesion: 0.29
+### Community 686 - ".parse_json"
+Cohesion: 0.20
 Nodes (4): Ai, Ai::Tasks, Ai::Tasks::ClarificationResolution, Base
 
 ### Community 689 - "email_sources.js"
@@ -2862,16 +2874,20 @@ Cohesion: 0.33
 Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::Budgets, Mcp::Tools::Budgets::GetBudgetProgressTool, ApplicationTool
 
 ### Community 693 - ".current"
-Cohesion: 0.09
-Nodes (6): Pwa, Pwa::ManifestsController, Base, AppName, Whatsapp, Whatsapp::PremiumMembershipGate
-
-### Community 694 - "extra_payments_create_test.rb"
-Cohesion: 0.33
-Nodes (6): ExtraPaymentsCreateTest, ExtraPaymentsReversalTest, ExtraPaymentsRevolvingCardTest, ExtraPaymentsRevolvingLoanTest, ExtraPaymentsRevolvingReversalTest, TestCase
+Cohesion: 0.17
+Nodes (4): Pwa, Pwa::ManifestsController, Base, AppName
 
 ### Community 695 - "Gmail::MoneyTrackingImportTest"
 Cohesion: 0.15
 Nodes (5): Gmail, Gmail::MoneyTrackingImportTest, Gmail::MoneyTrackingImportTest::FakeDetector, Gmail::MoneyTrackingImportTest::FakeExtractor, TestCase
+
+### Community 697 - "HelpCenter::Search"
+Cohesion: 0.21
+Nodes (3): HelpCenter::SearchController, ApplicationController, HelpCenter::Search
+
+### Community 699 - "Mcp::SafeLogger"
+Cohesion: 0.22
+Nodes (3): Mcp, Mcp::SafeLogger, SimpleDelegator
 
 ### Community 704 - "SecondFactorAuthentication"
 Cohesion: 0.16
@@ -2890,8 +2906,8 @@ Cohesion: 0.20
 Nodes (4): GmailSyncDispatchJob, ApplicationJob, GmailSyncJob, ApplicationJob
 
 ### Community 713 - "ExpensePlayground::Evaluations::Dataset"
-Cohesion: 0.16
-Nodes (6): ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::Dataset, ExpensePlayground::Evaluations::Dataset::Invalid, ExpensePlayground::Evaluations::Dataset::Row, StandardError
+Cohesion: 0.11
+Nodes (8): ExpensePlayground, ExpensePlayground::Evaluations, ExpensePlayground::Evaluations::Dataset, ExpensePlayground::Evaluations::Dataset::Invalid, ExpensePlayground::Evaluations::Dataset::Row, StandardError, ExpensePlaygroundEvaluationsDatasetTest, TestCase
 
 ### Community 716 - "Mcp::Tools::CreditCards::GetCreditCardDetailsTool"
 Cohesion: 0.33
@@ -2912,10 +2928,6 @@ Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::Expenses, Mcp::Tools::Expenses::DeleteEx
 ### Community 725 - "PaymentEngine::Admin::ProvidersController"
 Cohesion: 0.08
 Nodes (8): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::BaseController, ApplicationController, PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::ProvidersController, BaseController
-
-### Community 726 - "Mcp::SafeLogger"
-Cohesion: 0.09
-Nodes (8): Mcp, Mcp::HttpTransport, Mcp, Mcp::SafeLogger, Mcp, Mcp::ServerFactory, BaseTransport, SimpleDelegator
 
 ### Community 727 - "Credits::Rate::PeriodConverter"
 Cohesion: 0.18
@@ -2961,12 +2973,16 @@ Nodes (7): initializeRulesIndex(), applyFilters(), persist(), selectFilter(), no
 Cohesion: 0.39
 Nodes (5): consume!(), digest(), generate_for(), matches?(), normalize()
 
+### Community 744 - "financial_habits/analysis_state.rb"
+Cohesion: 0.43
+Nodes (6): acquire_lock(), lock_key(), read(), stale?(), state_key(), write()
+
 ### Community 746 - "budgets.spec.js"
 Cohesion: 0.20
 Nodes (6): createBudget(), createExpense(), { createMoneySource }, { pickCategory }, { signUp, createCategory }, { test, expect }
 
 ### Community 748 - ".call"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (6): call(), Expenses, Expenses::Processor, Expenses, Expenses::Processors, Expenses::Processors::Recording
 
 ### Community 749 - "Mcp::Tools::Pockets::CreatePocketTool"
@@ -3025,13 +3041,17 @@ Nodes (5): initializeCategoryIndex(), apply(), matches(), normalize(), updateCou
 Cohesion: 0.33
 Nodes (3): PaymentEngine, PaymentEngine::ApplicationController, Base
 
-### Community 768 - "McpAccessToken"
-Cohesion: 0.07
-Nodes (9): Mcp, Mcp::SettingsController, ApplicationController, Mcp, Mcp::Authentication, Mcp::Authentication::Unauthenticated, StandardError, McpAccessToken (+1 more)
+### Community 767 - "PaymentEngine::Webhooks::EventsController"
+Cohesion: 0.32
+Nodes (4): PaymentEngine, PaymentEngine::Webhooks, PaymentEngine::Webhooks::EventsController, ApplicationController
 
-### Community 769 - "ReconciliationSnapshot"
-Cohesion: 0.22
-Nodes (5): ApplicationRecord, ReconciliationSnapshot, call(), Reconciliation, Reconciliation::LeavePending
+### Community 769 - "Ai::Tasks::TransactionExtraction"
+Cohesion: 0.25
+Nodes (4): Ai, Ai::Tasks, Ai::Tasks::TransactionExtraction, Base
+
+### Community 770 - "Ai::CategoryClassifierTest"
+Cohesion: 0.25
+Nodes (3): Ai, Ai::CategoryClassifierTest, TestCase
 
 ### Community 771 - "Mcp"
 Cohesion: 0.50
@@ -3053,9 +3073,9 @@ Nodes (31): AccountToolsTest, TestCase, BudgetToolsTest, TestCase, ContextToolsT
 Cohesion: 0.24
 Nodes (4): call(), sections_for(), SourceRecognition, SourceRecognition::ApplyToSearchConfig
 
-### Community 781 - ".call"
-Cohesion: 0.25
-Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::Context, Mcp::Tools::Context::GetMoneySourcesTool, ApplicationTool
+### Community 781 - "Mcp::Authentication"
+Cohesion: 0.29
+Nodes (4): Mcp, Mcp::Authentication, Mcp::Authentication::Unauthenticated, StandardError
 
 ### Community 783 - "PaymentEngine"
 Cohesion: 0.33
@@ -3077,9 +3097,13 @@ Nodes (3): call(), PremiumIdentities, PremiumIdentities::Capture
 Cohesion: 0.27
 Nodes (10): advance(), closeWizard(), copyButton(), copyText(), panelFor(), quoted(), showStep(), updateQuery() (+2 more)
 
-### Community 793 - ".debt?"
-Cohesion: 0.33
-Nodes (3): MoneySources, MoneySources::Statement::Movement, MoneySources::Statement::Result
+### Community 791 - "Mcp::HttpTransport"
+Cohesion: 0.29
+Nodes (3): Mcp, Mcp::HttpTransport, BaseTransport
+
+### Community 793 - "SourceRecognition::MatcherTest"
+Cohesion: 0.28
+Nodes (3): TestCase, SourceRecognition, SourceRecognition::MatcherTest
 
 ### Community 794 - "PaymentEngine::Admin::SubscriptionsController"
 Cohesion: 0.10
@@ -3092,6 +3116,10 @@ Nodes (4): Gmf, Gmf::BankChargeDetector, Gmf, Gmf::ExpenseDestroyHandler
 ### Community 798 - "Database backups"
 Cohesion: 0.33
 Nodes (5): Daily automatic backup (macOS), Database backups, Encryption key, Manual backup, Restore
+
+### Community 800 - "Goals::Complete"
+Cohesion: 0.25
+Nodes (3): Goals, Goals::Complete, Goals::Complete::Result
 
 ### Community 802 - "Payments::Apply"
 Cohesion: 0.25
@@ -3114,12 +3142,12 @@ Cohesion: 0.43
 Nodes (6): acquire_lock(), lock_key(), read(), stale?(), state_key(), write()
 
 ### Community 815 - "Mcp::Tools::Context::GetFinancialContextTool"
-Cohesion: 0.09
-Nodes (13): Mcp, Mcp::Presenters, Mcp::Presenters::DebtPresenter, Mcp, Mcp::Tools, Mcp::Tools::Context, Mcp::Tools::Context::GetFinancialContextTool, ApplicationTool (+5 more)
+Cohesion: 0.07
+Nodes (18): Mcp, Mcp::Presenters, Mcp::Presenters::DebtPresenter, Mcp, Mcp::Tools, Mcp::Tools::Context, Mcp::Tools::Context::GetFinancialContextTool, ApplicationTool (+10 more)
 
-### Community 816 - "Expenses"
-Cohesion: 0.40
-Nodes (3): Expenses, Expenses::FileImport, Expenses::FileImport::Readers
+### Community 816 - "Mcp::Tools::SavingsGoals::GetSavingsGoalsTool"
+Cohesion: 0.29
+Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::SavingsGoals, Mcp::Tools::SavingsGoals::GetSavingsGoalsTool, ApplicationTool
 
 ### Community 817 - "transaction_rules_changes.spec.js"
 Cohesion: 0.29
@@ -3182,16 +3210,16 @@ Cohesion: 0.29
 Nodes (3): Expenses, Expenses::SearchTest, TestCase
 
 ### Community 884 - "MailInbound::Request"
-Cohesion: 0.12
-Nodes (6): MailInbound, MailInbound::Request, MailInbound::Providers::ResendTest, TestCase, MailInboundServiceTest, TestCase
+Cohesion: 0.13
+Nodes (6): MailInbound, MailInbound::Request, MailInbound::Providers::CloudflareTest, TestCase, MailInbound::Providers::ResendTest, TestCase
 
 ### Community 896 - "lib/payment_engine.rb"
 Cohesion: 0.17
 Nodes (8): PaymentEngine, configure(), provider(), provider_settings_for(), register_provider(), reset_configuration!(), reset_providers!(), resolve_provider_name()
 
-### Community 917 - "Mcp::Tools::SavingsGoals::GetSavingsGoalsTool"
-Cohesion: 0.29
-Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::SavingsGoals, Mcp::Tools::SavingsGoals::GetSavingsGoalsTool, ApplicationTool
+### Community 917 - "Expenses::FileImport::Enrichers::Confidence"
+Cohesion: 0.33
+Nodes (4): Expenses, Expenses::FileImport, Expenses::FileImport::Enrichers, Expenses::FileImport::Enrichers::Confidence
 
 ### Community 921 - "checkout_poll.js"
 Cohesion: 0.70
@@ -3205,29 +3233,21 @@ Nodes (4): ProfilesController, ApplicationController, ApplicationRecord, UserCon
 Cohesion: 0.13
 Nodes (4): PrivacyHelper, ErrorReporting, ErrorReporting::RollbarPayloadSanitizerTest, TestCase
 
-### Community 929 - "PaymentEngine::Admin::PurchasesController"
-Cohesion: 0.25
-Nodes (4): PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::PurchasesController, BaseController
+### Community 929 - "PaymentEngine::Purchase"
+Cohesion: 0.08
+Nodes (12): PlansController, ApplicationController, PaymentEngine, PaymentEngine::Admin, PaymentEngine::Admin::PurchasesController, BaseController, PaymentEngine, PaymentEngine::Payment (+4 more)
 
 ### Community 930 - "Seguridad"
 Cohesion: 0.33
 Nodes (6): Administración, Afirmaciones verificadas, Comandos, Pendiente de confirmación, Pruebas, Seguridad
 
-### Community 934 - "PaymentEngine::Webhooks::EventsController"
-Cohesion: 0.32
-Nodes (4): PaymentEngine, PaymentEngine::Webhooks, PaymentEngine::Webhooks::EventsController, ApplicationController
+### Community 934 - ".call"
+Cohesion: 0.29
+Nodes (3): MoneySources, MoneySources::MatchTest, TestCase
 
 ### Community 937 - "Gmail::OauthClient"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (6): Gmail, Gmail::OauthClient, Gmail::OauthClient::ConfigurationError, Gmail::OauthClient::Error, Error, StandardError
-
-### Community 938 - ".call"
-Cohesion: 0.18
-Nodes (4): Gmf, Gmf::ExpenseHandler, Gmf, Gmf::MonthlyAccumulator
-
-### Community 939 - "Mcp::Tools::Pockets::GetPocketDetailsTool"
-Cohesion: 0.33
-Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::Pockets, Mcp::Tools::Pockets::GetPocketDetailsTool, ApplicationTool
 
 ### Community 943 - "SEO y GEO del sitio público"
 Cohesion: 0.22
@@ -3249,6 +3269,10 @@ Nodes (4): Expenses, Expenses::Inputs, Expenses::Inputs::Image, Base
 Cohesion: 0.40
 Nodes (3): Expenses, Expenses::BulkUpdateTest, TestCase
 
+### Community 985 - "Mcp::Tools::Pockets::GetPocketDetailsTool"
+Cohesion: 0.33
+Nodes (5): Mcp, Mcp::Tools, Mcp::Tools::Pockets, Mcp::Tools::Pockets::GetPocketDetailsTool, ApplicationTool
+
 ### Community 986 - "transaction_rules_extended.spec.js"
 Cohesion: 0.33
 Nodes (4): { createMoneySource }, { pickCategory }, { signUp, createCategory }, { test, expect }
@@ -3260,18 +3284,6 @@ Nodes (3): Pwa, Pwa::ServiceWorkersController, Base
 ### Community 989 - "Expenses::MoneyTrackingPipelineTest"
 Cohesion: 0.33
 Nodes (3): Expenses, Expenses::MoneyTrackingPipelineTest, TestCase
-
-### Community 991 - ".normalize_name"
-Cohesion: 0.15
-Nodes (4): ActivityClassification, ApplicationRecord, Expenses, Expenses::ActivityClassifier
-
-### Community 993 - "MoneySources::StatementMoneyTrackingTest"
-Cohesion: 0.33
-Nodes (3): MoneySources, MoneySources::StatementMoneyTrackingTest, TestCase
-
-### Community 994 - "Ai::ImageExpenseExtractorTest"
-Cohesion: 0.40
-Nodes (3): Ai, Ai::ImageExpenseExtractorTest, TestCase
 
 ### Community 999 - "TransactionRules::SuggestionServiceTest"
 Cohesion: 0.40
@@ -3293,6 +3305,10 @@ Nodes (3): Expenses, Expenses::RecurringAssignmentTest, TestCase
 Cohesion: 0.60
 Nodes (4): chartObject(), init(), activate(), resizeChart()
 
+### Community 1012 - "PaymentEngine::Memberships::RevokeForRefund"
+Cohesion: 0.33
+Nodes (3): PaymentEngine, PaymentEngine::Memberships, PaymentEngine::Memberships::RevokeForRefund
+
 ### Community 1014 - "init"
 Cohesion: 0.60
 Nodes (4): init(), scheduleUpdate(), setActive(), updateActive()
@@ -3305,13 +3321,17 @@ Nodes (3): Credits, Credits::Amortization, Credits::Amortization::Period
 Cohesion: 0.40
 Nodes (3): ExpenseCandidates, ExpenseCandidates::BulkDiscardTest, TestCase
 
-### Community 1023 - "ContactMessagesController"
-Cohesion: 0.08
-Nodes (6): ContactMessagesController, ApplicationController, ContactEmail, ContactMailer, ContactMessage, ApplicationMailer
+### Community 1023 - "ContactMailer"
+Cohesion: 0.25
+Nodes (3): ContactEmail, ContactMailer, ApplicationMailer
 
 ### Community 1024 - ".call"
-Cohesion: 0.13
-Nodes (6): BaseController, Reports::InsightsController, Base, Reports::Perspectives, TestCase, ReportsPerspectivesTest
+Cohesion: 0.22
+Nodes (4): BaseController, Reports::InsightsController, Base, Reports::Perspectives
+
+### Community 1026 - "Ai::ImageExpenseExtractorTest"
+Cohesion: 0.40
+Nodes (3): Ai, Ai::ImageExpenseExtractorTest, TestCase
 
 ### Community 1027 - "encryption_backfill.rb"
 Cohesion: 0.50
@@ -3361,9 +3381,9 @@ Nodes (3): Expenses, Expenses::Inputs, Expenses::Inputs::Rules
 Cohesion: 0.40
 Nodes (3): Payments, Payments::RecurringLinkTest, TestCase
 
-### Community 1077 - "Ai::MetricsTest"
-Cohesion: 0.40
-Nodes (3): Ai, Ai::MetricsTest, TestCase
+### Community 1072 - "RecurringTemplateActions"
+Cohesion: 0.08
+Nodes (4): RecurringTemplateActions, MonthlyExpensesController, ApplicationController, RecurringTemplateProcessor
 
 ### Community 1085 - "initializeFinancialInstitutionsIndex"
 Cohesion: 0.67
@@ -3382,6 +3402,10 @@ Cohesion: 0.40
 Nodes (3): MoneyTracking, MoneyTracking::BackfillTest, TestCase
 
 ### Community 1113 - "extraction.rb"
+Cohesion: 0.50
+Nodes (3): Expenses, Expenses::FileImport, Expenses::FileImport::Readers
+
+### Community 1114 - "Expenses"
 Cohesion: 0.50
 Nodes (3): Expenses, Expenses::FileImport, Expenses::FileImport::Readers
 
@@ -3413,17 +3437,9 @@ Nodes (4): { createMoneySource }, { pickCategory }, { signUp, createCategory }, 
 Cohesion: 0.50
 Nodes (3): HelpCenterSeederTest, HelpCenterSeederTestData, TestCase
 
-### Community 1160 - "Ai::Tasks::ParsedExpense"
-Cohesion: 0.15
-Nodes (6): Ai, Ai::Tasks, Ai::Tasks::ParsedExpense, Expenses, Expenses::ConfidenceCalculatorTest, TestCase
-
 ### Community 1171 - "MoneySources::ModeSwitchTest"
 Cohesion: 0.40
 Nodes (3): MoneySources, MoneySources::ModeSwitchTest, TestCase
-
-### Community 1175 - "ErrorReporting::RollbarSettingsTest"
-Cohesion: 0.40
-Nodes (3): ErrorReporting, ErrorReporting::RollbarSettingsTest, TestCase
 
 ### Community 1178 - "FinancialChats::MessagesControllerTest"
 Cohesion: 0.50
@@ -3449,31 +3465,23 @@ Nodes (3): Gmail, Gmail::TransactionRecorderTest, TestCase
 Cohesion: 0.40
 Nodes (3): Expenses, Expenses::MoneySourceDetectionTest, TestCase
 
-### Community 1201 - "Expenses"
-Cohesion: 0.50
-Nodes (3): Expenses, Expenses::FileImport, Expenses::FileImport::Readers
-
 ### Community 1211 - "Goals"
 Cohesion: 0.50
 Nodes (3): Goals, Goals::CompleteTest, TestCase
 
-### Community 1223 - "ProcessedEmail"
-Cohesion: 0.12
-Nodes (6): ProcessedEmail, ApplicationRecord, GmailConnectionsControllerTest, IntegrationTest, MailInboundContentPurgerTest, TestCase
-
 ## Knowledge Gaps
 - **825 isolated node(s):** `$schema`, `plugin`, `type`, `url`, `enabled` (+820 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5349 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **546 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **519 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Expense` connect `Expense` to `FinancialSummaryService`, `ReportsInsightsTest`, `BalanceEffectTest`, `FinancialHabits::PlanningOpportunityAnalyzer`, `.call`, `Gmf::Reconciler`, `SavingsOpportunitiesNarrativeTest`, `Reports::CycleTransactionsQuery`, `TransactionRuleTest`, `Reconciliation::StateTest`, `ReportsCreditCardsTest`, `.success`, `FinancialHabits::MerchantFrequencyAnalyzer`, `.bank_charge?`, `ReportsCategorySpendingTest`, `Reports::SpendingTrendInsights`, `Statements::ReviewBuilderTest`, `Reports::CycleBalances`, `DebtCapacity::Overview`, `ExpenseResolver::CandidateDetector`, `.record`, `Payments::ApplyTest`, `CategoryInsightsControllerTest`, `FinancialHabits::Analysis`, `PaymentTest`, `Payments::RecurringLinkTest`, `ExpensesController`, `ReportsPerspectivesRecommendationsTest`, `FinancialHabits::BehaviorChangeAnalyzer`, `CategoryInsight`, `ReportsBudgetsTest`, `ReportsFilterTest`, `ReportsPerspectivesFindingsTest`, `Gmf::ExpenseUpdateHandler`, `Dashboard::CycleSummary`, `ReportsOverviewTest`, `ReportsCashFlowTrendTest`, `FinancialHabitsDetailTest`, `.call`, `Expenses::BulkUpdateTest`, `Reports::CycleComparison`, `.call`, `Expenses::BulkCreate`, `SavingsOpportunities::CategoryAnalysis`, `Transaction`, `PaymentEngine::Membership`, `Expenses::Search`, `FinancialHabits::IncomeSpendingPatternAnalyzer`, `BudgetTest`, `Reports::MoneySources`, `FinancialHabits::SpendingTimePatternAnalyzer`, `.call`, `Credits::ExtraPayments::Create`, `Dashboard::PositionSnapshot`, `FinancialHabits::CreditUsagePatternAnalyzer`, `TransactionRules::SuggestionServiceTest`, `Gmf::ChargeDestroyHandler`, `PremiumAccessTestHelper`, `Expenses::RecurringAssignmentTest`, `ReportsLoansTest`, `Mcp::Presenters::BudgetPresenter`, `Reconciliation::ExpenseSearchTest`, `Reports::SavingsCapacity`, `SavingsOpportunities::SmallExpenses`, `Expenses::SearchTest`, `SpendingAlertServiceTest`, `FinancialHabits::Detail`, `SavingsOpportunities::RecurringDetection`, `Gmf::ChargeCreator`?**
-  _High betweenness centrality (0.101) - this node is a cross-community bridge._
-- **Why does `Category` connect `Category` to `MonthlyReportsController`, `FinancialSetups::Completer`, `Gmail::CategoryPrefill`, `Reports::CycleTransactionsQuery`, `Reports::Insights`, `.success`, `ExpensePlaygroundController`, `ExpenseCandidatesController`, `.call`, `Expenses::BulkUpdate`, `CategoryInsightsControllerTest`, `ExpensePlayground::Evaluations::ResultBuilder`, `ExpensesController`, `Expenses::ValueParsing`, `CategoryInsight`, `Expenses::FileImport::ImportContext`, `Statements::Confirmation`, `.send_to`, `Reports::Budgets`, `questions.rb`, `ExpenseResolverHeuristicResolverTest`, `BudgetsController`, `.call`, `ExpenseResolver::Service`, `Mcp::DebtPaymentCreation`, `Reports::Filter`, `Ai::CategoryClassifier`, `CategoryPickerHelperTest`, `ExpenseCandidates::BulkUpdate`, `Expenses::BulkCreate`, `SavingsOpportunities::CategoryAnalysis`, `.success?`, `Gmail::ExpenseImporter`, `.normalize_name`, `Expenses::Search`, `MoneySourcesLoanInterestTest`, `Categories::HeuristicResolver`, `Credits::ExtraPayments::Create`, `Categories::ClosestResolver`, `RecurringTemplateImporter`, `ExpenseCandidates::BulkConfirm`, `TransactionRulesController`, `Expenses::Processors::Image::VisionCandidateBuilder`, `PremiumAccessTestHelper`, `WebHookHandlerWhatsappServiceTest`, `SavingsOpportunities::SmallExpenses`, `.call`, `RecurringTemplateActions`, `Mcp::Presenters::CategoryPresenter`, `SavingsOpportunities::RecurringDetection`, `TransactionRules::SuggestionService`, `Income`, `Gmf::ChargeCreator`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
-- **Why does `User` connect `User` to `TotpCredential`, `PremiumIdentities::UserAccessExtension`, `.claim!`, `Users::PasskeysControllerTest`, `TransactionBalanceRuleTest`, `GoalAllocationMoneyTrackingTest`, `TestSupport::ConfirmationsController`, `PremiumIdentities::Capture`, `Admin::UsersControllerTest`, `SecuritySettingsControllerTest`, `UserWebauthnTest`, `MoneySources::ModeSwitchTest`, `UserConsent`, `Admin::UsersController`, `.current`, `SecurityHeadersTest`, `Users::RegistrationsController`, `TotpCredentialTest`, `ExpensesMoneyTrackingTest`, `Users::SecondFactorWebauthnCredentialsControllerTest`, `SidebarNavigationTest`, `MetaPixelTrackingTest`, `Gmail::MoneyTrackingImportTest`, `GoalAllocationsMoneyTrackingTest`, `MoneyTrackingControllerTest`, `EvaluationRun`, `UserTest`, `MoneyTracking::BackfillTest`, `Ai::CategoryClassifier`, `PremiumIdentity`, `PaymentEngine::Membership`, `Expenses::MoneyTrackingPipelineTest`, `MoneySources::StatementMoneyTrackingTest`, `PaymentEngine::MembershipType`, `Goals::LinkToPocketTest`, `PremiumAccessTestHelper`, `CategoryOptionTest`, `SavingsOpportunitiesController`, `TestSupport::AdminsController`, `SimulatorTest`, `.call`, `ProfilesControllerTest`, `MailInbound::RecipientResolver`, `Ai::Router::Result`, `FinancialHabits::Detail`, `MoneySources::ModeSwitch`?**
+- **Why does `Expense` connect `Expense` to `FinancialSummaryService`, `FinancialHabits::CycleEndSpendingAnalyzer`, `BalanceEffectTest`, `FinancialHabits::PlanningOpportunityAnalyzer`, `CreditExtraPayment`, `Gmf::Reconciler`, `Reports::CreditCards`, `ReportsInsightsTest`, `Reports::CycleTransactionsQuery`, `Reconciliation::StateTest`, `.success`, `FinancialHabits::MerchantFrequencyAnalyzer`, `Budget`, `SpendingAlertService`, `.bank_charge?`, `ReportsCategorySpendingTest`, `ReportsPerspectivesTest`, `Reports::SpendingTrendInsights`, `Reports::CycleBalances`, `DebtCapacity::Overview`, `ExpenseResolver::CandidateDetector`, `Statements::ReviewBuilderTest`, `.record`, `SpendingAlertServiceTest`, `Payments::ApplyTest`, `CategoryInsightsControllerTest`, `FinancialHabits::Analysis`, `Payments::RecurringLinkTest`, `.render`, `ReportsPerspectivesRecommendationsTest`, `FinancialHabits::BehaviorChangeAnalyzer`, `CategoryInsight`, `PaymentsControllerTest`, `ReportsPerspectivesFindingsTest`, `Gmf::ExpenseUpdateHandler`, `Dashboard::CycleSummary`, `Reports::Budgets`, `PaymentTest`, `.call`, `DataCollectorTest`, `Reports::Filter`, `Expenses::BulkUpdateTest`, `Reports::CycleComparison`, `PaymentEngine::Membership`, `Expenses::BulkCreate`, `SavingsOpportunities::CategoryAnalysis`, `Transaction`, `Gmail::TransactionRecorder`, `Expenses::Search`, `FinancialHabits::IncomeSpendingPatternAnalyzer`, `Reports::MoneySources`, `FinancialHabits::SpendingTimePatternAnalyzer`, `.call`, `Credits::ExtraPayments::Create`, `Dashboard::PositionSnapshot`, `FinancialHabits::CreditUsagePatternAnalyzer`, `TransactionRules::SuggestionServiceTest`, `Gmf::ChargeDestroyHandler`, `TransactionRule`, `Expenses::RecurringAssignmentTest`, `ReportsLoansTest`, `Mcp::Presenters::BudgetPresenter`, `Reconciliation::ExpenseSearchTest`, `Reports::SavingsCapacity`, `SavingsOpportunities::SmallExpenses`, `Expenses::SearchTest`, `Reports::Base`, `FinancialHabits::Detail`, `SavingsOpportunities::RecurringDetection`, `Income`, `SavingsOpportunitiesNarrativeTest`?**
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
+- **Why does `Category` connect `Category` to `Ai::CategoryClassifierTest`, `MonthlyReportsController`, `FinancialSetups::Completer`, `Gmail::CategoryPrefill`, `Reports::CycleTransactionsQuery`, `Reports::Insights`, `.success`, `.configuration`, `ExpensePlaygroundController`, `ExpenseCandidatesController`, `.parse_ids`, `.current`, `CategoryInsightsControllerTest`, `ExpensePlayground::Evaluations::ResultBuilder`, `RecurringTemplateActions`, `.render`, `Expenses::ValueParsing`, `PaymentsControllerTest`, `CategoryInsight`, `ImportsController`, `Expenses::FileImport::ImportContext`, `RecurringTemplatesController`, `Statements::Confirmation`, `.send_to`, `Reports::Budgets`, `questions.rb`, `.call`, `BudgetsController`, `.call`, `ExpenseResolver::Service`, `Mcp::DebtPaymentCreation`, `Reports::Filter`, `MoneySourceExtractsController`, `Expenses::BulkCreate`, `SavingsOpportunities::CategoryAnalysis`, `.success?`, `Gmail::ExpenseImporter`, `.normalize_name`, `Expenses::Search`, `Categories::HeuristicResolver`, `Credits::ExtraPayments::Create`, `Categories::ClosestResolver`, `.payment_origins`, `Expenses::Processors::Image::VisionCandidateBuilder`, `TransactionRulesController`, `RecurringTemplateImporter`, `Gmf::ChargeCreator`, `SavingsOpportunities::SmallExpenses`, `ExpenseEvaluationsController`, `Ai::Router`, `Mcp::Presenters::CategoryPresenter`, `SavingsOpportunities::RecurringDetection`, `Income`?**
+  _High betweenness centrality (0.075) - this node is a cross-community bridge._
+- **Why does `Devise::Test::IntegrationHelpers` connect `Devise::Test::IntegrationHelpers` to `TotpCredential`, `Users::PasskeysControllerTest`, `User`, `CheckoutStatusTest`, `RecurringListingFiltersBulletTest`, `Admin::UsersControllerTest`, `SecuritySettingsControllerTest`, `Category`, `MonthlyReportsControllerTest`, `PaymentEngineRenewalTest`, `FinancialChats::MessagesControllerTest`, `SecurityHeadersTest`, `ExpensesControllerTest`, `Ai::Router::Result`, `CategoryInsightsControllerTest`, `ExpensesMoneyTrackingTest`, `ImportPipeline`, `ReconciliationsControllerTest`, `Users::SecondFactorWebauthnCredentialsControllerTest`, `SidebarNavigationTest`, `CategoriesControllerTest`, `GoalsControllerTest`, `MoneySourceStatementTest`, `PaymentsControllerTest`, `McpSettingsTest`, `GoalAllocationsMoneyTrackingTest`, `GuidedRecognitionControllerTest`, `PaymentEngineAdminTest`, `Users::RecoveryCodeAuthenticationsControllerTest`, `GmailFilterWizardMoneyTrackingTest`, `MetaPixelTrackingTest`, `EvaluationRun`, `GmailConnectionsControllerTest`, `PaySettingsControllerTest`, `PaymentEngineWebhooksTest`, `DashboardControllerTest`, `AppHealthTest`, `Expense`, `PublicCmsTestSupport`, `PaymentEngine::Membership`, `BankSetupWizardTest`, `ExpenseCandidatesControllerTest`, `Transfer`, `Users::PasswordsController`, `ReportsPagesTest`, `PremiumAccessTestHelper`, `TransactionRule`, `SessionsControllerTest`, `ReportsSavingsCapacityControllerTest`, `CreditsController`, `MembershipAccessGatingTest`, `ReportsMoneySourcesReportTest`, `ProfilesControllerTest`, `MembershipRenewalHeroTest`, `.render`, `PremiumIdentityFreeAccessTest`?**
   _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **What connects `$schema`, `plugin`, `type` to the rest of the system?**
   _825 weakly-connected nodes found - possible documentation gaps or missing edges._

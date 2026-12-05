@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "app/controllers/dashboard_controller.rb": {
-    "mtime": 1796164143.607799,
-    "seen": 1796164310.1534731,
-    "ast_hash": "80768c293701e57052610eb05aae9390",
+    "mtime": 1796164320.7827692,
+    "seen": 1796428830.277946,
+    "ast_hash": "7c9e4275158392097d3c1dfaaee1465e",
     "semantic_hash": ""
   },
   "app/controllers/expenses_controller.rb": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "app/models/transaction.rb": {
-    "mtime": 1795965980.3744657,
-    "seen": 1795967203.996266,
-    "ast_hash": "5d96bf8ee451a32bbd1d9fffa4d105a4",
+    "mtime": 1796429069.9425824,
+    "seen": 1796429269.065578,
+    "ast_hash": "c3d465efa4f38cd8982ddb5ca09571a1",
     "semantic_hash": ""
   },
   "app/models/transfer.rb": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "app/services/ai/transaction_extractor.rb": {
-    "mtime": 1795566952.7888663,
-    "seen": 1795566995.348865,
-    "ast_hash": "84dffc70c4c6c2b75fea182bfb231da2",
+    "mtime": 1796429066.7412312,
+    "seen": 1796429269.06745,
+    "ast_hash": "ac6e168edbac62829a5095e9f67485cf",
     "semantic_hash": ""
   },
   "app/services/email_transaction_detector.rb": {
@@ -282,9 +282,9 @@
     "semantic_hash": "13b4a2fcf24b12bd12d35db669f38f9f"
   },
   "app/services/expenses/create.rb": {
-    "mtime": 1795452934.340419,
-    "seen": 1795462565.660319,
-    "ast_hash": "de4130a0f27246c3afb3e4aa7174a00d",
+    "mtime": 1796429081.5539176,
+    "seen": 1796429269.07088,
+    "ast_hash": "0f3b98cbefba706b4ea5a5e6b285fbd3",
     "semantic_hash": ""
   },
   "app/services/financial_setup_wizard.rb": {
@@ -864,9 +864,9 @@
     "semantic_hash": ""
   },
   "test/services/ai/transaction_extractor_test.rb": {
-    "mtime": 1795566952.9013033,
-    "seen": 1795566995.389878,
-    "ast_hash": "7d7f89209f6e120ea84c7e8a7724880a",
+    "mtime": 1796429047.6603255,
+    "seen": 1796429269.111407,
+    "ast_hash": "436902af51a9871415b11184c3800f9a",
     "semantic_hash": ""
   },
   "test/services/email_transaction_detector_test.rb": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": "e496195eff725be31c96c856982de36f"
   },
   "db/seed_data/financial_institutions.yml": {
-    "mtime": 1796164212.61122,
-    "seen": 1796164310.2240179,
+    "mtime": 1796429180.3564963,
+    "seen": 1796429269.1258821,
     "ast_hash": "e45792175dfd470a736fac899f79dd8d",
     "semantic_hash": ""
   },
@@ -4578,15 +4578,15 @@
     "semantic_hash": ""
   },
   "app/services/gmail/transaction_recorder.rb": {
-    "mtime": 1795452934.34187,
-    "seen": 1795462565.663714,
-    "ast_hash": "5724a2ba5da65822145b65f3f3381320",
+    "mtime": 1796429086.9188185,
+    "seen": 1796429269.074474,
+    "ast_hash": "38eee7f920deed78e948206437ee1fad",
     "semantic_hash": ""
   },
   "test/services/gmail/transaction_recorder_test.rb": {
-    "mtime": 1793546175.2742045,
-    "seen": 1793546216.2231119,
-    "ast_hash": "b037ff31382ead344a2c0638a15e6f8e",
+    "mtime": 1796429051.7538905,
+    "seen": 1796429269.115233,
+    "ast_hash": "b834a2b1ba50f02818aac713c451d933",
     "semantic_hash": ""
   },
   "test/controllers/imports_controller_test.rb": {
