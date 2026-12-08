@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "app/models/money_source.rb": {
-    "mtime": 1795566952.7859347,
-    "seen": 1795566995.346402,
-    "ast_hash": "283985d7c6d1c0e2a35978328c3be86b",
+    "mtime": 1796770276.8059087,
+    "seen": 1796771683.138853,
+    "ast_hash": "ca989d6f14f01709ba377a083d99b570",
     "semantic_hash": ""
   },
   "app/models/money_source_recognition.rb": {
@@ -558,9 +558,9 @@
     "semantic_hash": "a0485cfed7bf98be5b26bd8b06846da7"
   },
   "config/routes.rb": {
-    "mtime": 1796161923.3372498,
-    "seen": 1796162334.835257,
-    "ast_hash": "6566c3ced28f857db94ae15aa93dceae",
+    "mtime": 1796770289.876563,
+    "seen": 1796771683.157902,
+    "ast_hash": "408defa44f257776239f60b1f6320f8c",
     "semantic_hash": ""
   },
   "db/queue_schema.rb": {
@@ -570,9 +570,9 @@
     "semantic_hash": "37121f2e5f9ecb933fc1babcf03043a1"
   },
   "db/schema.rb": {
-    "mtime": 1795967007.4605634,
-    "seen": 1795967204.0185,
-    "ast_hash": "60b70579a021ce71266adb5ad4639014",
+    "mtime": 1796770265.6909919,
+    "seen": 1796771683.161868,
+    "ast_hash": "fb9c3c4c475efa89f48628eae70bd8fb",
     "semantic_hash": ""
   },
   "db/seed_data/financial_catalog_seeder.rb": {
@@ -840,9 +840,9 @@
     "semantic_hash": ""
   },
   "test/models/money_source_test.rb": {
-    "mtime": 1793492501.842152,
-    "seen": 1793492827.859628,
-    "ast_hash": "a0010cb8f130c988c083e00055050996",
+    "mtime": 1796770219.618187,
+    "seen": 1796771683.180744,
+    "ast_hash": "b13ea3deb135a793f18c84ba04ee1c18",
     "semantic_hash": ""
   },
   "test/models/processed_email_test.rb": {
@@ -1026,9 +1026,9 @@
     "semantic_hash": ""
   },
   "config/locales/es.yml": {
-    "mtime": 1796163153.6483736,
-    "seen": 1796164310.223855,
-    "ast_hash": "c112967c9f1a79a6af5da9420ef84b8d",
+    "mtime": 1796770633.0811646,
+    "seen": 1796771683.197241,
+    "ast_hash": "c866c0fe153b204de902b8ccef3f95fe",
     "semantic_hash": ""
   },
   "config/queue.yml": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": "e496195eff725be31c96c856982de36f"
   },
   "db/seed_data/financial_institutions.yml": {
-    "mtime": 1796429180.3564963,
-    "seen": 1796429269.1258821,
+    "mtime": 1796772808.1441605,
+    "seen": 1796773104.250624,
     "ast_hash": "e45792175dfd470a736fac899f79dd8d",
     "semantic_hash": ""
   },
@@ -5016,9 +5016,9 @@
     "semantic_hash": ""
   },
   "app/assets/javascripts/onboarding.js": {
-    "mtime": 1792868743.6222134,
-    "seen": 1793490696.634308,
-    "ast_hash": "73a4f3278b6595377b33e7bdcc2db20d",
+    "mtime": 1796772165.633974,
+    "seen": 1796772238.7139578,
+    "ast_hash": "3caa61ae678aa134cf479a03da0d37d9",
     "semantic_hash": ""
   },
   "app/controllers/onboarding_controller.rb": {
@@ -5028,15 +5028,15 @@
     "semantic_hash": ""
   },
   "app/models/onboarding_progress.rb": {
-    "mtime": 1792860192.3283458,
-    "seen": 1793490696.634625,
-    "ast_hash": "6aba993a676672aae67a6e91a6239d52",
+    "mtime": 1796770299.3763463,
+    "seen": 1796771683.138937,
+    "ast_hash": "1a058065238235a41a8be645e9d22b99",
     "semantic_hash": ""
   },
   "app/services/dashboard/onboarding.rb": {
-    "mtime": 1795452934.3391514,
-    "seen": 1795462565.658293,
-    "ast_hash": "3d530100e7f95a4499f2213560698033",
+    "mtime": 1796771693.1555548,
+    "seen": 1796771733.5892942,
+    "ast_hash": "db6d656f08a0847447974248e0ab5585",
     "semantic_hash": ""
   },
   "db/migrate/20261024130000_create_onboarding_progresses.rb": {
@@ -5058,9 +5058,9 @@
     "semantic_hash": ""
   },
   "test/models/onboarding_progress_test.rb": {
-    "mtime": 1792860364.330645,
-    "seen": 1793490696.6353369,
-    "ast_hash": "e8de08dbdff3e1b9f4c9362744ef782e",
+    "mtime": 1796770222.0868936,
+    "seen": 1796771683.180746,
+    "ast_hash": "570219abfbcc8d35b79394317f4d6ddc",
     "semantic_hash": ""
   },
   "app/assets/javascripts/money_source_statement.js": {
@@ -5070,9 +5070,9 @@
     "semantic_hash": ""
   },
   "app/services/money_sources/statement.rb": {
-    "mtime": 1795566952.7904067,
-    "seen": 1795566995.358412,
-    "ast_hash": "e0defa7b8ef4fad9b2bd64b3e77e5072",
+    "mtime": 1796772503.5206065,
+    "seen": 1796772563.523089,
+    "ast_hash": "20446e85be1b8ca0c8e90719d6dc397a",
     "semantic_hash": ""
   },
   "test/controllers/money_source_statement_test.rb": {
@@ -5082,9 +5082,9 @@
     "semantic_hash": ""
   },
   "test/services/money_sources/statement_test.rb": {
-    "mtime": 1795004663.4373472,
-    "seen": 1795034570.784637,
-    "ast_hash": "92c57e2d32a41ffaf7dae969213247a5",
+    "mtime": 1796772819.9935515,
+    "seen": 1796773104.2408068,
+    "ast_hash": "47dc60d0d796fe0338b9dd786e6b9d1f",
     "semantic_hash": ""
   },
   "app/models/balance_adjustment.rb": {
@@ -5100,9 +5100,9 @@
     "semantic_hash": ""
   },
   "app/controllers/concerns/money_source_show_context.rb": {
-    "mtime": 1795566952.782731,
-    "seen": 1795566995.335147,
-    "ast_hash": "c5476a14d9a876a2c55f7edde9878e60",
+    "mtime": 1796771249.6855688,
+    "seen": 1796771683.127774,
+    "ast_hash": "01c7b641a31c8037d15f08f4cbb529b0",
     "semantic_hash": ""
   },
   "app/controllers/money_source_extracts_controller.rb": {
@@ -10638,9 +10638,9 @@
     "semantic_hash": ""
   },
   "app/controllers/money_tracking_controller.rb": {
-    "mtime": 1795566952.7853017,
-    "seen": 1795566995.336449,
-    "ast_hash": "be267fcfb8bd3105b5e94db33bc10e16",
+    "mtime": 1796771695.9568946,
+    "seen": 1796771733.576086,
+    "ast_hash": "8e31b8bd019cff3ba175b38b21d054c0",
     "semantic_hash": ""
   },
   "app/services/money_sources/default_source_resolver.rb": {
@@ -10668,9 +10668,9 @@
     "semantic_hash": ""
   },
   "test/controllers/dashboard_money_tracking_test.rb": {
-    "mtime": 1795566952.8964727,
-    "seen": 1795566995.379519,
-    "ast_hash": "732ffa57650302ffec9a4b4ae17495a9",
+    "mtime": 1796772142.785108,
+    "seen": 1796772238.7628758,
+    "ast_hash": "62a162bfb0ac35a69280b158a87f69b8",
     "semantic_hash": ""
   },
   "test/controllers/expenses_money_tracking_test.rb": {
@@ -10686,9 +10686,9 @@
     "semantic_hash": ""
   },
   "test/controllers/money_tracking_controller_test.rb": {
-    "mtime": 1795566952.8983364,
-    "seen": 1795566995.380793,
-    "ast_hash": "d59ece1ee014422fd92a2af7ac69175a",
+    "mtime": 1796770602.8039422,
+    "seen": 1796771683.173717,
+    "ast_hash": "b6bc1b2a68f4e0aa907c635f085553e6",
     "semantic_hash": ""
   },
   "test/mcp/tools/money_tracking_tools_test.rb": {
@@ -10836,15 +10836,15 @@
     "semantic_hash": ""
   },
   "test/controllers/my_money_test.rb": {
-    "mtime": 1795566952.8986866,
-    "seen": 1795566995.3809202,
-    "ast_hash": "c4c68351b7bfb2639dfb3840b23bb798",
+    "mtime": 1796771238.0832589,
+    "seen": 1796771683.173847,
+    "ast_hash": "36dbbf827600244f3dbb78293c4f7882",
     "semantic_hash": ""
   },
   "test/services/money_sources/statement_money_tracking_test.rb": {
-    "mtime": 1795452934.481734,
-    "seen": 1795462565.702871,
-    "ast_hash": "115c1bf6f72bc9f3672eed551f41337a",
+    "mtime": 1796772736.7631326,
+    "seen": 1796773104.2408051,
+    "ast_hash": "fdd6e6ee8a08e608c6e93b7e3ba70b6b",
     "semantic_hash": ""
   },
   "app/services/gmail/filter_wizard.rb": {
@@ -11007,6 +11007,36 @@
     "mtime": 1795971029.579233,
     "seen": 1795971548.4265401,
     "ast_hash": "167627eeea761b6d116b36c8777ef374",
+    "semantic_hash": ""
+  },
+  "app/assets/javascripts/onboarding_balance.js": {
+    "mtime": 1796770432.42071,
+    "seen": 1796771683.1258051,
+    "ast_hash": "0f39b421b7f8bc8c77bda7dcf69cbb57",
+    "semantic_hash": ""
+  },
+  "app/services/money_sources/initial_balance.rb": {
+    "mtime": 1796770287.2624888,
+    "seen": 1796771683.150838,
+    "ast_hash": "1837cb830628821c139c04f0d57ed9c4",
+    "semantic_hash": ""
+  },
+  "db/migrate/20261208130000_add_starting_balance_set_at_to_money_sources.rb": {
+    "mtime": 1796770259.8796113,
+    "seen": 1796771683.1618261,
+    "ast_hash": "9ee31e7ff4ffbddc4c38fcb66e7fde86",
+    "semantic_hash": ""
+  },
+  "test/services/money_sources/initial_balance_test.rb": {
+    "mtime": 1796770216.6296737,
+    "seen": 1796771683.188351,
+    "ast_hash": "fbae334e32106f32d31bdf68b3fa18c9",
+    "semantic_hash": ""
+  },
+  "test/system/simple_initial_balance_test.rb": {
+    "mtime": 1796770654.1316135,
+    "seen": 1796771683.1943061,
+    "ast_hash": "277e13de5d33c44a28bd2b9c520a44a5",
     "semantic_hash": ""
   }
 }
