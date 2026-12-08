@@ -46,6 +46,15 @@ class OnboardingProgressTest < ActiveSupport::TestCase
     assert_empty progress.skipped_steps
   end
 
+  test "skip! accepts the simple initial balance step" do
+    progress = OnboardingProgress.for_user(@user)
+
+    progress.skip!(:balance)
+
+    assert progress.skipped?("balance")
+    assert_equal [ "balance" ], progress.skipped_steps
+  end
+
   test "skipped? only reports steps that were actually skipped" do
     progress = OnboardingProgress.for_user(@user)
     progress.skip!(:whatsapp)

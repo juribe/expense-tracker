@@ -14,6 +14,7 @@ class DashboardMoneyTrackingTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-testid=dashboard-page]"
     assert_select "[data-testid=dashboard-kpi-accounts]", count: 0
+    assert_select "[data-testid=dashboard-kpi-simple-balance]"
     assert_select "a", text: "Efectivo y Cuentas", count: 0
     assert_select "a", text: "Tarjetas de Crédito", count: 0
     assert_select "a", text: "Transferencias", count: 0
@@ -46,12 +47,33 @@ class DashboardMoneyTrackingTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-testid=dashboard-kpi-accounts]"
+    assert_select "[data-testid=dashboard-kpi-simple-balance]", count: 0
     assert_select "a", text: "Efectivo y Cuentas"
     assert_select "a", text: "Tarjetas de Crédito"
     assert_select "a", text: "Transferencias"
     assert_select "a", text: "Día de Balance"
     assert_select "a[href=?]", debt_capacity_path
     assert_select "a", text: "Seguimiento de dinero"
+  end
+
+  test "simple mode shows the General balance before the cycle income card" do
+    user = simple_user
+    general = user.general_money_source
+    general.update!(starting_balance: 1_250_000, starting_balance_set_at: Time.current)
+    sign_in user
+
+    get dashboard_path
+
+    assert_response :success
+    assert_select "[data-testid=dashboard-kpi-simple-balance]", text: /\$1\.250\.000/
+    assert_select "a[data-testid=dashboard-kpi-simple-balance][href=?]", my_money_path
+
+    body = response.body
+    balance_position = body.index('data-testid="dashboard-kpi-simple-balance"')
+    incomes_position = body.index('data-testid="dashboard-kpi-incomes"')
+    assert balance_position, "expected the simple balance card"
+    assert incomes_position, "expected the incomes card"
+    assert_operator balance_position, :<, incomes_position
   end
 
   test "simple mode hides money source filters from the reports" do
@@ -112,6 +134,93 @@ class DashboardMoneyTrackingTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-testid=onboarding-card-initial]", count: 0
+  end
+
+  test "simple mode shows the initial balance card before Gmail and WhatsApp" do
+    user = simple_user
+    sign_in user
+
+    get dashboard_path
+
+    assert_response :success
+    body = response.body
+    balance_position = body.index('data-testid="onboarding-card-balance"')
+    gmail_position = body.index('data-testid="onboarding-card-gmail"')
+    whatsapp_position = body.index('data-testid="onboarding-card-whatsapp"')
+
+    assert balance_position, "expected the initial balance card"
+    assert gmail_position, "expected the Gmail card"
+    assert whatsapp_position, "expected the WhatsApp card"
+    assert_operator balance_position, :<, gmail_position
+    assert_operator gmail_position, :<, whatsapp_position
+    assert_select "[data-testid=onboarding-card-initial]", count: 0
+  end
+
+  test "simple mode invites the user to configure a zero initial balance" do
+    user = simple_user
+    sign_in user
+
+    get dashboard_path
+
+    assert_response :success
+    assert_select "[data-testid=onboarding-balance-amount]", text: /\$0 COP/
+    assert_select "[data-testid=onboarding-balance-configure]"
+    assert_select "[data-testid=onboarding-balance-modal]"
+  end
+
+  test "simple mode hides the initial balance card once configured" do
+    user = simple_user
+    general = user.general_money_source
+    general.update!(starting_balance: 500_000, starting_balance_set_at: Time.current)
+    sign_in user
+
+    get dashboard_path
+
+    assert_response :success
+    assert_select "[data-testid=onboarding-card-balance]", count: 0
+    assert_select "[data-testid=onboarding-balance-amount]", count: 0
+    assert_select "[data-testid=onboarding-balance-modal]", count: 0
+    assert_select "[data-testid=onboarding-card-gmail]"
+    assert_select "[data-testid=onboarding-card-whatsapp]"
+  end
+
+  test "a permanently skipped initial balance removes only that card" do
+    user = simple_user
+    OnboardingProgress.for_user(user).skip!(:balance)
+    sign_in user
+
+    get dashboard_path
+
+    assert_response :success
+    assert_select "[data-testid=onboarding-card-balance]", count: 0
+    assert_select "[data-testid=onboarding-card-gmail]"
+    assert_select "[data-testid=onboarding-card-whatsapp]"
+  end
+
+  test "connection cards keep the four-column grid when the initial balance is hidden" do
+    user = simple_user
+    OnboardingProgress.for_user(user).skip!(:balance)
+    sign_in user
+
+    get dashboard_path
+
+    assert_response :success
+    assert_select "div.col-lg-4[data-onboarding-column] [data-testid=onboarding-card-gmail]"
+    assert_select "div.col-lg-4[data-onboarding-column] [data-testid=onboarding-card-whatsapp]"
+    assert_select "div.col-lg-6", count: 0
+  end
+
+  test "detailed mode keeps its onboarding steps and does not show the simple balance card" do
+    user = detailed_user
+    sign_in user
+
+    get dashboard_path
+
+    assert_response :success
+    assert_select "[data-testid=onboarding-card-balance]", count: 0
+    assert_select "[data-testid=onboarding-card-initial]"
+    assert_select "[data-testid=onboarding-card-gmail]"
+    assert_select "[data-testid=onboarding-card-whatsapp]"
   end
 
   test "simple dashboard shows virtual goals without exposing pockets" do

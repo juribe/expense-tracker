@@ -24,6 +24,7 @@ class Dashboard::PositionSnapshot
   def call
     {
       accounts_balance: accounts_balance,
+      general_balance: general_balance,
       savings_balance: savings_balance,
       credit_available: credit_available,
       credit_debt: credit_debt,
@@ -56,6 +57,12 @@ class Dashboard::PositionSnapshot
 
   def accounts_balance
     sources.select { |source| LIQUID_KINDS.include?(source.kind) }.sum(&:balance)
+  end
+
+  # Simple tracking has a single General account, shown as its own KPI so the
+  # user does not need to open Mi dinero just to see the available balance.
+  def general_balance
+    sources.find(&:general?)&.balance.to_d
   end
 
   def savings_balance

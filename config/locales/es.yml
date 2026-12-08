@@ -840,6 +840,7 @@ es:
   onboarding:
     title: "Completa tu configuración inicial"
     subtitle: "Configura tus cuentas, tarjetas y conexiones para que la app pueda registrar tus movimientos automáticamente y mostrar un mejor panorama de tus finanzas."
+    simple_subtitle: "Configura tu saldo inicial y conecta tus canales para que la app pueda registrar tus movimientos automáticamente y mostrar un mejor panorama de tus finanzas."
     pending:
       one: "%{count} paso pendiente"
       other: "%{count} pasos pendientes"
@@ -855,12 +856,31 @@ es:
     eyebrow: "Configura tu cuenta"
     checklist:
       initial: "Cuentas y tarjetas"
+      balance: "Saldo inicial"
       gmail: "Correo electrónico"
       whatsapp: "WhatsApp"
+    balance:
+      title: "Configura tu saldo inicial"
+      available_title: "Tu dinero disponible"
+      account: "Cuenta general"
+      prompt_title: "¿Con cuánto dinero comienzas?"
+      prompt_copy: "Configura tu saldo actual para que Yogasto pueda mostrar tu dinero disponible y cómo cambia con tus ingresos y gastos."
+      cta: "Configurar saldo inicial"
+      update: "Actualizar saldo inicial"
+      later: "Puedes hacerlo después"
+      modal_title: "Configura tu saldo inicial"
+      modal_copy: "¿Cuánto dinero tienes actualmente? Este será el punto de partida de tu Cuenta General."
+      amount_label: "Saldo actual"
+      amount_hint: "Ingresa el total disponible en tu Cuenta General."
+      save: "Guardar saldo"
+      cancel: "Cancelar"
+      invalid_amount: "Ingresa un saldo válido igual o mayor que cero."
+      saved: "Tu saldo inicial quedó configurado."
     note_title: "¿Prefieres hacerlo más tarde?"
     note_body: "Puedes saltar cualquier paso y configurarlo cuando quieras desde el menú de configuración. Los pasos que saltes no volverán a aparecer en este recordatorio."
     later_message:
       initial: "De acuerdo. Puedes agregar tus cuentas y tarjetas más adelante."
+      balance: "De acuerdo. Puedes configurar tu saldo inicial más adelante."
       gmail: "De acuerdo. Puedes conectar tu correo más adelante."
       whatsapp: "De acuerdo. Puedes conectar WhatsApp más adelante."
     steps:
@@ -871,6 +891,8 @@ es:
         benefit_1: "Vista completa de tus finanzas"
         benefit_2: "Cálculo de deudas y capacidad de pago"
         benefit_3: "Mejor categorización de tus gastos"
+      balance:
+        title: "Saldo inicial"
       gmail:
         title: "Conecta tu correo"
         desc: "Importa automáticamente tus gastos desde correos de bancos y servicios."
@@ -1024,6 +1046,7 @@ es:
     view_movements: "Ver movimientos"
     select_before_continue: "Elige cómo quieres controlar tu dinero para continuar."
     advanced_only: "Esta función pertenece al seguimiento avanzado. Actívalo en Seguimiento de dinero."
+    simple_only: "Esta función pertenece al seguimiento simple. Cámbialo en Seguimiento de dinero."
     invalid_mode: "La modalidad seleccionada no es válida."
     updated: "Tu modalidad de seguimiento quedó actualizada."
     invalid_default_source: "La fuente predeterminada seleccionada no es válida."
@@ -4132,6 +4155,8 @@ es:
     tip_link: "Ver suscripciones"
     money_in_accounts: "Dinero en cuentas"
     money_in_accounts_desc: "Saldo disponible en cuentas, tarjetas débito, efectivo y billeteras."
+    simple_balance: "Tu dinero disponible"
+    simple_balance_desc: "Saldo actual de tu Cuenta General."
     credit_available: "Cupo disponible"
     credit_available_desc: "Saldo disponible en tarjetas de crédito y créditos rotativos."
     savings: "Ahorros"

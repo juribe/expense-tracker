@@ -13,6 +13,23 @@ class MoneySources::StatementTest < ActiveSupport::TestCase
     assert_equal BigDecimal("1000"), result.opening_balance
   end
 
+  test "next period opening balance carries previous movements for a normal account" do
+    @user.incomes.create!(money_source: @source, amount: 500, date: Date.new(2026, 12, 5),
+                          description: "Ingreso diciembre", source: "manual")
+    @user.expenses.create!(money_source: @source, amount: 200, date: Date.new(2026, 12, 6),
+                           description: "Gasto diciembre", source: "manual")
+    @user.expenses.create!(money_source: @source, amount: 50, date: Date.new(2027, 1, 10),
+                           description: "Gasto enero", source: "manual")
+
+    result = MoneySources::Statement.new(
+      user: @user, source: @source, period: "custom",
+      start_date: "2027-01-01", end_date: "2027-01-31"
+    ).call
+
+    assert_equal BigDecimal("1300"), result.opening_balance
+    assert_equal BigDecimal("1250"), result.closing_balance
+  end
+
   test "includes income and expense transactions" do
     @user.expenses.create!(money_source: @source, amount: 200, date: Date.current, description: "Gasto", source: "manual")
     @user.incomes.create!(money_source: @source, amount: 500, date: Date.current, description: "Ingreso", source: "manual")

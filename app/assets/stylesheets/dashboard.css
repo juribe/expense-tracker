@@ -102,6 +102,10 @@
     linear-gradient(130deg, rgba(42, 109, 245, 0.08), transparent 60%);
 }
 
+/* «Puedes hacerlo después» removes a step for the session. The column must
+ * collapse with the card so the remaining cards reflow in the same grid. */
+.onboarding-banner [data-onboarding-column][hidden] { display: none !important; }
+
 /* Hero: eyebrow pill, big title, subtitle + decorative art (desktop only) */
 .onboarding-hero { position: relative; padding-bottom: 1.6rem; }
 .onboarding-hero-actions {
@@ -275,6 +279,150 @@
 /* The recommended first step gets a solid accent; the optional ones stay calm */
 .onboarding-card--initial { border-color: rgba(42, 109, 245, 0.45); }
 [data-bs-theme="dark"] .onboarding-card--initial { border-color: rgba(42, 109, 245, 0.55); }
+
+/* Simple tracking: initial balance card (prototype palette and buttons) */
+.onboarding-card--balance {
+  display: flex;
+  flex-direction: column;
+  padding: 0.625rem;
+  border-color: rgba(118, 85, 223, 0.30);
+}
+.onboarding-balance-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0.25rem 0.65rem;
+}
+.onboarding-balance-main,
+.onboarding-balance-prompt {
+  border-radius: 1.125rem;
+  background: linear-gradient(135deg, #f2efff, #f6f7ff);
+  padding: 1.25rem;
+}
+[data-bs-theme="dark"] .onboarding-balance-main,
+[data-bs-theme="dark"] .onboarding-balance-prompt {
+  background: linear-gradient(135deg, rgba(118, 85, 223, 0.20), rgba(118, 85, 223, 0.05));
+}
+.onboarding-balance-main { min-height: 9rem; }
+.onboarding-balance-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.onboarding-balance-wallet {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  background: #e8e1ff;
+  color: var(--et-saving);
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+[data-bs-theme="dark"] .onboarding-balance-wallet { background: rgba(167, 139, 250, 0.20); }
+.onboarding-balance-title strong { display: block; font-size: 1.0625rem; }
+.onboarding-balance-title span { color: var(--et-muted); }
+.onboarding-balance-amount {
+  margin-top: 0.75rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.onboarding-balance-prompt {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-top: 0.8125rem;
+  min-height: 12rem;
+}
+.onboarding-balance-prompt-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.onboarding-balance-pig {
+  display: grid;
+  place-items: center;
+  width: 3.625rem;
+  height: 3.625rem;
+  border-radius: 50%;
+  background: #e8e1ff;
+  color: var(--et-saving);
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+[data-bs-theme="dark"] .onboarding-balance-pig { background: rgba(167, 139, 250, 0.20); }
+.onboarding-balance-prompt-head strong { font-size: 1rem; }
+.onboarding-balance-copy {
+  color: var(--et-muted);
+  font-size: 0.875rem;
+  margin: 0.5rem 0 1rem;
+}
+.onboarding-balance-configure {
+  width: 100%;
+  border: 1px solid var(--et-balance);
+  border-radius: 0.5625rem;
+  padding: 0.75rem;
+  background: var(--et-balance);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.onboarding-balance-configure:hover,
+.onboarding-balance-configure:focus { background: #174fce; border-color: #174fce; color: #fff; }
+.onboarding-balance-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+.onboarding-balance-later {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #62769c;
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+.onboarding-balance-later:hover { color: var(--et-balance); }
+[data-bs-theme="dark"] .onboarding-balance-later { color: #9cb3d8; }
+
+/* Initial balance modal */
+.onboarding-balance-modal .modal-content { border: 0; border-radius: 1.25rem; }
+.onboarding-balance-moneyfield {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.625rem;
+  padding: 0 0.8125rem;
+  background: #fff;
+}
+[data-bs-theme="dark"] .onboarding-balance-moneyfield { background: var(--et-surface); }
+.onboarding-balance-moneyfield span { color: var(--et-muted); font-weight: 700; }
+.onboarding-balance-moneyfield input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0.875rem 0.625rem;
+  background: transparent;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.onboarding-balance-error {
+  margin-top: 0.5rem;
+  color: var(--et-negative);
+  font-size: 0.8125rem;
+}
+@media (max-width: 575.98px) {
+  .onboarding-balance-amount { font-size: 1.9rem; }
+}
 
 .onboarding-card-desc {
   font-size: 0.875rem;

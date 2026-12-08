@@ -11,7 +11,7 @@
 #
 # Example: OnboardingProgress.for_user(user).skip!("gmail")
 class OnboardingProgress < ApplicationRecord
-  STEPS = %w[initial gmail whatsapp].freeze
+  STEPS = %w[initial balance gmail whatsapp].freeze
 
   belongs_to :user
 

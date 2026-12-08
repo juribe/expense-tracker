@@ -288,6 +288,8 @@ Rails.application.routes.draw do
   # Settings → Tracking mode (simple / detailed) and first-run onboarding.
   get "settings/money_tracking", to: "money_tracking#show", as: :money_tracking
   patch "settings/money_tracking", to: "money_tracking#update"
+  patch "settings/money_tracking/initial_balance", to: "money_tracking#update_initial_balance",
+                                                   as: :money_tracking_initial_balance
   patch "settings/money_tracking/default_source", to: "money_tracking#update_default_source",
                                                   as: :money_tracking_default_source
 

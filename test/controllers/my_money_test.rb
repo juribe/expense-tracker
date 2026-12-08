@@ -48,6 +48,29 @@ class MyMoneyTest < ActionDispatch::IntegrationTest
     assert_select "body", text: /Money Source|Money Sources/, count: 0
   end
 
+  test "Mi dinero includes the configured initial balance in the recorded balance" do
+    user = simple_user
+    general = user.general_money_source
+    general.update!(starting_balance: 750_000, starting_balance_set_at: Time.current)
+    sign_in user
+
+    get my_money_path
+
+    assert_response :success
+    assert_select ".money-source-balance .stat-value", text: /\$750\.000/
+  end
+
+  test "Mi dinero offers a path to update the initial balance in simple mode" do
+    user = simple_user
+    sign_in user
+
+    get my_money_path
+
+    assert_response :success
+    assert_select "[data-testid=simple-initial-balance-edit]"
+    assert_select "[data-testid=onboarding-balance-modal]"
+  end
+
   test "Mi dinero ignores an arbitrary money_source_id parameter" do
     user = simple_user
     general = user.general_money_source

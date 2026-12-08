@@ -1,8 +1,14 @@
 <div class="money-source-detail">
 <% simple_money_view = @simple_money_view && @money_source.general? %>
 <% source_actions = capture do %>
-    <% unless simple_money_view %>
-      <div class="money-source-actions">
+    <div class="money-source-actions">
+      <% if simple_money_view %>
+        <button type="button" class="btn btn-outline-primary"
+                data-bs-toggle="modal" data-bs-target="#onboardingBalanceModal"
+                data-testid="simple-initial-balance-edit">
+          <i class="ti ti-pencil me-1"></i><%= t("onboarding.balance.update") %>
+        </button>
+      <% else %>
         <% if @money_source.payment_source? %>
           <%= render "money_sources/quick_transfer_actions", source: @money_source, with_text: true %>
         <% end %>
@@ -21,8 +27,8 @@
         <%= link_to money_sources_section_path(@money_source), class: "btn btn-outline-secondary money-source-back" do %>
           <i class="ti ti-arrow-left me-1"></i><%= t("common.back") %>
         <% end %>
-      </div>
-    <% end %>
+      <% end %>
+    </div>
 <% end %>
 <% header_options = { title: simple_money_view ? t("money_tracking.my_money", default: "Mi dinero") : (@money_source.name.presence || @money_source.display_name), actions: source_actions, class: "money-source-header" } %>
 <% header_options[:subtitle] = t("money_sources.show.pocket_subtitle") if @money_source.pocket? %>
@@ -356,4 +362,8 @@
 
 <% unless simple_money_view %>
   <%= render "money_sources/quick_transfer_modal" %>
+<% end %>
+
+<% if simple_money_view %>
+  <%= render "dashboard/onboarding_balance_modal", return_to: my_money_path %>
 <% end %>

@@ -391,10 +391,13 @@ module MoneySources
     # current outstanding is the anchor: reversing every operation from the
     # period start onwards yields the opening debt, including any initial
     # outstanding entered on the loan form and historical adjustments.
-    # Aggregated simple view: the opening balance is the net of every recorded
-    # income/expense before the period, regardless of the source that held it.
+    # Aggregated simple view: the opening balance is the General opening
+    # balance (what the user configured as their starting point) plus the net
+    # of every recorded income/expense before the period, regardless of the
+    # source that held it.
     def opening_balance_for_simple(range)
-      Transaction.where(user_id: user.id).where("date < ?", range.begin).sum(:amount).to_d
+      source.starting_balance.to_d +
+        Transaction.where(user_id: user.id).where("date < ?", range.begin).sum(:amount).to_d
     end
 
     def opening_balance_for_loan(range)

@@ -1,0 +1,43 @@
+<%# Initial balance modal for simple tracking. The field uses the app-wide
+    money input mask (application.js) and a small feature module validates the
+    value before submitting; the server validates it again. %>
+<div class="modal fade" id="onboardingBalanceModal" tabindex="-1"
+     aria-labelledby="onboardingBalanceModalTitle" aria-hidden="true"
+     data-testid="onboarding-balance-modal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content onboarding-balance-modal">
+      <%= form_with url: money_tracking_initial_balance_path, method: :patch, local: true,
+                    data: { onboarding_balance_form: true } do |form| %>
+        <%= hidden_field_tag :return_to, return_to %>
+        <div class="modal-body">
+          <h3 class="h4 mb-1" id="onboardingBalanceModalTitle"><%= t("onboarding.balance.modal_title") %></h3>
+          <p class="text-muted mb-4"><%= t("onboarding.balance.modal_copy") %></p>
+
+          <%= label_tag "onboarding_balance_amount", t("onboarding.balance.amount_label"), class: "form-label fw-bold small" %>
+          <div class="onboarding-balance-moneyfield">
+            <span aria-hidden="true">$</span>
+            <%= text_field_tag :amount, nil,
+                  id: "onboarding_balance_amount",
+                  inputmode: "numeric",
+                  autocomplete: "off",
+                  placeholder: "0",
+                  aria: { describedby: "onboarding-balance-hint onboarding-balance-error" },
+                  data: { money_input: "true", onboarding_balance_input: true, testid: "onboarding-balance-input" } %>
+          </div>
+          <div class="form-text" id="onboarding-balance-hint"><%= t("onboarding.balance.amount_hint") %></div>
+          <div class="onboarding-balance-error" id="onboarding-balance-error"
+               data-onboarding-balance-error hidden>
+            <%= t("onboarding.balance.invalid_amount") %>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0 px-4 pb-4">
+          <button type="button" class="btn btn-outline-secondary flex-fill" data-bs-dismiss="modal">
+            <%= t("onboarding.balance.cancel") %>
+          </button>
+          <%= form.submit t("onboarding.balance.save"), class: "btn btn-primary flex-fill",
+                data: { testid: "onboarding-balance-save" } %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

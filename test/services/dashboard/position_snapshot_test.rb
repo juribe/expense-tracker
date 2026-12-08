@@ -30,6 +30,14 @@ class Dashboard::PositionSnapshotTest < ActiveSupport::TestCase
     assert_equal 0, result[:credit_available]
     assert_equal 0, result[:credit_debt]
     assert_equal 0, result[:loan_debt]
+    assert_equal 0, result[:general_balance]
+  end
+
+  test "general_balance reads only the General source" do
+    create_source("General", "account", starting_balance: 750_000, general: true)
+    create_source("Otra cuenta", "account", starting_balance: 2_000_000)
+
+    assert_equal BigDecimal("750000"), snapshot[:general_balance]
   end
 
   test "accounts_balance sums accounts, debit cards, cash and wallets only" do

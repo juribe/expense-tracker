@@ -28,6 +28,40 @@ module MoneySources
       refute_includes statement.movements.map(&:movement_type), "Transferencia enviada"
     end
 
+    test "simple General opening balance includes the configured initial balance" do
+      user = simple_user
+      general = user.general_money_source
+      general.update!(starting_balance: 500_000, starting_balance_set_at: Time.current)
+      user.expenses.create!(amount: 20_000, date: Date.current, description: "Gasto del ciclo",
+                            category: @category, source: "manual")
+      range = Date.current.beginning_of_month..Date.current.end_of_month
+
+      statement = Statement.new(user: user, source: general, period: "custom",
+                                start_date: range.first.to_s, end_date: range.last.to_s).call
+
+      assert_equal BigDecimal("500000"), statement.opening_balance
+      assert_equal BigDecimal("480000"), statement.closing_balance
+    end
+
+    test "next period opening balance carries the previous period movements" do
+      user = simple_user
+      general = user.general_money_source
+      general.update!(starting_balance: 500_000, starting_balance_set_at: Time.current)
+      user.incomes.create!(amount: 200_000, date: Date.new(2026, 12, 5), description: "Ingreso diciembre",
+                           category: @income_category, source: "manual")
+      user.expenses.create!(amount: 50_000, date: Date.new(2026, 12, 6), description: "Gasto diciembre",
+                            category: @category, source: "manual")
+      user.expenses.create!(amount: 30_000, date: Date.new(2027, 1, 10), description: "Gasto enero",
+                            category: @category, source: "manual")
+      january = Date.new(2027, 1, 1)..Date.new(2027, 1, 31)
+
+      statement = Statement.new(user: user, source: general, period: "custom",
+                                start_date: january.first.to_s, end_date: january.last.to_s).call
+
+      assert_equal BigDecimal("650000"), statement.opening_balance
+      assert_equal BigDecimal("620000"), statement.closing_balance
+    end
+
     test "advanced sources keep the existing statement labels and transfers" do
       user = detailed_user
       account = user.money_sources.create!(name: "Cuenta", kind: "account", starting_balance: 100_000)

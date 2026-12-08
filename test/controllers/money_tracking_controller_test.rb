@@ -180,6 +180,78 @@ class MoneyTrackingControllerTest < ActionDispatch::IntegrationTest
     assert_select "button[data-testid=money-tracking-submit][disabled]"
   end
 
+  test "PATCH /settings/money_tracking/initial_balance stores the simple General balance without creating income" do
+    @user.update_columns(money_tracking_mode: "simple", money_tracking_mode_selected_at: Time.current)
+    general = @user.general_money_source
+
+    assert_no_difference -> { Transaction.where(user: @user, kind: "income").count } do
+      patch money_tracking_initial_balance_path, params: { amount: "1.250.000" }
+    end
+
+    assert_redirected_to dashboard_path
+    general.reload
+    assert_equal BigDecimal("1250000"), general.starting_balance
+    assert general.starting_balance_set_at.present?
+    assert_equal BigDecimal("1250000"), general.balance
+  end
+
+  test "PATCH /settings/money_tracking/initial_balance rejects invalid amounts without changes" do
+    @user.update_columns(money_tracking_mode: "simple", money_tracking_mode_selected_at: Time.current)
+    general = @user.general_money_source
+    general.update_columns(starting_balance: 250_000, cached_balance: 250_000, starting_balance_set_at: nil)
+
+    [ "", "-10.000", "no-es-un-monto" ].each do |amount|
+      patch money_tracking_initial_balance_path, params: { amount: amount }
+
+      assert_redirected_to dashboard_path
+      assert_match(/saldo válido/i, flash[:alert])
+      assert_equal BigDecimal("250000"), general.reload.starting_balance
+      assert_nil general.starting_balance_set_at
+    end
+  end
+
+  test "PATCH /settings/money_tracking/initial_balance returns to the page that submitted it" do
+    @user.update_columns(money_tracking_mode: "simple", money_tracking_mode_selected_at: Time.current)
+
+    patch money_tracking_initial_balance_path, params: { amount: "500.000", return_to: my_money_path }
+
+    assert_redirected_to my_money_path
+  end
+
+  test "PATCH /settings/money_tracking/initial_balance ignores unsafe return paths" do
+    @user.update_columns(money_tracking_mode: "simple", money_tracking_mode_selected_at: Time.current)
+
+    patch money_tracking_initial_balance_path, params: { amount: "500.000", return_to: "https://example.com" }
+
+    assert_redirected_to dashboard_path
+  end
+
+  test "PATCH /settings/money_tracking/initial_balance is exclusive to simple tracking" do
+    @user.update_columns(money_tracking_mode: "detailed", money_tracking_mode_selected_at: Time.current)
+    general = @user.general_money_source
+
+    patch money_tracking_initial_balance_path, params: { amount: "500.000" }
+
+    assert_redirected_to dashboard_path
+    assert_match(/seguimiento simple/i, flash[:alert])
+    assert_equal BigDecimal("0"), general.reload.starting_balance
+    assert_nil general.starting_balance_set_at
+  end
+
+  test "PATCH /settings/money_tracking/initial_balance only touches the simple General source" do
+    @user.update_columns(money_tracking_mode: "simple", money_tracking_mode_selected_at: Time.current)
+    general = @user.general_money_source
+    other = @user.money_sources.create!(name: "Otra cuenta", kind: "account", starting_balance: 75_000)
+
+    assert_no_difference -> { @user.money_sources.count } do
+      patch money_tracking_initial_balance_path, params: { amount: "900.000" }
+    end
+
+    assert_redirected_to dashboard_path
+    assert_equal BigDecimal("900000"), general.reload.starting_balance
+    assert_equal BigDecimal("75000"), other.reload.starting_balance
+  end
+
   test "changing the tracking mode does not touch the membership" do
     membership_type = PaymentEngine::MembershipType.create!(
       name: "Tracking Mode Membership",

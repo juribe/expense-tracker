@@ -1,0 +1,51 @@
+<%# Simple tracking: initial balance of the single General account. This card
+    belongs to the initial setup and is rendered only while the step is
+    pending; the modal is rendered separately in the onboarding banner. %>
+<article class="card h-100 onboarding-card onboarding-card--balance"
+         data-testid="onboarding-card-balance" data-onboarding-card="balance">
+  <div class="onboarding-balance-head">
+    <span class="onboarding-card-number">1</span>
+    <h3 class="h6 fw-bold mb-0 me-auto"><%= t("onboarding.balance.title") %></h3>
+    <span class="pill-recommended"><%= t("onboarding.recommended") %></span>
+  </div>
+
+  <div class="onboarding-balance-main">
+    <div class="onboarding-balance-title">
+      <span class="onboarding-balance-wallet" aria-hidden="true"><i class="ti ti-wallet"></i></span>
+      <div>
+        <strong><%= t("onboarding.balance.available_title") %></strong>
+        <span><%= t("onboarding.balance.account") %></span>
+      </div>
+    </div>
+    <div class="onboarding-balance-amount" data-testid="onboarding-balance-amount">
+      <%= number_to_currency(amount.to_d, precision: 0, format: "%u%n COP") %>
+    </div>
+  </div>
+
+  <div class="onboarding-balance-prompt">
+    <div class="onboarding-balance-prompt-head">
+      <span class="onboarding-balance-pig" aria-hidden="true"><i class="ti ti-pig-money"></i></span>
+      <strong><%= t("onboarding.balance.prompt_title") %></strong>
+    </div>
+    <p class="onboarding-balance-copy"><%= t("onboarding.balance.prompt_copy") %></p>
+
+    <button type="button" class="onboarding-balance-configure"
+            data-bs-toggle="modal" data-bs-target="#onboardingBalanceModal"
+            data-testid="onboarding-balance-configure">
+      <%= t("onboarding.balance.cta") %>
+    </button>
+    <div class="onboarding-balance-actions">
+      <button type="button" class="onboarding-balance-later"
+              data-onboarding-later data-testid="onboarding-later-balance"
+              data-later-message="<%= t("onboarding.later_message.balance") %>">
+        <%= t("onboarding.balance.later") %>
+      </button>
+      <%= button_to onboarding_skip_path(step: "balance"), method: :post,
+            class: "btn btn-sm onboarding-skip-btn",
+            data: { testid: "onboarding-skip-balance" },
+            form: { data: { turbo: false } } do %>
+        <%= t("onboarding.skip") %>
+      <% end %>
+    </div>
+  </div>
+</article>

@@ -24,9 +24,12 @@ module MoneySourceShowContext
     ).call
 
     # Simple Mi dinero aggregates every recorded movement, including the ones
-    # that still live on sources used before switching from advanced mode.
+    # that still live on sources used before switching from advanced mode. The
+    # General opening balance is part of the available money and must be shown
+    # here too.
     if current_user.money_tracking_simple? && @money_source.general?
-      @simple_recorded_balance = Transaction.where(user_id: current_user.id).sum(:amount).to_d
+      @simple_recorded_balance = @money_source.starting_balance.to_d +
+                                 Transaction.where(user_id: current_user.id).sum(:amount).to_d
     end
   end
 

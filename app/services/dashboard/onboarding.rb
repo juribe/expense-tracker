@@ -6,11 +6,17 @@
 # (OnboardingProgress), and pending otherwise. The banner only renders
 # pending steps; skip!/skip_all! never depend on this presentation layer.
 #
-# Methods: call, pending_steps, pending_keys, visible?
+# Simple tracking starts with the General account's initial balance; advanced
+# tracking keeps its account/card setup step. The balance card belongs to the
+# initial setup: it disappears as soon as the user configures it or skips it.
+#
+# Methods: call, pending_steps, pending_keys, visible?, visible_steps,
+#          balance_card_visible?, balance_pending?, general_balance
 #
 # Example: Dashboard::Onboarding.new(user: current_user).pending_steps
 class Dashboard::Onboarding
-  STEPS = OnboardingProgress::STEPS
+  SIMPLE_STEPS = %w[balance gmail whatsapp].freeze
+  DETAILED_STEPS = %w[initial gmail whatsapp].freeze
 
   Step = Data.define(:key, :completed, :skipped) do
     def pending?
@@ -28,10 +34,10 @@ class Dashboard::Onboarding
     end
   end
 
-  # The account/card setup step only belongs to the advanced flow. Simple
-  # accounts still get the Gmail and WhatsApp connection steps.
+  # The account/card setup step belongs to the advanced flow. Simple accounts
+  # get the General initial balance first, then the optional connections.
   def visible_steps
-    @user.money_tracking_simple? ? STEPS - [ "initial" ] : STEPS
+    @user.money_tracking_simple? ? SIMPLE_STEPS : DETAILED_STEPS
   end
 
   def pending_steps
@@ -50,17 +56,36 @@ class Dashboard::Onboarding
     pending_steps.count
   end
 
-  # The four exists? calls (three sources of truth + the skip row) are the
-  # whole state read; no per-row loading or N+1 is possible.
+  # The simple balance card is part of the initial setup: pending shows the
+  # invitation, skipped or configured removes it from the reminder.
+  def balance_card_visible?
+    balance_pending?
+  end
+
+  def balance_pending?
+    balance_step&.pending? || false
+  end
+
+  def general_balance
+    @general_balance ||= (@user.general_money_source&.balance || 0).to_d
+  end
+
+  # The state read is a fixed number of scoped lookups (one per visible step
+  # plus the skip row); no per-row loading or N+1 is possible.
   def progress
     @progress ||= OnboardingProgress.for_user(@user)
   end
 
   private
 
+  def balance_step
+    call["balance"]
+  end
+
   def completed?(step)
     case step
     when "initial" then @user.financial_setups.exists?(status: "completed")
+    when "balance" then @user.money_sources.find_by(general: true)&.starting_balance_set_at.present?
     when "gmail" then @user.gmail_connections.active.exists?
     when "whatsapp" then @user.whatsapp_connections.active.exists?
     end

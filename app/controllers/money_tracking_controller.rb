@@ -2,11 +2,13 @@
 
 # MoneyTrackingController
 # GET/PATCH /settings/money_tracking
+# PATCH /settings/money_tracking/initial_balance (simple only)
 # First-run choice of the tracking mode (simple / detailed) and the settings
 # page that changes it later. The membership and its dates are never touched.
 class MoneyTrackingController < ApplicationController
   before_action :authenticate_user!
   before_action :require_detailed_money_tracking, only: :update_default_source
+  before_action :require_simple_money_tracking, only: :update_initial_balance
 
   def show
     if current_user.money_tracking_mode_selected?
@@ -58,7 +60,32 @@ class MoneyTrackingController < ApplicationController
     end
   end
 
+  # Simple tracking starts from the money currently available in General. The
+  # value lives as that source's opening balance, not as an income movement.
+  def update_initial_balance
+    result = MoneySources::InitialBalance.new(user: current_user, amount: params[:amount]).call
+
+    if result.success?
+      redirect_to initial_balance_return_path, notice: t("onboarding.balance.saved")
+    else
+      redirect_to initial_balance_return_path, alert: result.errors.to_sentence
+    end
+  end
+
   private
+
+  # The dashboard and Mi dinero both host the modal. Only those two internal
+  # destinations are accepted, so a forged return_to cannot redirect off-site.
+  def initial_balance_return_path
+    candidate = params[:return_to].to_s
+    candidate.in?([ dashboard_path, my_money_path ]) ? candidate : dashboard_path
+  end
+
+  def require_simple_money_tracking
+    return if money_tracking_simple?
+
+    redirect_to dashboard_path, alert: t("money_tracking.simple_only")
+  end
 
   # Every mode change from the settings screen asks for confirmation. The
   # first selection during onboarding does not, so new accounts still reach

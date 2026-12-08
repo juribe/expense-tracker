@@ -50,6 +50,21 @@ class MoneySourceTest < ActiveSupport::TestCase
     assert_equal BigDecimal("0"), source.starting_balance.to_d
   end
 
+  test "a default zero starting_balance does not mark the source as configured" do
+    source = create_source(name: "Zero", starting_balance: 0)
+
+    assert_equal BigDecimal("0"), source.starting_balance.to_d
+    assert_nil source.starting_balance_set_at
+  end
+
+  test "setting a starting_balance marks the source as configured" do
+    source = create_source(starting_balance: 0)
+
+    source.update!(starting_balance: 350_000)
+
+    assert source.starting_balance_set_at.present?
+  end
+
   test "valid KINDS are accepted" do
     MoneySource::KINDS.each do |kind|
       source = create_source(name: "Source #{kind}", kind: kind)

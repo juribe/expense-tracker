@@ -59,6 +59,17 @@
     });
   }
 
+  /* Hiding only the card leaves its Bootstrap column occupying a slot, which
+   * looks like an empty gap. Hide the column too so the remaining cards
+   * reflow to the left in the same 4-column grid. */
+  function hideCard(card) {
+    if (!card) return;
+
+    card.hidden = true;
+    var column = card.closest("[data-onboarding-column]");
+    if (column) column.hidden = true;
+  }
+
   function showToast(message) {
     if (!window.bootstrap || typeof window.bootstrap.Toast !== "function") return;
 
@@ -83,7 +94,7 @@
     var step = card ? card.dataset.onboardingCard : null;
     if (step) {
       storeLaterStep(section, step);
-      card.hidden = true;
+      hideCard(card);
     }
 
     if (remainingVisibleCards(section).length === 0) {
@@ -98,7 +109,7 @@
     if (postponed.length === 0) return;
 
     section.querySelectorAll("[data-onboarding-card]").forEach(function (card) {
-      if (postponed.indexOf(card.dataset.onboardingCard) !== -1) card.hidden = true;
+      if (postponed.indexOf(card.dataset.onboardingCard) !== -1) hideCard(card);
     });
     if (remainingVisibleCards(section).length === 0) section.hidden = true;
   }

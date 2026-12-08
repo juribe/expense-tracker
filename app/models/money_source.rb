@@ -138,6 +138,11 @@ class MoneySource < ApplicationRecord
   # reload patterns and flush out of the same transaction as the attribute).
   before_update :sync_cached_balance_with_starting_balance, if: :starting_balance_changed?
 
+  # The simple onboarding distinguishes an opening balance the user actually
+  # set from the untouched zero default. The timestamp is that marker; an
+  # explicit zero is marked by MoneySources::InitialBalance.
+  before_save :mark_starting_balance_configured, if: :starting_balance_changed?
+
   # Cached saldo — maintained incrementally by MoneySources::BalanceSync on
   # every transaction/transfer write. O(1) per write instead of re-aggregating
   # potentially tens of thousands of rows on every render.
@@ -573,6 +578,10 @@ class MoneySource < ApplicationRecord
 
   def sync_cached_balance_with_starting_balance
     self.cached_balance = cached_balance.to_d + (starting_balance - starting_balance_was)
+  end
+
+  def mark_starting_balance_configured
+    self.starting_balance_set_at = Time.current
   end
 
   def normalize_kind
