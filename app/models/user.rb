@@ -144,6 +144,19 @@ class User < ApplicationRecord
                               :gmf_monthly_accumulators ])
   }
 
+  # Admin user list metrics in one query: correlated subqueries keep the
+  # paginated list free of N+1 without join fan-out.
+  scope :with_admin_metrics, -> {
+    select(
+      "users.*",
+      "(SELECT COUNT(*) FROM money_sources ms WHERE ms.user_id = users.id AND ms.deleted_at IS NULL) AS money_sources_count",
+      "EXISTS (SELECT 1 FROM money_sources ms WHERE ms.user_id = users.id AND ms.deleted_at IS NULL AND (ms.starting_balance_set_at IS NOT NULL OR ms.starting_balance <> 0)) AS initial_balance_set",
+      "EXISTS (SELECT 1 FROM gmail_connections gc WHERE gc.user_id = users.id AND gc.active = TRUE) AS gmail_connected",
+      "EXISTS (SELECT 1 FROM whatsapp_connections wc WHERE wc.user_id = users.id AND wc.disconnected_at IS NULL) AS whatsapp_connected",
+      "(SELECT COUNT(*) FROM transactions t WHERE t.user_id = users.id) AS transactions_count"
+    )
+  }
+
   # Two-factor authentication is opt-in. A passkey is a complete primary
   # authentication method and does not enable a second factor by itself.
   # Password logins require a second factor when the user has either a

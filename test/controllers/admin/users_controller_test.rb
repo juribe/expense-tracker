@@ -57,6 +57,51 @@ class Admin::UsersControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "admin sees signup origin, initial balance, integrations and transaction count" do
+    connected = create_user(email: "metrics-connected-#{SecureRandom.hex(6)}@example.com")
+    connected.update!(signup_source: "meta_ads", signup_attribution: { "fbclid" => "fb-123" })
+    source = connected.money_sources.create!(
+      name: "Cuenta",
+      kind: "account",
+      starting_balance: 50_000,
+      starting_balance_set_at: Time.current
+    )
+    2.times do
+      connected.transactions.create!(
+        amount: 1_000,
+        date: Date.current,
+        kind: "expense",
+        source: "manual",
+        money_source: source
+      )
+    end
+    connected.gmail_connections.create!(email: "metrics-connected@gmail.com")
+    identity = WhatsappIdentity.create!(phone_number: "+57300#{SecureRandom.random_number(10_000_000)}")
+    connected.whatsapp_connections.create!(whatsapp_identity: identity, connected_at: Time.current)
+
+    empty = create_user(email: "metrics-empty-#{SecureRandom.hex(6)}@example.com")
+
+    get admin_users_path
+
+    assert_response :success
+    assert_select "tr[data-testid='admin-user-row'][data-user-id='#{connected.id}']" do
+      assert_select "[data-testid='user-signup-source']", text: "Meta Ads"
+      assert_select "[data-testid='user-initial-balance'][data-connected='true']"
+      assert_select "[data-testid='user-initial-balance'] i[aria-label='#{I18n.t("admin.users.configured")}']"
+      assert_select "[data-testid='user-gmail'][data-connected='true']"
+      assert_select "[data-testid='user-whatsapp'][data-connected='true']"
+      assert_select "[data-testid='user-transactions-count']", text: "2"
+    end
+
+    assert_select "tr[data-testid='admin-user-row'][data-user-id='#{empty.id}']" do
+      assert_select "[data-testid='user-signup-source']", text: "—"
+      assert_select "[data-testid='user-initial-balance'][data-connected='false']"
+      assert_select "[data-testid='user-gmail'][data-connected='false']"
+      assert_select "[data-testid='user-whatsapp'][data-connected='false']"
+      assert_select "[data-testid='user-transactions-count']", text: "0"
+    end
+  end
+
   test "admin deletes a user" do
     target = create_user(email: "deleted-user-#{SecureRandom.hex(6)}@example.com")
 

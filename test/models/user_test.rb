@@ -17,6 +17,83 @@ class UserTest < ActiveSupport::TestCase
     refute user.admin?
   end
 
+  test "with_admin_metrics exposes origin flags and transaction count" do
+    user = User.create!(
+      name: "Metrics User",
+      email: "admin-metrics-#{SecureRandom.hex(6)}@example.com",
+      password: "password123"
+    )
+    source = user.money_sources.create!(
+      name: "Cuenta",
+      kind: "account",
+      starting_balance_set_at: Time.current
+    )
+    user.transactions.create!(
+      amount: 1_000,
+      date: Date.current,
+      kind: "expense",
+      source: "gmail",
+      money_source: source
+    )
+    user.transactions.create!(
+      amount: 2_000,
+      date: Date.current,
+      kind: "income",
+      source: "manual",
+      money_source: source
+    )
+    user.gmail_connections.create!(email: "admin-metrics-#{SecureRandom.hex(4)}@gmail.com")
+    identity = WhatsappIdentity.create!(phone_number: "+573#{SecureRandom.random_number(1_000_000_000)}")
+    user.whatsapp_connections.create!(whatsapp_identity: identity, connected_at: Time.current)
+
+    row = User.with_admin_metrics.find(user.id)
+
+    assert_equal 1, row.money_sources_count
+    assert row.initial_balance_set
+    assert row.gmail_connected
+    assert row.whatsapp_connected
+    assert_equal 2, row.transactions_count
+  end
+
+  test "with_admin_metrics treats a non-zero starting balance as configured" do
+    user = User.create!(
+      name: "Balance User",
+      email: "admin-balance-#{SecureRandom.hex(6)}@example.com",
+      password: "password123"
+    )
+    user.money_sources.create!(name: "Cuenta", kind: "account", starting_balance: 10_000)
+
+    row = User.with_admin_metrics.find(user.id)
+
+    assert row.initial_balance_set
+  end
+
+  test "with_admin_metrics ignores inactive integrations" do
+    user = User.create!(
+      name: "Inactive User",
+      email: "admin-inactive-#{SecureRandom.hex(6)}@example.com",
+      password: "password123"
+    )
+    user.money_sources.create!(name: "Cuenta", kind: "account")
+    user.gmail_connections.create!(
+      email: "admin-inactive-#{SecureRandom.hex(4)}@gmail.com",
+      active: false
+    )
+    identity = WhatsappIdentity.create!(phone_number: "+573#{SecureRandom.random_number(1_000_000_000)}")
+    connection = user.whatsapp_connections.create!(
+      whatsapp_identity: identity,
+      connected_at: Time.current
+    )
+    connection.disconnect!
+
+    row = User.with_admin_metrics.find(user.id)
+
+    refute row.initial_balance_set
+    refute row.gmail_connected
+    refute row.whatsapp_connected
+    assert_equal 0, row.transactions_count
+  end
+
   # Form labels for User fields render through human_attribute_name; without
   # es translations they fall back to English ("Name", "Current password").
   test "user attribute labels are translated to Spanish" do

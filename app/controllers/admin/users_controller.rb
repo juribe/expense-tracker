@@ -8,9 +8,7 @@ class Admin::UsersController < ApplicationController
 
   def index
     @users = User
-             .left_joins(:money_sources)
-             .select("users.*, COUNT(money_sources.id) AS money_sources_count")
-             .group("users.id")
+             .with_admin_metrics
              .order(users: { created_at: :desc })
              .paginate(page: params[:page], per_page: PER_PAGE)
   end

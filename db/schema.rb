@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1406,6 +1406,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_130000) do
     t.string "money_tracking_mode", default: "detailed", null: false
     t.datetime "money_tracking_mode_selected_at"
     t.uuid "default_money_source_id"
+    t.string "signup_source"
+    t.jsonb "signup_attribution", default: {}, null: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["default_money_source_id"], name: "index_users_on_default_money_source_id"
     t.index ["email"], name: "index_users_on_email", unique: true

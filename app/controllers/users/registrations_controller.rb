@@ -21,12 +21,18 @@ class Users::RegistrationsController < Devise::RegistrationsController
     super
   end
 
+  def new
+    remember_signup_attribution
+    super
+  end
+
   def create
     super do |resource|
       next unless resource.persisted?
 
       remember_pending_confirmation(resource)
       record_registration_event(resource)
+      session.delete(:signup_attribution)
     end
   end
 
@@ -89,6 +95,21 @@ class Users::RegistrationsController < Devise::RegistrationsController
     session[:pending_confirmation_email] = resource.email
   end
 
+  def remember_signup_attribution
+    attribution = SignupAttribution.capture(request)
+    return unless attribution.present?
+
+    session[:signup_attribution] = attribution.to_h
+  end
+
+  def apply_signup_attribution(resource)
+    attribution = SignupAttribution.from_session(session[:signup_attribution])
+    return unless attribution.present?
+
+    resource.signup_source = attribution.source
+    resource.signup_attribution = attribution.to_h
+  end
+
   def record_registration_event(resource)
     event = MetaPixel::Recorder.registration(resource)
     return unless event
@@ -101,7 +122,10 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # the model validates and records them only for this flow.
   def build_resource(hash = {})
     super
-    resource.registration_form = true if action_name == "create"
+    return unless action_name == "create"
+
+    resource.registration_form = true
+    apply_signup_attribution(resource)
   end
 
   # `admin` is intentionally never permitted here or in account_update_params:

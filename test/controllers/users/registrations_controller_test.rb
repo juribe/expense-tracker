@@ -365,6 +365,59 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".alert-danger"
   end
 
+  test "sign up stores Meta Ads attribution from fbclid and UTM parameters" do
+    sign_out :user
+    params = sign_up_params(email: "meta-attribution-#{SecureRandom.hex(4)}@example.com")
+
+    get new_user_registration_path(
+      fbclid: "fb-123",
+      utm_source: "facebook",
+      utm_medium: "cpc",
+      utm_campaign: "registros"
+    ), headers: { "HTTP_REFERER" => "https://l.facebook.com/" }
+
+    assert_response :success
+
+    post user_registration_path, params: { user: params }
+
+    user = User.find_by!(email: params[:email])
+    assert_equal "meta_ads", user.signup_source
+    assert_equal "fb-123", user.signup_attribution["fbclid"]
+    assert_equal "facebook", user.signup_attribution["utm_source"]
+    assert_equal "cpc", user.signup_attribution["utm_medium"]
+    assert_equal "registros", user.signup_attribution["utm_campaign"]
+    assert_equal "https://l.facebook.com/", user.signup_attribution["referrer"]
+  end
+
+  test "sign up stores a Facebook referral when there is no fbclid" do
+    sign_out :user
+    params = sign_up_params(email: "facebook-referral-#{SecureRandom.hex(4)}@example.com")
+
+    get new_user_registration_path, headers: { "HTTP_REFERER" => "https://www.facebook.com/" }
+
+    assert_response :success
+
+    post user_registration_path, params: { user: params }
+
+    user = User.find_by!(email: params[:email])
+    assert_equal "facebook", user.signup_source
+  end
+
+  test "sign up without external attribution leaves the source empty" do
+    sign_out :user
+    params = sign_up_params(email: "no-attribution-#{SecureRandom.hex(4)}@example.com")
+
+    get new_user_registration_path
+
+    assert_response :success
+
+    post user_registration_path, params: { user: params }
+
+    user = User.find_by!(email: params[:email])
+    assert_nil user.signup_source
+    assert_equal({}, user.signup_attribution)
+  end
+
   private
 
   def sign_up_params(overrides = {})

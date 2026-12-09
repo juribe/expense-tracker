@@ -33,6 +33,11 @@
             <th scope="col"><%= t("admin.users.columns.verified") %></th>
             <th scope="col" class="d-none d-md-table-cell"><%= t("admin.users.columns.created_at") %></th>
             <th scope="col" class="text-end"><%= t("admin.users.columns.accounts") %></th>
+            <th scope="col"><%= t("admin.users.columns.origin") %></th>
+            <th scope="col" class="text-center d-none d-lg-table-cell"><%= t("admin.users.columns.initial_balance") %></th>
+            <th scope="col" class="text-center d-none d-md-table-cell"><%= t("admin.users.columns.gmail") %></th>
+            <th scope="col" class="text-center d-none d-md-table-cell"><%= t("admin.users.columns.whatsapp") %></th>
+            <th scope="col" class="text-end"><%= t("admin.users.columns.transactions") %></th>
             <th scope="col" class="text-end"><%= t("admin.users.columns.actions") %></th>
           </tr>
         </thead>
@@ -68,6 +73,39 @@
               </td>
               <td class="text-end cell-strong" data-testid="user-accounts-count">
                 <%= user.money_sources_count.to_i %>
+              </td>
+              <td class="text-nowrap" data-testid="user-signup-source">
+                <% if user.signup_source.present? %>
+                  <span class="badge bg-primary-subtle text-primary border rounded-pill">
+                    <%= t("admin.users.sources.#{user.signup_source}", default: user.signup_source.humanize) %>
+                  </span>
+                <% else %>
+                  <span class="text-muted">—</span>
+                <% end %>
+              </td>
+              <td class="text-center d-none d-lg-table-cell"
+                  data-testid="user-initial-balance"
+                  data-connected="<%= user.initial_balance_set %>">
+                <%= render "admin/users/status_icon",
+                           connected: user.initial_balance_set,
+                           label: t("admin.users.configured") %>
+              </td>
+              <td class="text-center d-none d-md-table-cell"
+                  data-testid="user-gmail"
+                  data-connected="<%= user.gmail_connected %>">
+                <%= render "admin/users/status_icon",
+                           connected: user.gmail_connected,
+                           label: t("admin.users.connected") %>
+              </td>
+              <td class="text-center d-none d-md-table-cell"
+                  data-testid="user-whatsapp"
+                  data-connected="<%= user.whatsapp_connected %>">
+                <%= render "admin/users/status_icon",
+                           connected: user.whatsapp_connected,
+                           label: t("admin.users.connected") %>
+              </td>
+              <td class="text-end cell-strong" data-testid="user-transactions-count">
+                <%= user.transactions_count.to_i %>
               </td>
               <td class="text-end">
                 <%= button_to admin_user_path(user),
