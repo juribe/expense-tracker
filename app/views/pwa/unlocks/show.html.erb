@@ -1,0 +1,56 @@
+<% content_for :title, t("pwa.unlock.page_title", app_name: AppName.current) %>
+<% content_for :head do %>
+  <%= javascript_include_tag "devise/webauthn", type: "module" %>
+  <%= javascript_include_tag "webauthn_ui", defer: true %>
+<% end %>
+
+<main class="pwa-unlock-shell">
+  <div class="pwa-unlock-brand">
+    <img src="/brand/yogasto-simbolo.svg" alt="" class="pwa-unlock-brand-mark">
+    <span class="pwa-unlock-brand-name"><%= AppName.current %></span>
+  </div>
+
+  <section class="pwa-unlock-card" aria-labelledby="pwa-unlock-title">
+    <div class="pwa-unlock-avatar" aria-hidden="true">
+      <svg width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
+        <path d="M5.5 19v-1.2A4.8 4.8 0 0 1 10.3 13h3.4a4.8 4.8 0 0 1 4.8 4.8V19"/>
+        <path d="M3 3h18v18H3z" opacity=".12"/>
+      </svg>
+    </div>
+
+    <h1 id="pwa-unlock-title"><%= t("pwa.unlock.heading") %></h1>
+    <p class="pwa-unlock-subtitle"><%= t("pwa.unlock.message", app_name: AppName.current) %></p>
+
+    <p class="pwa-unlock-protected">
+      <span class="pwa-unlock-protected-dot" aria-hidden="true"></span>
+      <span><%= t("pwa.unlock.protected") %></span>
+    </p>
+
+    <% if alert.present? %>
+      <div class="pwa-unlock-alert" role="alert"><%= alert %></div>
+    <% end %>
+
+    <%= login_with_passkey_form_for(:user, html: { class: "pwa-unlock-form" }, data: { testid: "pwa-unlock-passkey-form" }) do |form| %>
+      <%= hidden_field_tag :pwa_unlock, "1" %>
+      <%= form.button nil, type: "submit", class: "pwa-unlock-primary", data: { testid: "passkey-login" } do %>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a7 7 0 0 0-7 7v1"/>
+          <path d="M8 11v-1a4 4 0 1 1 8 0v2"/>
+          <path d="M6 14v-2a6 6 0 1 1 12 0v2"/>
+          <path d="M10 14v-2a2 2 0 1 1 4 0v3"/>
+          <path d="M8 17c.4 1.7 1.7 3 3.5 3.5M16 17c-.1 1.2-.5 2.3-1.2 3.1"/>
+        </svg>
+        <span><%= t("pwa.unlock.action") %></span>
+      <% end %>
+    <% end %>
+
+    <p class="pwa-unlock-hint"><%= t("pwa.unlock.hint") %></p>
+    <p class="pwa-unlock-errors" data-webauthn-errors hidden role="status"></p>
+
+    <div class="pwa-unlock-divider"></div>
+    <%= link_to t("pwa.unlock.alternative"), new_user_session_path, class: "pwa-unlock-alt" %>
+  </section>
+
+  <p class="pwa-unlock-foot"><%= t("pwa.unlock.footer") %></p>
+</main>

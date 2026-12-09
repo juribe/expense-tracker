@@ -305,6 +305,15 @@ es:
       description: "Actualiza para ver los últimos cambios."
       action: "Actualizar ahora"
       dismiss: "Más tarde"
+    unlock:
+      page_title: "Desbloquear %{app_name}"
+      heading: "¡Hola de nuevo!"
+      message: "Tu sesión expiró por seguridad. Desbloquea %{app_name} para continuar."
+      protected: "Tu cuenta está protegida"
+      action: "Desbloquear con Passkey"
+      hint: "Usa Face ID, huella o el bloqueo de tu dispositivo."
+      alternative: "Usar otro método de acceso"
+      footer: "Tu información financiera permanece protegida."
 
   page:
     titles:

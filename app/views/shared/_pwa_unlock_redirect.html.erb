@@ -1,0 +1,7 @@
+<%# A timed-out session gets one marker. The redirect script only acts in
+    standalone display mode, so regular browsers keep the existing sign-in
+    flow and never see the PWA unlock screen. %>
+<% if flash[:timedout] %>
+  <meta name="pwa-unlock-redirect" content="<%= unlock_path %>">
+  <%= javascript_include_tag "pwa_unlock" %>
+<% end %>

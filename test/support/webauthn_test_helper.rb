@@ -34,7 +34,7 @@ module WebauthnTestHelper
     credential
   end
 
-  def login_with_passkey(user, client: webauthn_client)
+  def login_with_passkey(user, client: webauthn_client, extra_params: {})
     post user_passkey_authentication_options_path
     assert_response :success
 
@@ -46,7 +46,8 @@ module WebauthnTestHelper
       user_handle: webauthn_user_handle(user)
     )
 
-    post user_session_path, params: { public_key_credential: credential.to_json }
+    post user_session_path,
+         params: { public_key_credential: credential.to_json }.merge(extra_params)
     credential
   end
 

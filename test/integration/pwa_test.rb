@@ -113,4 +113,32 @@ class PwaTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-pwa-install-settings]", count: 1
   end
+
+  test "a timed-out session on the public home marks the PWA unlock screen" do
+    create_maglev_site!
+
+    post user_session_path, params: { user: { email: @user.email, password: "password123" } }
+    assert_redirected_to root_path
+
+    travel User.timeout_in + 1.minute do
+      get root_path
+      assert_redirected_to root_path
+      follow_redirect!
+
+      assert_response :success
+      assert_select "meta[name='pwa-unlock-redirect'][content='#{pwa_unlock_path}']"
+      assert_select "script[src*='pwa_unlock']"
+      assert flash[:timedout]
+    end
+  end
+
+  test "the public home does not include the unlock redirect without a timeout" do
+    create_maglev_site!
+
+    get root_path
+
+    assert_response :success
+    assert_select "meta[name='pwa-unlock-redirect']", count: 0
+    assert_select "script[src*='pwa_unlock']", count: 0
+  end
 end

@@ -2679,3 +2679,12 @@ en:
       description: "Update to see the latest changes."
       action: "Update now"
       dismiss: "Later"
+    unlock:
+      page_title: "Unlock %{app_name}"
+      heading: "Welcome back!"
+      message: "Your session expired for security. Unlock %{app_name} to continue."
+      protected: "Your account is protected"
+      action: "Unlock with Passkey"
+      hint: "Use Face ID, fingerprint, or your device lock."
+      alternative: "Use another sign-in method"
+      footer: "Your financial information stays protected."

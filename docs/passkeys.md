@@ -17,6 +17,27 @@ se conserva; las passkeys y el segundo factor son opcionales.
 - Desafíos WebAuthn con caducidad de 5 minutos y protección contra reutilización.
 - Validación de propiedad: cada usuario solo puede listar o eliminar sus propias credenciales.
 
+## Desbloqueo de la PWA instalada
+
+La PWA instalada usa `GET /unlock` (`Pwa::UnlocksController`) como pantalla de
+reautenticación. El flujo es exclusivamente visual y de experiencia:
+
+- Cuando Devise expira la sesión, el layout público o el de acceso renderiza
+  una marca `pwa-unlock-redirect` solo si `flash[:timedout]` está presente.
+- `pwa_unlock.js` comprueba `display-mode: standalone` (y
+  `navigator.standalone` en iOS). Solo entonces redirige a `/unlock`; un
+  navegador convencional conserva el formulario de acceso actual.
+- La pantalla no muestra datos de la cuenta y no concede privilegios. La
+  autenticación sigue siendo una ceremonia WebAuthn válida contra los endpoints
+  existentes (`passkey_authentication_options` y `users/sign_in`).
+- El retorno usa la ubicación guardada por Devise. `Users::SessionsController`
+  acepta únicamente rutas locales, descarta dominios externos y usa el
+  dashboard cuando no hay un destino útil.
+- Los fallos de Passkey desde `/unlock` vuelven a `/unlock` con un mensaje para
+  reintentar. El enlace secundario lleva al acceso tradicional.
+- No se modifica `config.timeout_in` ni se prolonga la sesión por ejecutar la
+  PWA. El challenge sigue teniendo caducidad y protección contra reutilización.
+
 ## Modelo de datos
 
 Migraciones:

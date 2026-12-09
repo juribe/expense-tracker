@@ -34,6 +34,7 @@
 
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= render "shared/pwa_unlock_redirect", unlock_path: main_app.pwa_unlock_path %>
     <%= render "shared/meta_pixel" %>
     <%= render "shared/pwa_head" %>
 

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#eaf2ff">
+    <title><%= yield(:title).presence || t("pwa.unlock.page_title", app_name: AppName.current) %></title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= render "shared/pwa_head" %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag :pwa_unlock, "data-turbo-track": "reload" %>
+    <%= yield :head %>
+  </head>
+
+  <body class="pwa-unlock-body">
+    <%= yield %>
+
+    <%= javascript_include_tag "pwa", defer: true %>
+  </body>
+</html>

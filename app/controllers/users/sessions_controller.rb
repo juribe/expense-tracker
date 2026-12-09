@@ -26,15 +26,17 @@ class Users::SessionsController < Devise::SessionsController
       sign_in(resource_name, resource)
       respond_with resource, location: after_sign_in_path_for(resource)
     else
-      redirect_to new_user_session_path, alert: t("devise.failure.passkey_not_found")
+      redirect_to passkey_failure_path, alert: passkey_failure_message
     end
   rescue JSON::ParserError, TypeError
-    redirect_to new_user_session_path, alert: t("devise.failure.passkey_not_found")
+    redirect_to passkey_failure_path, alert: passkey_failure_message
   end
 
   def after_sign_in_path_for(resource)
     if session[:trial_intent] || session[:pending_payment_option_id]
       plans_path
+    elsif params[:pwa_unlock].present?
+      pwa_unlock_return_path(resource)
     else
       super
     end
@@ -54,6 +56,46 @@ class Users::SessionsController < Devise::SessionsController
     return if user.blank?
 
     redirect_to after_sign_in_path_for(user)
+  end
+
+  # A passkey failure that started from the PWA unlock screen must stay there
+  # so the user can retry without losing the flow.
+  def passkey_failure_path
+    params[:pwa_unlock].present? ? pwa_unlock_path : new_user_session_path
+  end
+
+  def passkey_failure_message
+    message = warden.message
+
+    if message.in?(%i[passkey_not_found passkey_verification_failed webauthn_challenge_expired])
+      t("devise.failure.#{message}")
+    else
+      t("devise.failure.passkey_not_found")
+    end
+  end
+
+  # After a PWA unlock, return to the path that expired. Devise strips external
+  # domains when storing the location; validate it again so a manipulated
+  # session value can never become an open redirect. Root, the unlock screen
+  # itself and the regular sign-in page are not useful destinations.
+  def pwa_unlock_return_path(resource)
+    location = stored_location_for(resource)
+    return dashboard_path unless safe_local_path?(location)
+
+    path = URI.parse(location).path
+    return dashboard_path if path.in?([ "/", pwa_unlock_path, new_user_session_path ])
+
+    location
+  end
+
+  def safe_local_path?(location)
+    return false if location.blank? || location.include?("\\")
+    return false if location.match?(/%(2f|5c)/i) || location.match?(/[[:cntrl:]]/)
+
+    uri = URI.parse(location)
+    uri.scheme.nil? && uri.host.nil? && location.start_with?("/") && !location.start_with?("//")
+  rescue URI::InvalidURIError
+    false
   end
 
   # Credential guessing is the cheapest attack on the app: check the counter

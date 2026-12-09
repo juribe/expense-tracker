@@ -6,6 +6,11 @@ Rails.application.routes.draw do
   get "manifest", to: "pwa/manifests#show", as: :pwa_manifest
   get "service-worker", to: "pwa/service_workers#show", as: :pwa_service_worker
 
+  # Passkey-only reauthentication screen for the installed PWA. Public by
+  # design: it must be reachable after the session expires and never renders
+  # account data.
+  get "unlock", to: "pwa/unlocks#show", as: :pwa_unlock
+
   # MCP endpoint for external AI agents. JSON-RPC over HTTP, stateless:
   # the Bearer token (not a request argument) identifies the user.
   post "mcp", to: "mcp/endpoint#create", as: :mcp_endpoint

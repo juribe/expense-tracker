@@ -10,6 +10,7 @@
     <meta name="theme-color" content="#eaf2ff">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= render "shared/pwa_unlock_redirect", unlock_path: pwa_unlock_path %>
     <%= render "shared/meta_pixel" %>
 
     <%= yield :head %>
