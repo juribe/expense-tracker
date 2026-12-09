@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "app/controllers/users/registrations_controller.rb": {
-    "mtime": 1796161923.3346355,
-    "seen": 1796162334.807598,
-    "ast_hash": "e8548ef7222bd7421667ba6a44ea6c94",
+    "mtime": 1796774633.26007,
+    "seen": 1796775302.922762,
+    "ast_hash": "da6e624fbb57347f6c0a5cbd63b3696f",
     "semantic_hash": ""
   },
   "app/helpers/application_helper.rb": {
@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "app/models/user.rb": {
-    "mtime": 1795965986.2353163,
-    "seen": 1795967203.996351,
-    "ast_hash": "5c8a6dae4eeec90542daf84135116c19",
+    "mtime": 1796774654.2783284,
+    "seen": 1796775302.93155,
+    "ast_hash": "9fee37d0182c2d45e105dbb3b26c9930",
     "semantic_hash": ""
   },
   "app/services/ai/statement_extractor.rb": {
@@ -570,9 +570,9 @@
     "semantic_hash": "37121f2e5f9ecb933fc1babcf03043a1"
   },
   "db/schema.rb": {
-    "mtime": 1796770265.6909919,
-    "seen": 1796771683.161868,
-    "ast_hash": "fb9c3c4c475efa89f48628eae70bd8fb",
+    "mtime": 1796774697.6940963,
+    "seen": 1796775302.9548428,
+    "ast_hash": "499fb3ba7c42ba01c0af87bec7c47835",
     "semantic_hash": ""
   },
   "db/seed_data/financial_catalog_seeder.rb": {
@@ -1020,15 +1020,15 @@
     "semantic_hash": ""
   },
   "config/locales/en.yml": {
-    "mtime": 1796163157.8351614,
-    "seen": 1796164310.223854,
-    "ast_hash": "90abf1afa63e7f54b83c1c5db92a481a",
+    "mtime": 1796774936.649762,
+    "seen": 1796775302.990656,
+    "ast_hash": "9ec7d0cd6d4fc5bf5c919fc85114d223",
     "semantic_hash": ""
   },
   "config/locales/es.yml": {
-    "mtime": 1796770633.0811646,
-    "seen": 1796771683.197241,
-    "ast_hash": "c866c0fe153b204de902b8ccef3f95fe",
+    "mtime": 1796774931.6798358,
+    "seen": 1796775302.990658,
+    "ast_hash": "dceb16c6abb6f05fcaf173eb27fd9c3e",
     "semantic_hash": ""
   },
   "config/queue.yml": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": "e496195eff725be31c96c856982de36f"
   },
   "db/seed_data/financial_institutions.yml": {
-    "mtime": 1796772808.1441605,
-    "seen": 1796773104.250624,
+    "mtime": 1796775225.1861253,
+    "seen": 1796775302.990819,
     "ast_hash": "e45792175dfd470a736fac899f79dd8d",
     "semantic_hash": ""
   },
@@ -4428,9 +4428,9 @@
     "semantic_hash": ""
   },
   "app/services/dashboard/position_snapshot.rb": {
-    "mtime": 1795452934.339328,
-    "seen": 1795462565.6582952,
-    "ast_hash": "66ce5e208d1c0e2adeaf59e80fe928b2",
+    "mtime": 1796773625.9617016,
+    "seen": 1796775302.934269,
+    "ast_hash": "d6b1f149f0e8f64f01efede968d29cc9",
     "semantic_hash": ""
   },
   "app/services/transfers/quick_actions.rb": {
@@ -4440,9 +4440,9 @@
     "semantic_hash": ""
   },
   "test/services/dashboard/position_snapshot_test.rb": {
-    "mtime": 1793492501.848256,
-    "seen": 1793492827.8597069,
-    "ast_hash": "f31748a64cfc6404d555f8ada558a331",
+    "mtime": 1796773609.9436958,
+    "seen": 1796775302.977216,
+    "ast_hash": "cb6d6f9a3454c32b620f815630032193",
     "semantic_hash": ""
   },
   "test/services/transfers/quick_actions_test.rb": {
@@ -4998,15 +4998,15 @@
     "semantic_hash": ""
   },
   "test/controllers/users/registrations_controller_test.rb": {
-    "mtime": 1796162503.743741,
-    "seen": 1796162598.517693,
-    "ast_hash": "1b0d9e7c36837596f10a5f7394d814fb",
+    "mtime": 1796774308.6729622,
+    "seen": 1796775302.9684658,
+    "ast_hash": "f8760c17b4026a9aef0f6145ffb4ec30",
     "semantic_hash": ""
   },
   "test/models/user_test.rb": {
-    "mtime": 1794489936.5829804,
-    "seen": 1794490167.657037,
-    "ast_hash": "c1ee92cb3a5a74c679e74f04f3c52d20",
+    "mtime": 1796774724.483243,
+    "seen": 1796775302.9753852,
+    "ast_hash": "1ec017ea47c01c75e71d0576af36f04f",
     "semantic_hash": ""
   },
   "app/controllers/test_support/confirmations_controller.rb": {
@@ -5034,9 +5034,9 @@
     "semantic_hash": ""
   },
   "app/services/dashboard/onboarding.rb": {
-    "mtime": 1796771693.1555548,
-    "seen": 1796771733.5892942,
-    "ast_hash": "db6d656f08a0847447974248e0ab5585",
+    "mtime": 1796773833.3441014,
+    "seen": 1796775302.9342668,
+    "ast_hash": "3b2f2041843f67495e1bdd54b9ea9996",
     "semantic_hash": ""
   },
   "db/migrate/20261024130000_create_onboarding_progresses.rb": {
@@ -10554,15 +10554,15 @@
     "semantic_hash": ""
   },
   "app/controllers/admin/users_controller.rb": {
-    "mtime": 1795119085.1072457,
-    "seen": 1795119605.76513,
-    "ast_hash": "c9edc4f2840de07618cd84ae3a433c0a",
+    "mtime": 1796774660.4720626,
+    "seen": 1796775302.9190001,
+    "ast_hash": "49bd655d7b8c9852413d23ebb80377f4",
     "semantic_hash": ""
   },
   "test/controllers/admin/users_controller_test.rb": {
-    "mtime": 1795119825.0396283,
-    "seen": 1795120037.1717188,
-    "ast_hash": "df3dd9ca9ea58200ca133923906398f6",
+    "mtime": 1796774946.6943724,
+    "seen": 1796775302.965235,
+    "ast_hash": "4decaa9c3fcfae7a222d76b9733e500d",
     "semantic_hash": ""
   },
   "test/system/admin_users_bulk_delete_test.rb": {
@@ -10668,9 +10668,9 @@
     "semantic_hash": ""
   },
   "test/controllers/dashboard_money_tracking_test.rb": {
-    "mtime": 1796772142.785108,
-    "seen": 1796772238.7628758,
-    "ast_hash": "62a162bfb0ac35a69280b158a87f69b8",
+    "mtime": 1796773607.2736156,
+    "seen": 1796775302.9656699,
+    "ast_hash": "2f78f2db9d90124c2e075005ddd33241",
     "semantic_hash": ""
   },
   "test/controllers/expenses_money_tracking_test.rb": {
@@ -11034,9 +11034,27 @@
     "semantic_hash": ""
   },
   "test/system/simple_initial_balance_test.rb": {
-    "mtime": 1796770654.1316135,
-    "seen": 1796771683.1943061,
-    "ast_hash": "277e13de5d33c44a28bd2b9c520a44a5",
+    "mtime": 1796773265.5726264,
+    "seen": 1796775302.987796,
+    "ast_hash": "3d6b7ba912148ac48ae8199eda5f5c18",
+    "semantic_hash": ""
+  },
+  "app/models/signup_attribution.rb": {
+    "mtime": 1796774615.578062,
+    "seen": 1796775302.931214,
+    "ast_hash": "74829b17a35cded66176775776ce6372",
+    "semantic_hash": ""
+  },
+  "db/migrate/20261208140000_add_signup_attribution_to_users.rb": {
+    "mtime": 1796774594.9828725,
+    "seen": 1796775302.9548001,
+    "ast_hash": "941a38774f4b64aa8f2a456b0959d6d4",
+    "semantic_hash": ""
+  },
+  "test/models/signup_attribution_test.rb": {
+    "mtime": 1796774484.5046866,
+    "seen": 1796775302.974708,
+    "ast_hash": "d52d9ce1b0ced7ffe9b002a7e8bae2f6",
     "semantic_hash": ""
   }
 }
