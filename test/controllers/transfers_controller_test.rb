@@ -503,6 +503,27 @@ class TransfersControllerTest < ActionDispatch::IntegrationTest
     refute_includes values, card.id.to_s, "paying a debt is not a plain quick transfer"
   end
 
+  test "GET /transfers/quick_new does not offer a deleted General account as destination" do
+    general = @user.money_sources.create!(name: "General", kind: "account", general: true)
+    general.soft_delete!
+
+    get quick_new_transfers_path(from_source_id: @savings.id, mode: "transfer")
+
+    assert_response :success
+    values = css_select("select[name='transfer[to_source_id]'] option").map { |o| o["value"] }
+    refute_includes values, general.id.to_s, "a deleted account must not be selectable"
+  end
+
+  test "GET /transfers/quick_new offers the General account converted from simple" do
+    general = @user.money_sources.create!(name: "General", kind: "account", general: true)
+
+    get quick_new_transfers_path(from_source_id: @savings.id, mode: "transfer")
+
+    assert_response :success
+    values = css_select("select[name='transfer[to_source_id]'] option").map { |o| o["value"] }
+    assert_includes values, general.id.to_s
+  end
+
   test "GET /transfers/quick_new from cash renders the deposit variant of transfer" do
     cash = @user.money_sources.create!(name: "Efectivo", kind: "cash", starting_balance: 100)
 

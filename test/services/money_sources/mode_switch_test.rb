@@ -59,7 +59,7 @@ module MoneySources
       assert_nil user.default_money_source_id
     end
 
-    test "switching back to simple reuses the archived General" do
+    test "switching back to simple creates a fresh General when the previous one was deleted" do
       user = User.create!(name: "Archived General", email: "archived_general_#{SecureRandom.hex(4)}@example.com",
                           password: "password123")
       general = MoneySources::General.ensure_for(user)
@@ -71,9 +71,11 @@ module MoneySources
 
       assert result.success?
       restored = user.reload.general_money_source
-      assert_equal general.id, restored.id
+      refute_equal general.id, restored.id
       refute restored.soft_deleted?
       assert_equal "general", restored.kind
+      assert general.reload.soft_deleted?
+      assert_equal general.id, expense.reload.money_source_id
       assert Expense.exists?(expense.id)
     end
 

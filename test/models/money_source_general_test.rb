@@ -61,9 +61,10 @@ class MoneySourceGeneralTest < ActiveSupport::TestCase
     assert Expense.exists?(expense.id)
 
     restored = MoneySources::General.ensure_for_simple(@user)
-    assert_equal general.id, restored.id
+    refute_equal general.id, restored.id
     refute restored.soft_deleted?
     assert restored.general?
+    assert archived.reload.soft_deleted?
   end
 
   test "an archived General does not block creating a new active one" do
