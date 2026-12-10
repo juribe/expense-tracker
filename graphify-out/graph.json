@@ -38876,7 +38876,7 @@
       "file_type": "code",
       "norm_label": ".simple_user_with_movements()",
       "source_file": "test/services/money_sources/mode_switch_test.rb",
-      "source_location": "L153"
+      "source_location": "L155"
     },
     {
       "id": "test_models_user_webauthn_test_userwebauthntest_create_credential",
@@ -39176,7 +39176,7 @@
       "file_type": "code",
       "norm_label": ".equal_model?()",
       "source_file": "test/models/money_source_general_test.rb",
-      "source_location": "L109"
+      "source_location": "L110"
     },
     {
       "id": "app_lib_mcp_presenters_category_presenter_mcp_presenters_categorypresenter_as_json",
@@ -40508,7 +40508,7 @@
       "file_type": "code",
       "norm_label": "adopt()",
       "source_file": "app/services/money_sources/general.rb",
-      "source_location": "L64"
+      "source_location": "L54"
     },
     {
       "id": "app_services_money_sources_general_create_for",
@@ -40520,7 +40520,7 @@
       "file_type": "code",
       "norm_label": "create_for()",
       "source_file": "app/services/money_sources/general.rb",
-      "source_location": "L52"
+      "source_location": "L42"
     },
     {
       "id": "app_services_money_sources_general_ensure_for",
@@ -47276,7 +47276,7 @@
       "file_type": "code",
       "norm_label": ".require_simple_money_tracking()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L526"
+      "source_location": "L517"
     },
     {
       "id": "app_controllers_recurring_templates_controller_recurringtemplatescontroller_category_kind",
@@ -74684,7 +74684,7 @@
       "file_type": "code",
       "norm_label": ".load_pocket_list_context()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L411"
+      "source_location": "L402"
     },
     {
       "id": "app_models_goal_allocation_goalallocation_contribution_pred",
@@ -76172,7 +76172,7 @@
       "file_type": "code",
       "norm_label": ".build_bank_groups()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L462"
+      "source_location": "L453"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_classify_subjects",
@@ -76184,7 +76184,7 @@
       "file_type": "code",
       "norm_label": ".classify_subjects()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L522"
+      "source_location": "L513"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_create",
@@ -76196,7 +76196,7 @@
       "file_type": "code",
       "norm_label": ".create()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L316"
+      "source_location": "L307"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_destroy",
@@ -76208,7 +76208,7 @@
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L343"
+      "source_location": "L334"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_destroy_recognition",
@@ -76220,7 +76220,7 @@
       "file_type": "code",
       "norm_label": ".destroy_recognition()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L298"
+      "source_location": "L289"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_dismissed_suggestions",
@@ -76232,7 +76232,7 @@
       "file_type": "code",
       "norm_label": ".dismissed_suggestions()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L498"
+      "source_location": "L489"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_edit",
@@ -76244,7 +76244,7 @@
       "file_type": "code",
       "norm_label": ".edit()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L312"
+      "source_location": "L303"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_group_cash_or_unbanked_pred",
@@ -76256,7 +76256,7 @@
       "file_type": "code",
       "norm_label": ".group_cash_or_unbanked?()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L481"
+      "source_location": "L472"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_group_key_for_source",
@@ -76268,7 +76268,7 @@
       "file_type": "code",
       "norm_label": ".group_key_for_source()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L485"
+      "source_location": "L476"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_guided_recognition_payload",
@@ -76280,7 +76280,7 @@
       "file_type": "code",
       "norm_label": ".guided_recognition_payload()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L570"
+      "source_location": "L561"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_index",
@@ -76304,7 +76304,7 @@
       "file_type": "code",
       "norm_label": ".index_template()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L398"
+      "source_location": "L389"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_kind_index_path",
@@ -76316,7 +76316,7 @@
       "file_type": "code",
       "norm_label": ".kind_index_path()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L492"
+      "source_location": "L483"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_load_loan_interest_context",
@@ -76328,7 +76328,7 @@
       "file_type": "code",
       "norm_label": ".load_loan_interest_context()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L367"
+      "source_location": "L358"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_money_source_params",
@@ -76340,7 +76340,7 @@
       "file_type": "code",
       "norm_label": ".money_source_params()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L536"
+      "source_location": "L527"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_my_money",
@@ -76352,7 +76352,7 @@
       "file_type": "code",
       "norm_label": ".my_money()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L89"
+      "source_location": "L80"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_new",
@@ -76364,7 +76364,7 @@
       "file_type": "code",
       "norm_label": ".new()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L305"
+      "source_location": "L296"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_normalize_money_params_bang",
@@ -76376,7 +76376,7 @@
       "file_type": "code",
       "norm_label": ".normalize_money_params!()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L556"
+      "source_location": "L547"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_not_found",
@@ -76388,7 +76388,7 @@
       "file_type": "code",
       "norm_label": ".not_found()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L578"
+      "source_location": "L569"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_parse_bank_balance",
@@ -76400,7 +76400,7 @@
       "file_type": "code",
       "norm_label": ".parse_bank_balance()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L389"
+      "source_location": "L380"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_persist_pending_suggestions",
@@ -76412,7 +76412,7 @@
       "file_type": "code",
       "norm_label": ".persist_pending_suggestions()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L446"
+      "source_location": "L437"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_recognition",
@@ -76424,7 +76424,7 @@
       "file_type": "code",
       "norm_label": ".recognition()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L105"
+      "source_location": "L96"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_recognition_payload",
@@ -76436,7 +76436,7 @@
       "file_type": "code",
       "norm_label": ".recognition_payload()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L504"
+      "source_location": "L495"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_set_money_source",
@@ -76448,7 +76448,7 @@
       "file_type": "code",
       "norm_label": ".set_money_source()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L532"
+      "source_location": "L523"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_show",
@@ -76460,7 +76460,7 @@
       "file_type": "code",
       "norm_label": ".show()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L75"
+      "source_location": "L66"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_sweep_group_bank_suggestions",
@@ -76472,7 +76472,7 @@
       "file_type": "code",
       "norm_label": ".sweep_group_bank_suggestions()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L258"
+      "source_location": "L249"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_toggle_active",
@@ -76484,7 +76484,7 @@
       "file_type": "code",
       "norm_label": ".toggle_active()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L357"
+      "source_location": "L348"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_update",
@@ -76496,7 +76496,7 @@
       "file_type": "code",
       "norm_label": ".update()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L328"
+      "source_location": "L319"
     },
     {
       "id": "app_controllers_money_sources_controller_moneysourcescontroller_update_recognition",
@@ -76508,7 +76508,7 @@
       "file_type": "code",
       "norm_label": ".update_recognition()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L182"
+      "source_location": "L173"
     },
     {
       "id": "app_services_source_recognition_value_classifier_sourcerecognition_valueclassifier_subjects",
@@ -76532,7 +76532,7 @@
       "file_type": "code",
       "norm_label": ".allocated_amount()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L209"
+      "source_location": "L195"
     },
     {
       "id": "app_models_money_source_moneysource_assign_institution_ref",
@@ -76544,7 +76544,7 @@
       "file_type": "code",
       "norm_label": ".assign_institution_ref()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L443"
+      "source_location": "L429"
     },
     {
       "id": "app_models_money_source_moneysource_available_credit",
@@ -76556,7 +76556,7 @@
       "file_type": "code",
       "norm_label": ".available_credit()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L319"
+      "source_location": "L305"
     },
     {
       "id": "app_models_money_source_moneysource_balance",
@@ -76568,7 +76568,7 @@
       "file_type": "code",
       "norm_label": ".balance()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L153"
+      "source_location": "L139"
     },
     {
       "id": "app_models_money_source_moneysource_balance_guard_source",
@@ -76580,7 +76580,7 @@
       "file_type": "code",
       "norm_label": ".balance_guard_source()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L236"
+      "source_location": "L222"
     },
     {
       "id": "app_models_money_source_moneysource_balance_guarded_pred",
@@ -76592,7 +76592,7 @@
       "file_type": "code",
       "norm_label": ".balance_guarded?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L229"
+      "source_location": "L215"
     },
     {
       "id": "app_models_money_source_moneysource_balance_label",
@@ -76604,7 +76604,7 @@
       "file_type": "code",
       "norm_label": ".balance_label()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L405"
+      "source_location": "L391"
     },
     {
       "id": "app_models_money_source_moneysource_cash_pred",
@@ -76616,7 +76616,7 @@
       "file_type": "code",
       "norm_label": ".cash?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L173"
+      "source_location": "L159"
     },
     {
       "id": "app_models_money_source_moneysource_convertible_to_general_pred",
@@ -76628,7 +76628,7 @@
       "file_type": "code",
       "norm_label": ".convertible_to_general?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L200"
+      "source_location": "L186"
     },
     {
       "id": "app_models_money_source_moneysource_credit_account_pred",
@@ -76640,7 +76640,7 @@
       "file_type": "code",
       "norm_label": ".credit_account?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L294"
+      "source_location": "L280"
     },
     {
       "id": "app_models_money_source_moneysource_credit_limit",
@@ -76652,7 +76652,7 @@
       "file_type": "code",
       "norm_label": ".credit_limit()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L315"
+      "source_location": "L301"
     },
     {
       "id": "app_models_money_source_moneysource_credit_utilization",
@@ -76664,7 +76664,7 @@
       "file_type": "code",
       "norm_label": ".credit_utilization()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L325"
+      "source_location": "L311"
     },
     {
       "id": "app_models_money_source_moneysource_debit_card_pred",
@@ -76676,7 +76676,7 @@
       "file_type": "code",
       "norm_label": ".debit_card?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L169"
+      "source_location": "L155"
     },
     {
       "id": "app_models_money_source_moneysource_disable_gmf_exemption_bang",
@@ -76688,7 +76688,7 @@
       "file_type": "code",
       "norm_label": ".disable_gmf_exemption!()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L290"
+      "source_location": "L276"
     },
     {
       "id": "app_models_money_source_moneysource_enable_gmf_exemption_bang",
@@ -76700,7 +76700,7 @@
       "file_type": "code",
       "norm_label": ".enable_gmf_exemption!()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L280"
+      "source_location": "L266"
     },
     {
       "id": "app_models_money_source_moneysource_ensure_recognition",
@@ -76712,7 +76712,7 @@
       "file_type": "code",
       "norm_label": ".ensure_recognition()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L504"
+      "source_location": "L490"
     },
     {
       "id": "app_models_money_source_moneysource_general_pred",
@@ -76724,7 +76724,7 @@
       "file_type": "code",
       "norm_label": ".general?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L181"
+      "source_location": "L167"
     },
     {
       "id": "app_models_money_source_moneysource_gmf_exempt_only_for_eligible_accounts",
@@ -76736,7 +76736,7 @@
       "file_type": "code",
       "norm_label": ".gmf_exempt_only_for_eligible_accounts()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L538"
+      "source_location": "L524"
     },
     {
       "id": "app_models_money_source_moneysource_init_cached_balance_from_starting_balance",
@@ -76748,7 +76748,7 @@
       "file_type": "code",
       "norm_label": ".init_cached_balance_from_starting_balance()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L575"
+      "source_location": "L561"
     },
     {
       "id": "app_models_money_source_moneysource_institution_belongs_to_owner",
@@ -76760,7 +76760,7 @@
       "file_type": "code",
       "norm_label": ".institution_belongs_to_owner()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L553"
+      "source_location": "L539"
     },
     {
       "id": "app_models_money_source_moneysource_institution_name",
@@ -76772,7 +76772,7 @@
       "file_type": "code",
       "norm_label": ".institution_name()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L431"
+      "source_location": "L417"
     },
     {
       "id": "app_models_money_source_moneysource_institution_token",
@@ -76784,7 +76784,7 @@
       "file_type": "code",
       "norm_label": ".institution_token()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L511"
+      "source_location": "L497"
     },
     {
       "id": "app_models_money_source_moneysource_mark_starting_balance_configured",
@@ -76796,7 +76796,7 @@
       "file_type": "code",
       "norm_label": ".mark_starting_balance_configured()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L583"
+      "source_location": "L569"
     },
     {
       "id": "app_models_money_source_moneysource_normalize_identifier_to_last_four",
@@ -76808,7 +76808,7 @@
       "file_type": "code",
       "norm_label": ".normalize_identifier_to_last_four()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L597"
+      "source_location": "L583"
     },
     {
       "id": "app_models_money_source_moneysource_normalize_kind",
@@ -76820,7 +76820,7 @@
       "file_type": "code",
       "norm_label": ".normalize_kind()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L587"
+      "source_location": "L573"
     },
     {
       "id": "app_models_money_source_moneysource_normalize_sub_kind",
@@ -76832,7 +76832,7 @@
       "file_type": "code",
       "norm_label": ".normalize_sub_kind()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L591"
+      "source_location": "L577"
     },
     {
       "id": "app_models_money_source_moneysource_parent_belongs_to_user",
@@ -76844,7 +76844,7 @@
       "file_type": "code",
       "norm_label": ".parent_belongs_to_user()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L562"
+      "source_location": "L548"
     },
     {
       "id": "app_models_money_source_moneysource_parent_must_not_be_self",
@@ -76856,7 +76856,7 @@
       "file_type": "code",
       "norm_label": ".parent_must_not_be_self()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L569"
+      "source_location": "L555"
     },
     {
       "id": "app_models_money_source_moneysource_payment_source_pred",
@@ -76868,7 +76868,7 @@
       "file_type": "code",
       "norm_label": ".payment_source?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L223"
+      "source_location": "L209"
     },
     {
       "id": "app_models_money_source_moneysource_pocket_pred",
@@ -76880,7 +76880,7 @@
       "file_type": "code",
       "norm_label": ".pocket?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L177"
+      "source_location": "L163"
     },
     {
       "id": "app_models_money_source_moneysource_recognition_configured_pred",
@@ -76892,7 +76892,7 @@
       "file_type": "code",
       "norm_label": ".recognition_configured?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L476"
+      "source_location": "L462"
     },
     {
       "id": "app_models_money_source_moneysource_remaining_installments",
@@ -76904,7 +76904,7 @@
       "file_type": "code",
       "norm_label": ".remaining_installments()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L393"
+      "source_location": "L379"
     },
     {
       "id": "app_models_money_source_moneysource_repayment_progress",
@@ -76916,7 +76916,7 @@
       "file_type": "code",
       "norm_label": ".repayment_progress()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L399"
+      "source_location": "L385"
     },
     {
       "id": "app_models_money_source_moneysource_soft_delete_bang",
@@ -76928,7 +76928,7 @@
       "file_type": "code",
       "norm_label": ".soft_delete!()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L192"
+      "source_location": "L178"
     },
     {
       "id": "app_models_money_source_moneysource_soft_deleted_pred",
@@ -76940,7 +76940,7 @@
       "file_type": "code",
       "norm_label": ".soft_deleted?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L185"
+      "source_location": "L171"
     },
     {
       "id": "app_models_money_source_moneysource_sync_cached_balance_with_starting_balance",
@@ -76952,7 +76952,7 @@
       "file_type": "code",
       "norm_label": ".sync_cached_balance_with_starting_balance()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L579"
+      "source_location": "L565"
     },
     {
       "id": "app_models_money_source_moneysource_sync_gmf_exempt_uniqueness",
@@ -76964,7 +76964,7 @@
       "file_type": "code",
       "norm_label": ".sync_gmf_exempt_uniqueness()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L530"
+      "source_location": "L516"
     },
     {
       "id": "app_models_money_source_moneysource_transactions_amount_sum",
@@ -76976,7 +76976,7 @@
       "file_type": "code",
       "norm_label": ".transactions_amount_sum()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L157"
+      "source_location": "L143"
     },
     {
       "id": "app_models_money_source_moneysource_unallocated_amount",
@@ -76988,7 +76988,7 @@
       "file_type": "code",
       "norm_label": ".unallocated_amount()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L215"
+      "source_location": "L201"
     },
     {
       "id": "app_controllers_email_sources_controller_emailsourcescontroller_index",
@@ -86504,7 +86504,7 @@
       "file_type": "code",
       "norm_label": ".reset_adjustment()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L164"
+      "source_location": "L155"
     },
     {
       "id": "app_services_money_sources_balance_adjust_adjust_loan",
@@ -90740,7 +90740,7 @@
       "file_type": "code",
       "norm_label": ".debt_payment_target?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L265"
+      "source_location": "L251"
     },
     {
       "id": "app_models_money_source_moneysource_debt_pred",
@@ -90752,7 +90752,7 @@
       "file_type": "code",
       "norm_label": ".debt?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L269"
+      "source_location": "L255"
     },
     {
       "id": "app_models_money_source_moneysource_estimated_accrued_interest",
@@ -90764,7 +90764,7 @@
       "file_type": "code",
       "norm_label": ".estimated_accrued_interest()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L378"
+      "source_location": "L364"
     },
     {
       "id": "app_models_money_source_moneysource_estimated_total_balance",
@@ -90776,7 +90776,7 @@
       "file_type": "code",
       "norm_label": ".estimated_total_balance()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L384"
+      "source_location": "L370"
     },
     {
       "id": "app_models_money_source_moneysource_funding_source_pred",
@@ -90788,7 +90788,7 @@
       "file_type": "code",
       "norm_label": ".funding_source?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L251"
+      "source_location": "L237"
     },
     {
       "id": "app_models_money_source_moneysource_interest_calculation_enabled_pred",
@@ -90800,7 +90800,7 @@
       "file_type": "code",
       "norm_label": ".interest_calculation_enabled?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L389"
+      "source_location": "L375"
     },
     {
       "id": "app_models_money_source_moneysource_interest_paid_in_current_cycle_pred",
@@ -90812,7 +90812,7 @@
       "file_type": "code",
       "norm_label": ".interest_paid_in_current_cycle?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L520"
+      "source_location": "L506"
     },
     {
       "id": "app_models_money_source_moneysource_loan_interest_estimate",
@@ -90824,7 +90824,7 @@
       "file_type": "code",
       "norm_label": ".loan_interest_estimate()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L341"
+      "source_location": "L327"
     },
     {
       "id": "app_models_money_source_moneysource_loan_pred",
@@ -90836,7 +90836,7 @@
       "file_type": "code",
       "norm_label": ".loan?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L165"
+      "source_location": "L151"
     },
     {
       "id": "app_models_money_source_moneysource_negative_balance_warning_pred",
@@ -90848,7 +90848,7 @@
       "file_type": "code",
       "norm_label": ".negative_balance_warning?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L244"
+      "source_location": "L230"
     },
     {
       "id": "app_models_money_source_moneysource_outstanding_balance",
@@ -90860,7 +90860,7 @@
       "file_type": "code",
       "norm_label": ".outstanding_balance()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L309"
+      "source_location": "L295"
     },
     {
       "id": "app_models_money_source_moneysource_revolving_pred",
@@ -90872,7 +90872,7 @@
       "file_type": "code",
       "norm_label": ".revolving?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L259"
+      "source_location": "L245"
     },
     {
       "id": "app_models_money_source_moneysource_used_credit",
@@ -90884,7 +90884,7 @@
       "file_type": "code",
       "norm_label": ".used_credit()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L302"
+      "source_location": "L288"
     },
     {
       "id": "app_controllers_help_center_ratings_controller_helpcenter_ratingscontroller_create",
@@ -93068,7 +93068,7 @@
       "file_type": "code",
       "norm_label": ".payment_origins()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L117"
+      "source_location": "L103"
     },
     {
       "id": "app_services_expense_candidates_bulk_confirm_expensecandidates_bulkconfirm_call",
@@ -105680,7 +105680,7 @@
       "file_type": "code",
       "norm_label": ".credit_card?()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L161"
+      "source_location": "L147"
     },
     {
       "id": "app_models_money_source_moneysource_display_name",
@@ -105692,7 +105692,7 @@
       "file_type": "code",
       "norm_label": ".display_name()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L417"
+      "source_location": "L403"
     },
     {
       "id": "app_models_money_source_moneysource_institution_aliases",
@@ -105704,7 +105704,7 @@
       "file_type": "code",
       "norm_label": ".institution_aliases()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L461"
+      "source_location": "L447"
     },
     {
       "id": "app_models_money_source_moneysource_institution_pred",
@@ -105728,7 +105728,7 @@
       "file_type": "code",
       "norm_label": ".institution_ref()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L439"
+      "source_location": "L425"
     },
     {
       "id": "app_models_money_source_moneysource_last_four",
@@ -105740,7 +105740,7 @@
       "file_type": "code",
       "norm_label": ".last_four()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L493"
+      "source_location": "L479"
     },
     {
       "id": "app_models_money_source_moneysource_last_four_from",
@@ -105752,7 +105752,7 @@
       "file_type": "code",
       "norm_label": ".last_four_from()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L483"
+      "source_location": "L469"
     },
     {
       "id": "app_models_money_source_moneysource_sync_institution_cached_name",
@@ -105764,7 +105764,7 @@
       "file_type": "code",
       "norm_label": ".sync_institution_cached_name()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L546"
+      "source_location": "L532"
     },
     {
       "id": "app_services_source_recognition_guided_wizard_sourcerecognition_guidedwizard_resolve_last_four",
@@ -108884,7 +108884,7 @@
       "file_type": "code",
       "norm_label": ".classify_senders()",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L516"
+      "source_location": "L507"
     },
     {
       "id": "app_services_source_recognition_value_classifier_sourcerecognition_valueclassifier_domain_pred",
@@ -113204,7 +113204,7 @@
       "file_type": "code",
       "norm_label": ".gmf_exempt_for()",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L274"
+      "source_location": "L260"
     },
     {
       "id": "app_services_financial_setups_completer_financialsetups_completer_assign_gmf_exempt",
@@ -177615,7 +177615,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L464",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -177627,7 +177627,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L478",
+      "source_location": "L469",
       "weight": 1.0
     },
     {
@@ -177639,7 +177639,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L517",
+      "source_location": "L508",
       "weight": 1.0
     },
     {
@@ -177651,7 +177651,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L523",
+      "source_location": "L514",
       "weight": 1.0
     },
     {
@@ -177663,7 +177663,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L321",
+      "source_location": "L312",
       "weight": 1.0
     },
     {
@@ -177675,7 +177675,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L345",
+      "source_location": "L336",
       "weight": 1.0
     },
     {
@@ -177687,7 +177687,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L300",
+      "source_location": "L291",
       "weight": 1.0
     },
     {
@@ -177699,7 +177699,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L300",
+      "source_location": "L291",
       "weight": 1.0
     },
     {
@@ -177711,7 +177711,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L486",
+      "source_location": "L477",
       "weight": 1.0
     },
     {
@@ -177723,7 +177723,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L373",
+      "source_location": "L364",
       "weight": 1.0
     },
     {
@@ -177735,7 +177735,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L414",
+      "source_location": "L405",
       "weight": 1.0
     },
     {
@@ -177747,7 +177747,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L415",
+      "source_location": "L406",
       "weight": 1.0
     },
     {
@@ -177759,7 +177759,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L416",
+      "source_location": "L407",
       "weight": 1.0
     },
     {
@@ -177771,7 +177771,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L550",
+      "source_location": "L541",
       "weight": 1.0
     },
     {
@@ -177783,7 +177783,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L557",
+      "source_location": "L548",
       "weight": 1.0
     },
     {
@@ -177795,7 +177795,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L390",
+      "source_location": "L381",
       "weight": 1.0
     },
     {
@@ -177807,7 +177807,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L448",
+      "source_location": "L439",
       "weight": 1.0
     },
     {
@@ -177819,7 +177819,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L113",
+      "source_location": "L104",
       "weight": 1.0
     },
     {
@@ -177831,7 +177831,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L120",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -177843,7 +177843,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L122",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -177855,7 +177855,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L124",
+      "source_location": "L115",
       "weight": 1.0
     },
     {
@@ -177867,7 +177867,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L125",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -177879,7 +177879,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L129",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -177891,7 +177891,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L141",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -177903,7 +177903,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L166",
+      "source_location": "L157",
       "weight": 1.0
     },
     {
@@ -177915,7 +177915,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L259",
+      "source_location": "L250",
       "weight": 1.0
     },
     {
@@ -177927,7 +177927,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L274",
+      "source_location": "L265",
       "weight": 1.0
     },
     {
@@ -177939,7 +177939,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L280",
+      "source_location": "L271",
       "weight": 1.0
     },
     {
@@ -177951,7 +177951,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L293",
+      "source_location": "L284",
       "weight": 1.0
     },
     {
@@ -177963,7 +177963,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L359",
+      "source_location": "L350",
       "weight": 1.0
     },
     {
@@ -177975,7 +177975,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L336",
+      "source_location": "L327",
       "weight": 1.0
     },
     {
@@ -177987,7 +177987,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L190",
+      "source_location": "L181",
       "weight": 1.0
     },
     {
@@ -177999,7 +177999,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L195",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -178011,7 +178011,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L202",
+      "source_location": "L193",
       "weight": 1.0
     },
     {
@@ -178023,7 +178023,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L210",
+      "source_location": "L201",
       "weight": 1.0
     },
     {
@@ -178035,7 +178035,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L218",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -178047,7 +178047,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L223",
+      "source_location": "L214",
       "weight": 1.0
     },
     {
@@ -178059,7 +178059,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L234",
+      "source_location": "L225",
       "weight": 1.0
     },
     {
@@ -178071,7 +178071,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L234",
+      "source_location": "L225",
       "weight": 1.0
     },
     {
@@ -185415,7 +185415,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L210",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -185427,7 +185427,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L445",
+      "source_location": "L431",
       "weight": 1.0
     },
     {
@@ -185439,7 +185439,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L237",
+      "source_location": "L223",
       "weight": 1.0
     },
     {
@@ -185451,7 +185451,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L406",
+      "source_location": "L392",
       "weight": 1.0
     },
     {
@@ -185463,7 +185463,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L201",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -185475,7 +185475,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L201",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -185487,7 +185487,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L266",
+      "source_location": "L252",
       "weight": 1.0
     },
     {
@@ -185499,7 +185499,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L270",
+      "source_location": "L256",
       "weight": 1.0
     },
     {
@@ -185511,7 +185511,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L270",
+      "source_location": "L256",
       "weight": 1.0
     },
     {
@@ -185523,7 +185523,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L423",
+      "source_location": "L409",
       "weight": 1.0
     },
     {
@@ -185535,7 +185535,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L379",
+      "source_location": "L365",
       "weight": 1.0
     },
     {
@@ -185547,7 +185547,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L385",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -185559,7 +185559,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L252",
+      "source_location": "L238",
       "weight": 1.0
     },
     {
@@ -185571,7 +185571,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L463",
+      "source_location": "L449",
       "weight": 1.0
     },
     {
@@ -185583,7 +185583,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L466",
+      "source_location": "L452",
       "weight": 1.0
     },
     {
@@ -185595,7 +185595,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L440",
+      "source_location": "L426",
       "weight": 1.0
     },
     {
@@ -185607,7 +185607,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L390",
+      "source_location": "L376",
       "weight": 1.0
     },
     {
@@ -185619,7 +185619,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L495",
+      "source_location": "L481",
       "weight": 1.0
     },
     {
@@ -185631,7 +185631,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L496",
+      "source_location": "L482",
       "weight": 1.0
     },
     {
@@ -185643,7 +185643,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L342",
+      "source_location": "L328",
       "weight": 1.0
     },
     {
@@ -185655,7 +185655,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L342",
+      "source_location": "L328",
       "weight": 1.0
     },
     {
@@ -185667,7 +185667,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L347",
+      "source_location": "L333",
       "weight": 1.0
     },
     {
@@ -185679,7 +185679,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L349",
+      "source_location": "L335",
       "weight": 1.0
     },
     {
@@ -185691,7 +185691,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L357",
+      "source_location": "L343",
       "weight": 1.0
     },
     {
@@ -185703,7 +185703,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L366",
+      "source_location": "L352",
       "weight": 1.0
     },
     {
@@ -185715,7 +185715,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L245",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -185727,7 +185727,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L310",
+      "source_location": "L296",
       "weight": 1.0
     },
     {
@@ -185739,7 +185739,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L260",
+      "source_location": "L246",
       "weight": 1.0
     },
     {
@@ -185751,7 +185751,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L547",
+      "source_location": "L533",
       "weight": 1.0
     },
     {
@@ -185763,7 +185763,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L547",
+      "source_location": "L533",
       "weight": 1.0
     },
     {
@@ -185775,7 +185775,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L216",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -185787,7 +185787,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L303",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
@@ -185799,7 +185799,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/models/money_source.rb",
-      "source_location": "L304",
+      "source_location": "L290",
       "weight": 1.0
     },
     {
@@ -206607,7 +206607,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/services/money_sources/general.rb",
-      "source_location": "L49",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -224883,7 +224883,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "test/services/money_sources/mode_switch_test.rb",
-      "source_location": "L154",
+      "source_location": "L156",
       "weight": 1.0
     },
     {
@@ -255961,7 +255961,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/services/money_sources/general.rb",
-      "source_location": "L52",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -255972,7 +255972,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/services/money_sources/general.rb",
-      "source_location": "L64",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -298943,24 +298943,13 @@
     },
     {
       "source": "app_controllers_money_sources_controller_moneysourcescontroller",
-      "target": "app_controllers_money_sources_controller_moneysourcescontroller_recognition",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L105",
-      "weight": 1.0
-    },
-    {
-      "source": "app_controllers_money_sources_controller_moneysourcescontroller",
       "target": "app_controllers_money_sources_controller_moneysourcescontroller_reset_adjustment",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L164",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -298971,7 +298960,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L182",
+      "source_location": "L173",
       "weight": 1.0
     },
     {
@@ -298982,7 +298971,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L258",
+      "source_location": "L249",
       "weight": 1.0
     },
     {
@@ -298993,7 +298982,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L298",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
@@ -299004,7 +298993,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L305",
+      "source_location": "L296",
       "weight": 1.0
     },
     {
@@ -299015,7 +299004,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L312",
+      "source_location": "L303",
       "weight": 1.0
     },
     {
@@ -299026,7 +299015,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L316",
+      "source_location": "L307",
       "weight": 1.0
     },
     {
@@ -299037,7 +299026,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L328",
+      "source_location": "L319",
       "weight": 1.0
     },
     {
@@ -299048,7 +299037,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L343",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -299059,7 +299048,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L357",
+      "source_location": "L348",
       "weight": 1.0
     },
     {
@@ -299070,12 +299059,23 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L367",
+      "source_location": "L358",
       "weight": 1.0
     },
     {
       "source": "app_controllers_money_sources_controller_moneysourcescontroller",
       "target": "app_controllers_money_sources_controller_moneysourcescontroller_parse_bank_balance",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/controllers/money_sources_controller.rb",
+      "source_location": "L380",
+      "weight": 1.0
+    },
+    {
+      "source": "app_controllers_money_sources_controller_moneysourcescontroller",
+      "target": "app_controllers_money_sources_controller_moneysourcescontroller_index_template",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -299097,24 +299097,13 @@
     },
     {
       "source": "app_controllers_money_sources_controller_moneysourcescontroller",
-      "target": "app_controllers_money_sources_controller_moneysourcescontroller_index_template",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L398",
-      "weight": 1.0
-    },
-    {
-      "source": "app_controllers_money_sources_controller_moneysourcescontroller",
       "target": "app_controllers_money_sources_controller_moneysourcescontroller_load_pocket_list_context",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L411",
+      "source_location": "L402",
       "weight": 1.0
     },
     {
@@ -299125,7 +299114,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L446",
+      "source_location": "L437",
       "weight": 1.0
     },
     {
@@ -299136,7 +299125,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L462",
+      "source_location": "L453",
       "weight": 1.0
     },
     {
@@ -299147,7 +299136,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L481",
+      "source_location": "L472",
       "weight": 1.0
     },
     {
@@ -299158,7 +299147,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L485",
+      "source_location": "L476",
       "weight": 1.0
     },
     {
@@ -299169,7 +299158,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L492",
+      "source_location": "L483",
       "weight": 1.0
     },
     {
@@ -299180,7 +299169,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L498",
+      "source_location": "L489",
       "weight": 1.0
     },
     {
@@ -299191,7 +299180,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L504",
+      "source_location": "L495",
       "weight": 1.0
     },
     {
@@ -299202,7 +299191,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L516",
+      "source_location": "L507",
       "weight": 1.0
     },
     {
@@ -299213,7 +299202,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L522",
+      "source_location": "L513",
       "weight": 1.0
     },
     {
@@ -299224,7 +299213,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L526",
+      "source_location": "L517",
       "weight": 1.0
     },
     {
@@ -299235,7 +299224,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L532",
+      "source_location": "L523",
       "weight": 1.0
     },
     {
@@ -299246,7 +299235,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L536",
+      "source_location": "L527",
       "weight": 1.0
     },
     {
@@ -299257,7 +299246,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L556",
+      "source_location": "L547",
       "weight": 1.0
     },
     {
@@ -299268,7 +299257,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L570",
+      "source_location": "L561",
       "weight": 1.0
     },
     {
@@ -299279,7 +299268,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L578",
+      "source_location": "L569",
       "weight": 1.0
     },
     {
@@ -299290,7 +299279,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L75",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -299301,7 +299290,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L89",
+      "source_location": "L80",
+      "weight": 1.0
+    },
+    {
+      "source": "app_controllers_money_sources_controller_moneysourcescontroller",
+      "target": "app_controllers_money_sources_controller_moneysourcescontroller_recognition",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/controllers/money_sources_controller.rb",
+      "source_location": "L96",
       "weight": 1.0
     },
     {
@@ -310697,7 +310697,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L117",
+      "source_location": "L103",
       "weight": 1.0
     },
     {
@@ -310708,7 +310708,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L153",
+      "source_location": "L139",
       "weight": 1.0
     },
     {
@@ -310719,7 +310719,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L157",
+      "source_location": "L143",
       "weight": 1.0
     },
     {
@@ -310730,7 +310730,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L161",
+      "source_location": "L147",
       "weight": 1.0
     },
     {
@@ -310741,7 +310741,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L165",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -310752,7 +310752,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L169",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -310763,7 +310763,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L173",
+      "source_location": "L159",
       "weight": 1.0
     },
     {
@@ -310774,7 +310774,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L177",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -310785,7 +310785,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L181",
+      "source_location": "L167",
       "weight": 1.0
     },
     {
@@ -310796,7 +310796,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L185",
+      "source_location": "L171",
       "weight": 1.0
     },
     {
@@ -310807,7 +310807,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L192",
+      "source_location": "L178",
       "weight": 1.0
     },
     {
@@ -310818,7 +310818,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L200",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -310829,7 +310829,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L209",
+      "source_location": "L195",
       "weight": 1.0
     },
     {
@@ -310840,7 +310840,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L215",
+      "source_location": "L201",
       "weight": 1.0
     },
     {
@@ -310851,7 +310851,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L223",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -310862,7 +310862,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L229",
+      "source_location": "L215",
       "weight": 1.0
     },
     {
@@ -310873,7 +310873,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L236",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -310884,7 +310884,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L244",
+      "source_location": "L230",
       "weight": 1.0
     },
     {
@@ -310895,7 +310895,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L251",
+      "source_location": "L237",
       "weight": 1.0
     },
     {
@@ -310906,7 +310906,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L259",
+      "source_location": "L245",
       "weight": 1.0
     },
     {
@@ -310917,7 +310917,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L265",
+      "source_location": "L251",
       "weight": 1.0
     },
     {
@@ -310928,7 +310928,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L269",
+      "source_location": "L255",
       "weight": 1.0
     },
     {
@@ -310939,7 +310939,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L274",
+      "source_location": "L260",
       "weight": 1.0
     },
     {
@@ -310950,7 +310950,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L280",
+      "source_location": "L266",
       "weight": 1.0
     },
     {
@@ -310961,7 +310961,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L290",
+      "source_location": "L276",
       "weight": 1.0
     },
     {
@@ -310972,7 +310972,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L294",
+      "source_location": "L280",
       "weight": 1.0
     },
     {
@@ -310983,7 +310983,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L302",
+      "source_location": "L288",
       "weight": 1.0
     },
     {
@@ -310994,7 +310994,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L309",
+      "source_location": "L295",
       "weight": 1.0
     },
     {
@@ -311005,7 +311005,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L315",
+      "source_location": "L301",
       "weight": 1.0
     },
     {
@@ -311016,7 +311016,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L319",
+      "source_location": "L305",
       "weight": 1.0
     },
     {
@@ -311027,7 +311027,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L325",
+      "source_location": "L311",
       "weight": 1.0
     },
     {
@@ -311038,7 +311038,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L341",
+      "source_location": "L327",
       "weight": 1.0
     },
     {
@@ -311049,7 +311049,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L378",
+      "source_location": "L364",
       "weight": 1.0
     },
     {
@@ -311060,7 +311060,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L384",
+      "source_location": "L370",
       "weight": 1.0
     },
     {
@@ -311071,7 +311071,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L389",
+      "source_location": "L375",
       "weight": 1.0
     },
     {
@@ -311082,7 +311082,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L393",
+      "source_location": "L379",
       "weight": 1.0
     },
     {
@@ -311093,7 +311093,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L399",
+      "source_location": "L385",
       "weight": 1.0
     },
     {
@@ -311104,7 +311104,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L405",
+      "source_location": "L391",
       "weight": 1.0
     },
     {
@@ -311115,7 +311115,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L417",
+      "source_location": "L403",
       "weight": 1.0
     },
     {
@@ -311126,7 +311126,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L431",
+      "source_location": "L417",
       "weight": 1.0
     },
     {
@@ -311137,7 +311137,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L439",
+      "source_location": "L425",
       "weight": 1.0
     },
     {
@@ -311148,7 +311148,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L443",
+      "source_location": "L429",
       "weight": 1.0
     },
     {
@@ -311159,7 +311159,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L461",
+      "source_location": "L447",
       "weight": 1.0
     },
     {
@@ -311170,7 +311170,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L476",
+      "source_location": "L462",
       "weight": 1.0
     },
     {
@@ -311181,7 +311181,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L483",
+      "source_location": "L469",
       "weight": 1.0
     },
     {
@@ -311192,7 +311192,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L493",
+      "source_location": "L479",
       "weight": 1.0
     },
     {
@@ -311203,7 +311203,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L504",
+      "source_location": "L490",
       "weight": 1.0
     },
     {
@@ -311214,7 +311214,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L511",
+      "source_location": "L497",
       "weight": 1.0
     },
     {
@@ -311225,7 +311225,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L520",
+      "source_location": "L506",
       "weight": 1.0
     },
     {
@@ -311236,7 +311236,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L530",
+      "source_location": "L516",
       "weight": 1.0
     },
     {
@@ -311247,7 +311247,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L538",
+      "source_location": "L524",
       "weight": 1.0
     },
     {
@@ -311258,7 +311258,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L546",
+      "source_location": "L532",
       "weight": 1.0
     },
     {
@@ -311269,7 +311269,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L553",
+      "source_location": "L539",
       "weight": 1.0
     },
     {
@@ -311280,7 +311280,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L562",
+      "source_location": "L548",
       "weight": 1.0
     },
     {
@@ -311291,7 +311291,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L569",
+      "source_location": "L555",
       "weight": 1.0
     },
     {
@@ -311302,7 +311302,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L575",
+      "source_location": "L561",
       "weight": 1.0
     },
     {
@@ -311313,7 +311313,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L579",
+      "source_location": "L565",
       "weight": 1.0
     },
     {
@@ -311324,7 +311324,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L583",
+      "source_location": "L569",
       "weight": 1.0
     },
     {
@@ -311335,7 +311335,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L587",
+      "source_location": "L573",
       "weight": 1.0
     },
     {
@@ -311346,7 +311346,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L591",
+      "source_location": "L577",
       "weight": 1.0
     },
     {
@@ -311357,7 +311357,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/models/money_source.rb",
-      "source_location": "L597",
+      "source_location": "L583",
       "weight": 1.0
     },
     {
@@ -351265,7 +351265,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "test/models/money_source_general_test.rb",
-      "source_location": "L109",
+      "source_location": "L110",
       "weight": 1.0
     },
     {
@@ -354301,7 +354301,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "test/services/money_sources/mode_switch_test.rb",
-      "source_location": "L153",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -359937,7 +359937,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L323",
+      "source_location": "L314",
       "weight": 1.0
     },
     {
@@ -359949,7 +359949,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L71",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
@@ -359961,7 +359961,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L95",
+      "source_location": "L86",
       "weight": 1.0
     },
     {
@@ -359973,7 +359973,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L527",
+      "source_location": "L518",
       "weight": 1.0
     },
     {
@@ -359985,7 +359985,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L338",
+      "source_location": "L329",
       "weight": 1.0
     },
     {
@@ -359997,7 +359997,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "app/controllers/money_sources_controller.rb",
-      "source_location": "L234",
+      "source_location": "L225",
       "weight": 1.0
     },
     {
@@ -366433,5 +366433,5 @@
       "source_file": "public/icon.svg"
     }
   ],
-  "built_at_commit": "ed6996a3acc80d6767cd90416dc1a1d2c669327b"
+  "built_at_commit": "21dbce65302b91d9a238facf7814b26110cf7552"
 }

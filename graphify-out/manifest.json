@@ -18,8 +18,8 @@
     "semantic_hash": ""
   },
   "app/controllers/concerns/recurring_template_actions.rb": {
-    "mtime": 1795452934.323551,
-    "seen": 1795462565.644865,
+    "mtime": 1796921430.8589008,
+    "seen": 1796921683.094962,
     "ast_hash": "34f400aca1a2a050784928662859bee2",
     "semantic_hash": ""
   },
@@ -54,15 +54,15 @@
     "semantic_hash": ""
   },
   "app/controllers/incomes_controller.rb": {
-    "mtime": 1795566952.7846434,
-    "seen": 1795566995.336313,
+    "mtime": 1796921430.8598275,
+    "seen": 1796921683.096132,
     "ast_hash": "40c4624f4dbe05540e099575c94e182f",
     "semantic_hash": ""
   },
   "app/controllers/money_sources_controller.rb": {
-    "mtime": 1795566952.7850006,
-    "seen": 1795566995.336447,
-    "ast_hash": "e3e0785e430dea11eab467fd45ce150f",
+    "mtime": 1796921484.1691642,
+    "seen": 1796921683.096266,
+    "ast_hash": "4fb6418bce62c0563af67097a1d2b9a4",
     "semantic_hash": ""
   },
   "app/controllers/monthly_expenses_controller.rb": {
@@ -84,14 +84,14 @@
     "semantic_hash": ""
   },
   "app/controllers/recurring_templates_controller.rb": {
-    "mtime": 1795452934.3309288,
-    "seen": 1795462565.6461859,
+    "mtime": 1796921430.8619192,
+    "seen": 1796921683.096833,
     "ast_hash": "ee7b29ac64d4e731d817b573f606a138",
     "semantic_hash": ""
   },
   "app/controllers/transfers_controller.rb": {
-    "mtime": 1795452934.3335207,
-    "seen": 1795462565.647109,
+    "mtime": 1796921430.8626587,
+    "seen": 1796921683.097808,
     "ast_hash": "df07ce8fb3c16bde3098830537ac54a3",
     "semantic_hash": ""
   },
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "app/models/money_source.rb": {
-    "mtime": 1796770276.8059087,
-    "seen": 1796771683.138853,
-    "ast_hash": "ca989d6f14f01709ba377a083d99b570",
+    "mtime": 1796921477.1709523,
+    "seen": 1796921683.106029,
+    "ast_hash": "f58f386299427a9aa26b9f0655515419",
     "semantic_hash": ""
   },
   "app/models/money_source_recognition.rb": {
@@ -528,8 +528,8 @@
     "semantic_hash": ""
   },
   "config/initializers/devise.rb": {
-    "mtime": 1794755635.2389758,
-    "seen": 1794757149.737204,
+    "mtime": 1796835051.0364509,
+    "seen": 1796921035.568553,
     "ast_hash": "ead65cd2adc8a1916740f1bf2031cdd7",
     "semantic_hash": ""
   },
@@ -750,8 +750,8 @@
     "semantic_hash": ""
   },
   "test/controllers/expenses_controller_test.rb": {
-    "mtime": 1795452934.4753222,
-    "seen": 1795462565.687762,
+    "mtime": 1796921430.8646014,
+    "seen": 1796921683.1399958,
     "ast_hash": "128dda2960d89054f5ea39ba109ba1d1",
     "semantic_hash": ""
   },
@@ -768,9 +768,9 @@
     "semantic_hash": ""
   },
   "test/controllers/money_sources_controller_test.rb": {
-    "mtime": 1795566952.8979383,
-    "seen": 1795566995.3807092,
-    "ast_hash": "5743258a65ac9fed46e1aa25fe5bedea",
+    "mtime": 1796921452.2189052,
+    "seen": 1796921683.1408892,
+    "ast_hash": "141170c1dabfdf279c22027958f6856b",
     "semantic_hash": ""
   },
   "test/controllers/sessions_controller_test.rb": {
@@ -780,9 +780,9 @@
     "semantic_hash": ""
   },
   "test/controllers/transfers_controller_test.rb": {
-    "mtime": 1793921935.2454345,
-    "seen": 1793922032.5870578,
-    "ast_hash": "a18da2c0a3c8b6bb9c50f7597ab9834b",
+    "mtime": 1796921456.3723133,
+    "seen": 1796921683.142304,
+    "ast_hash": "980c28b4a0aa2667bada4fbef0986847",
     "semantic_hash": ""
   },
   "test/helpers/application_helper_test.rb": {
@@ -840,8 +840,8 @@
     "semantic_hash": ""
   },
   "test/models/money_source_test.rb": {
-    "mtime": 1796770219.618187,
-    "seen": 1796771683.180744,
+    "mtime": 1796921430.8691542,
+    "seen": 1796921683.148972,
     "ast_hash": "b13ea3deb135a793f18c84ba04ee1c18",
     "semantic_hash": ""
   },
@@ -1050,8 +1050,8 @@
     "semantic_hash": "e496195eff725be31c96c856982de36f"
   },
   "db/seed_data/financial_institutions.yml": {
-    "mtime": 1796829682.372784,
-    "seen": 1796829740.7968729,
+    "mtime": 1796921594.2695103,
+    "seen": 1796921683.167003,
     "ast_hash": "e45792175dfd470a736fac899f79dd8d",
     "semantic_hash": ""
   },
@@ -2814,14 +2814,14 @@
     "semantic_hash": ""
   },
   "test/controllers/incomes_controller_test.rb": {
-    "mtime": 1795566952.8974044,
-    "seen": 1795566995.380536,
+    "mtime": 1796921430.865349,
+    "seen": 1796921683.140716,
     "ast_hash": "31a391d774c7a79ab16a6fe96a26cc7f",
     "semantic_hash": ""
   },
   "test/controllers/recurring_templates_controller_test.rb": {
-    "mtime": 1792849928.2899508,
-    "seen": 1793490696.6352289,
+    "mtime": 1796921430.8676355,
+    "seen": 1796921683.141603,
     "ast_hash": "5da391e83ef6c6c1c22bec090d1a589d",
     "semantic_hash": ""
   },
@@ -10638,8 +10638,8 @@
     "semantic_hash": ""
   },
   "app/controllers/money_tracking_controller.rb": {
-    "mtime": 1796771695.9568946,
-    "seen": 1796771733.576086,
+    "mtime": 1796921430.861235,
+    "seen": 1796921683.096267,
     "ast_hash": "8e31b8bd019cff3ba175b38b21d054c0",
     "semantic_hash": ""
   },
@@ -10650,9 +10650,9 @@
     "semantic_hash": ""
   },
   "app/services/money_sources/general.rb": {
-    "mtime": 1795566952.7898154,
-    "seen": 1795566995.358316,
-    "ast_hash": "b82049103c0c079d85b9a21094f3f1ca",
+    "mtime": 1796921484.1691647,
+    "seen": 1796921683.118146,
+    "ast_hash": "f2be745e4df964e8efa287ded9b1c9f7",
     "semantic_hash": ""
   },
   "app/services/money_sources/mode_switch.rb": {
@@ -10686,8 +10686,8 @@
     "semantic_hash": ""
   },
   "test/controllers/money_tracking_controller_test.rb": {
-    "mtime": 1796770602.8039422,
-    "seen": 1796771683.173717,
+    "mtime": 1796921430.8661518,
+    "seen": 1796921683.14099,
     "ast_hash": "b6bc1b2a68f4e0aa907c635f085553e6",
     "semantic_hash": ""
   },
@@ -10698,9 +10698,9 @@
     "semantic_hash": ""
   },
   "test/models/money_source_general_test.rb": {
-    "mtime": 1795566952.9009736,
-    "seen": 1795566995.3872461,
-    "ast_hash": "1b5afdef6347ab71261e14fae33e29d7",
+    "mtime": 1796921444.7378917,
+    "seen": 1796921683.1487901,
+    "ast_hash": "671e8102d87fbd47a2c508209ec568f7",
     "semantic_hash": ""
   },
   "test/models/transaction_balance_rule_test.rb": {
@@ -10734,9 +10734,9 @@
     "semantic_hash": ""
   },
   "test/services/money_sources/mode_switch_test.rb": {
-    "mtime": 1795566952.9027417,
-    "seen": 1795566995.395063,
-    "ast_hash": "5fc1b79ef6c75077726b1e7dd51d9ba6",
+    "mtime": 1796921452.218878,
+    "seen": 1796921683.157591,
+    "ast_hash": "e409b6e8cd34bdbe8057899dc2f0ae38",
     "semantic_hash": ""
   },
   "app/services/money_tracking/backfill.rb": {
